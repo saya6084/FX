@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用者體驗回饋問卷｜外匯體驗點子商城</title>
+<style>
+  :root{
+    --red:#9A0036; --red-l:#D93657; --tint:#F6E8E8; --tint-2:#FCEFEE;
+    --ink:#1A1A1A; --body:#333; --muted:#666; --line:#E0E0E0; --bg:#F7F7F7;
+    --grad:linear-gradient(90deg,#D93657,#9A0036);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--body);
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",Arial,sans-serif;line-height:1.7;font-size:18px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+  header.hero{background:#fff;color:var(--body);padding:28px 16px 24px;border-top:6px solid var(--red);border-bottom:1px solid var(--line)}
+  header.hero .wrap{padding-bottom:0}
+  .brand{font-size:18px;letter-spacing:.08em;color:var(--red);font-weight:700}
+  h1{margin:4px 0 0;font-size:36px;line-height:1.3;font-weight:700;color:var(--ink)}
+  .intro{margin:0;color:var(--muted);line-height:1.8}
+  .intro b{color:var(--red)}
+  .hero p{margin:0;opacity:.92;max-width:640px}
+  .progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  .progress .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .bar{flex:1;height:8px;background:#EEE;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .3s}
+  .progress span{font-size:18px;color:var(--muted);white-space:nowrap}
+  h2.sec{font-size:26px;line-height:1.35;color:var(--ink);margin:36px 0 14px;padding-left:12px;border-left:5px solid var(--red)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+  .branch-card{margin-top:24px;padding:12px 20px}
+  .branch-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .branch-row .q-title{margin:0;white-space:nowrap}
+  .branch-row input[type=text]{width:170px;flex:none}
+  .branch-card .err{margin-top:6px}
+  .card-h{background:var(--grad);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;line-height:1.35}
+  .card-h .no{background:#fff;color:var(--red);width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .card-b{padding:18px 20px}
+  .q{margin-bottom:22px}
+  .q:last-child{margin-bottom:0}
+  .q-title{font-weight:700;font-size:20px;line-height:1.5;color:var(--ink);margin-bottom:12px}
+  .q-title .tag{display:inline-block;font-size:18px;font-weight:700;color:var(--red);background:var(--tint);border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+  .req{color:var(--red-l);margin-left:2px}
+  .nps{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+  .nps button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;height:52px;font-size:20px;font-weight:700;color:var(--body);cursor:pointer;transition:all .15s}
+  .nps button:hover{border-color:var(--red-l);color:var(--red)}
+  .nps button[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+  .nps-legend{display:flex;justify-content:space-between;font-size:18px;color:var(--muted);margin-top:6px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:border-color .15s,background .15s}
+  .opt.on{border-color:var(--red-l);background:var(--tint-2)}
+  .opt label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.6}
+  .opt input[type=checkbox]{width:22px;height:22px;margin-top:3px;accent-color:var(--red);flex:none}
+  .reason{display:none;margin:8px 0 2px 32px}
+  .opt.on .reason{display:block}
+  input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:inherit;font-size:18px;background:#fff}
+  input[type=text]:focus,textarea:focus,.nps button:focus-visible,.rank-item:focus-visible{outline:2px solid var(--red-l);outline-offset:1px}
+  textarea{min-height:140px;resize:vertical}
+  .hint{font-size:18px;color:var(--muted);margin:0 0 10px}
+  .rank{display:grid;gap:8px}
+  .rank-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--body);width:100%}
+  .rank-item:hover{border-color:var(--red-l)}
+  .rank-item .badge{width:36px;height:36px;border-radius:50%;border:1.5px dashed #BBB;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#BBB;flex:none;font-size:18px}
+  .rank-item.ranked{border-color:var(--red-l);background:var(--tint-2)}
+  .rank-item.ranked .badge{border:none;background:var(--grad);color:#fff}
+  .rank-tools{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18px;color:var(--muted)}
+  .link-btn{background:none;border:none;color:var(--red);font:inherit;font-size:18px;cursor:pointer;text-decoration:underline;padding:0}
+  .err{display:none;color:#C0262D;font-size:18px;margin-top:8px}
+  .q.invalid .err{display:block}
+  .q.invalid .nps button{border-color:#E9A5AA}
+  .actions{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .btn{appearance:none;border:none;border-radius:999px;padding:14px 40px;font:inherit;font-weight:700;font-size:20px;cursor:pointer}
+  .btn.primary{background:var(--grad);color:#fff}
+  .btn.ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
+  .form-err{display:none;text-align:center;color:#C0262D;font-size:18px;margin-top:12px}
+  #done{display:none}
+  .done-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 24px;text-align:center;margin-top:24px}
+  .done-card h2{color:var(--red);margin:0 0 6px}
+  .summary{text-align:left;margin:20px auto 0;max-width:720px;font-size:18px}
+  .summary table{width:100%;border-collapse:collapse}
+  .summary th,.summary td{padding:8px 6px;border-bottom:1px solid #EEE;vertical-align:top}
+  .summary th{color:var(--red);text-align:left;font-size:18px;border-bottom:2px solid var(--red)}
+  footer{text-align:center;color:var(--muted);font-size:18px;padding:24px 0}
+  @media (max-width:600px){
+    h1{font-size:28px}
+    h2.sec{font-size:22px}
+    .card-h{font-size:20px}
+    .nps-legend span{max-width:48%}
+    .nps{grid-template-columns:repeat(6,1fr)}
+    .card-b{padding:16px}
+  }
+  @media print{
+    .progress,.actions,.rank-tools .link-btn{display:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">臺灣銀行｜外匯體驗點子商城</div>
+    <h1>使用者體驗回饋問卷</h1>
+  </div>
+</header>
+
+<div class="progress" aria-label="填答進度">
+  <div class="wrap">
+    <div class="bar"><i id="barFill"></i></div>
+    <span id="barText">已完成 0 / 8 必填題</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <form id="survey" novalidate>
+
+    <div class="card branch-card"><div class="q" id="qBranch">
+      <div class="branch-row">
+        <label class="q-title" for="branch">分行代碼<span class="req">*</span></label>
+        <input type="text" id="branch" name="分行代碼" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="3–4 碼數字">
+      </div>
+      <div class="err">請輸入 3–4 碼數字的分行代碼。</div>
+    </div></div>
+
+    <h2 class="sec">各項功能推薦度與體驗診斷</h2>
+    <div id="features"></div>
+
+    <h2 class="sec">整體體驗補充建議</h2>
+    <div class="card"><div class="card-b">
+      <div class="q">
+        <div class="q-title">體驗完整個 7 項功能後，您對於本行數位外匯服務還有哪些整體建議、最喜歡或覺得最需要調整的地方？<span class="tag">開放題</span></div>
+        <textarea id="q8" name="Q8" placeholder="請輸入您的建議（選填）"></textarea>
+      </div>
+    </div></div>
+
+    <h2 class="sec">功能上線優先排序</h2>
+    <div class="card"><div class="card-b">
+      <div class="q" id="q9">
+        <div class="q-title">請依您希望正式上線的優先順序，將這七項功能由「第 1 名（最希望優先上線）」至「第 7 名」依序排列：<span class="req">*</span><span class="tag">全排序題</span></div>
+        <p class="hint">請依優先順序<strong>依序點選</strong>功能，系統會自動給予名次；再點一次可取消該項及其後的名次。</p>
+        <div class="rank" id="rankList"></div>
+        <div class="rank-tools"><span id="rankStatus">尚未排序</span><button type="button" class="link-btn" id="rankReset">全部重新排序</button></div>
+        <div class="err">請將 7 項功能全部排序完成。</div>
+      </div>
+    </div></div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">送出問卷</button>
+    </div>
+    <div class="form-err" id="formErr">還有必填題未完成，已為您標示在頁面上。</div>
+  </form>
+
+  <section id="done" aria-live="polite">
+    <div class="done-card">
+      <h2>感謝您的填答！</h2>
+      <p id="doneMsg">您的回覆已記錄。</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="dlCsv">下載填答結果（CSV）</button>
+        <button type="button" class="btn ghost" id="editAgain">返回修改</button>
+      </div>
+      <div class="summary" id="summary"></div>
+    </div>
+  </section>
+</main>
+
+<footer>臺灣銀行外匯敏捷團隊</footer>
+
+<script>
+/* 若要把填答送到 Google Sheets，請把 Apps Script 網頁應用程式的網址貼在這裡；留空則只在頁面上產生結果並提供 CSV 下載。 */
+const SUBMIT_URL = 'https://docs.google.com/spreadsheets/d/136r1gWpVPE_ucC5l4JdKMr9tAEuW5prZZzpyH_jn9Ds/edit?gid=0#gid=0';
+
+/* 順序依照外匯體驗點子商城的功能排序 */
+const FEATURES = [
+  { no: 1, name: '美元高利定存', who: '親友' },
+  { no: 2, name: '定存到期體驗旅程', who: '親友' },
+  { no: 3, name: '外幣鯨管家', who: '親友' },
+  { no: 4, name: 'BUBI GO快速買賣', who: '親友' },
+  { no: 5, name: '主題式虛擬行李箱帳戶', who: '親友' },
+  { no: 6, name: '匯率天氣報', who: '客戶' },
+  { no: 7, name: '專屬外幣桌面Widget', who: '親友' }
+];
+const ISSUES = [
+  '名稱／名詞難懂，需要花時間猜',
+  '視覺資訊太雜、看不出重點',
+  '步驟太多、頁面跳轉繁瑣',
+  '不知道下一步要按哪裡，畫面引導不夠明確',
+  '缺少步驟進度或提示，不確定填完這一步之後會發生什麼事',
+  '流程順序跟平時使用網銀的習慣不符',
+  '其他'
+];
+const STORE_KEY = 'fx-ux-survey-draft-v10';
+
+const state = { branch: '', nps: {}, issues: {}, reasons: {}, q8: '', rank: [] };
+const BRANCH_RE = /^\d{3,4}$/;
+
+/* ---------- render feature cards ---------- */
+const featWrap = document.getElementById('features');
+FEATURES.forEach(f => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-h"><span class="no">${f.no}</span>${f.name}</div>
+    <div class="card-b">
+      <div class="q" id="q${f.no}-1">
+        <div class="q-title">您有多大意願推薦${f.who}使用此功能？<span class="req">*</span></div>
+        <div class="nps" role="radiogroup" aria-label="${f.name} 推薦分數">
+          ${Array.from({length: 11}, (_, i) => `<button type="button" role="radio" aria-pressed="false" aria-checked="false" data-f="${f.no}" data-v="${i}">${i}</button>`).join('')}
+        </div>
+        <div class="nps-legend"><span>0 完全不會推薦</span><span>10 極度願意推薦</span></div>
+        <div class="err">請選擇 0–10 分。</div>
+      </div>
+      <div class="q">
+        <div class="q-title">在瀏覽畫面與實際點擊操作時，您曾遇到哪些需要改進的問題？<span class="tag">複選題</span></div>
+        <div class="opts">
+          ${ISSUES.map((t, j) => `
+            <div class="opt" data-f="${f.no}" data-j="${j}">
+              <label><input type="checkbox" data-f="${f.no}" data-j="${j}"><span>${t}</span></label>
+              <div class="reason"><input type="text" data-f="${f.no}" data-j="${j}" placeholder="說明原因（選填）"></div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  featWrap.appendChild(card);
+});
+
+/* ---------- NPS ---------- */
+featWrap.addEventListener('click', e => {
+  const b = e.target.closest('.nps button');
+  if (!b) return;
+  setNps(+b.dataset.f, +b.dataset.v);
+  save();
+});
+function setNps(f, v) {
+  state.nps[f] = v;
+  document.querySelectorAll(`.nps button[data-f="${f}"]`).forEach(x => {
+    const on = +x.dataset.v === v;
+    x.setAttribute('aria-pressed', on); x.setAttribute('aria-checked', on);
+  });
+  document.getElementById(`q${f}-1`).classList.remove('invalid');
+  updateProgress();
+}
+
+/* ---------- issues ---------- */
+featWrap.addEventListener('change', e => {
+  const c = e.target;
+  if (c.type !== 'checkbox') return;
+  setIssue(+c.dataset.f, +c.dataset.j, c.checked);
+  if (c.checked) c.closest('.opt').querySelector('input[type=text]').focus();
+  save();
+});
+featWrap.addEventListener('input', e => {
+  const t = e.target;
+  if (t.type !== 'text') return;
+  state.reasons[`${t.dataset.f}-${t.dataset.j}`] = t.value;
+  save();
+});
+function setIssue(f, j, on) {
+  state.issues[f] = state.issues[f] || [];
+  const list = state.issues[f];
+  if (on && !list.includes(j)) list.push(j);
+  if (!on) state.issues[f] = list.filter(x => x !== j);
+  const opt = document.querySelector(`.opt[data-f="${f}"][data-j="${j}"]`);
+  opt.classList.toggle('on', on);
+  opt.querySelector('input[type=checkbox]').checked = on;
+}
+
+/* ---------- 分行代碼 ---------- */
+const branch = document.getElementById('branch');
+branch.addEventListener('input', () => {
+  branch.value = branch.value.replace(/\D/g, '').slice(0, 4);
+  state.branch = branch.value;
+  if (BRANCH_RE.test(state.branch)) document.getElementById('qBranch').classList.remove('invalid');
+  updateProgress(); save();
+});
+
+/* ---------- Q8 ---------- */
+const q8 = document.getElementById('q8');
+q8.addEventListener('input', () => { state.q8 = q8.value; save(); });
+
+/* ---------- Q9 ranking ---------- */
+const rankList = document.getElementById('rankList');
+FEATURES.forEach(f => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'rank-item'; b.dataset.f = f.no;
+  b.innerHTML = `<span class="badge">–</span><span>${f.no}. ${f.name}</span>`;
+  rankList.appendChild(b);
+});
+rankList.addEventListener('click', e => {
+  const b = e.target.closest('.rank-item');
+  if (!b) return;
+  const f = +b.dataset.f;
+  const pos = state.rank.indexOf(f);
+  if (pos === -1) state.rank.push(f); else state.rank = state.rank.slice(0, pos);
+  renderRank(); save();
+});
+document.getElementById('rankReset').addEventListener('click', () => { state.rank = []; renderRank(); save(); });
+function renderRank() {
+  rankList.querySelectorAll('.rank-item').forEach(b => {
+    const pos = state.rank.indexOf(+b.dataset.f);
+    b.classList.toggle('ranked', pos !== -1);
+    b.querySelector('.badge').textContent = pos === -1 ? '–' : pos + 1;
+    b.setAttribute('aria-label', `${b.textContent.slice(1)}${pos === -1 ? '，尚未排序' : `，第 ${pos + 1} 名`}`);
+  });
+  const n = state.rank.length;
+  document.getElementById('rankStatus').textContent = n === 0 ? '尚未排序' : n < 7 ? `已排序 ${n} / 7 項` : '已完成排序';
+  if (n === 7) document.getElementById('q9').classList.remove('invalid');
+  updateProgress();
+}
+
+/* ---------- progress ---------- */
+function doneCount() {
+  return FEATURES.filter(f => state.nps[f.no] !== undefined).length + (state.rank.length === 7 ? 1 : 0);
+}
+function updateProgress() {
+  const n = doneCount();
+  document.getElementById('barFill').style.width = (n / 8 * 100) + '%';
+  document.getElementById('barText').textContent = `已完成 ${n} / 8 必填題`;
+}
+
+/* ---------- draft autosave ---------- */
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { s = null; }
+  if (!s) return;
+  Object.entries(s.nps || {}).forEach(([f, v]) => setNps(+f, v));
+  Object.entries(s.issues || {}).forEach(([f, js]) => js.forEach(j => setIssue(+f, j, true)));
+  Object.entries(s.reasons || {}).forEach(([k, v]) => {
+    state.reasons[k] = v;
+    const [f, j] = k.split('-');
+    const el = document.querySelector(`input[type=text][data-f="${f}"][data-j="${j}"]`);
+    if (el) el.value = v;
+  });
+  state.q8 = s.q8 || ''; q8.value = state.q8;
+  state.branch = s.branch || ''; branch.value = state.branch;
+  state.rank = Array.isArray(s.rank) ? s.rank : [];
+}
+
+/* ---------- submit ---------- */
+function buildRows() {
+  const rows = [['題號', '題目', '回答', '說明'], ['—', '分行代碼', state.branch, '']];
+  FEATURES.forEach(f => {
+    rows.push([`Q${f.no}-1`, `${f.name}｜推薦度`, state.nps[f.no], '']);
+    const js = (state.issues[f.no] || []).slice().sort((a, b) => a - b);
+    if (!js.length) rows.push([`Q${f.no}-2`, `${f.name}｜需改進問題`, '（未勾選）', '']);
+    js.forEach(j => rows.push([`Q${f.no}-2`, `${f.name}｜需改進問題`, ISSUES[j], state.reasons[`${f.no}-${j}`] || '']));
+  });
+  rows.push(['Q8', '整體體驗回饋', state.q8 || '（未填寫）', '']);
+  state.rank.forEach((f, i) => rows.push(['Q9', `上線優先排序｜第 ${i + 1} 名`, FEATURES[f - 1].name, '']));
+  return rows;
+}
+/* 送到 Google 試算表的格式：一位填答者一列，欄名保留題號 */
+function buildSheetPayload() {
+  const headers = ['提交時間', '分行代碼'];
+  const row = [new Date().toLocaleString('zh-TW', { hour12: false }), state.branch];
+  FEATURES.forEach(f => {
+    const js = (state.issues[f.no] || []).slice().sort((a, b) => a - b);
+    headers.push(`Q${f.no}-1 ${f.name}｜推薦度`, `Q${f.no}-2 ${f.name}｜需改進問題`, `Q${f.no}-2 ${f.name}｜說明`);
+    row.push(state.nps[f.no],
+      js.map(j => ISSUES[j]).join('；'),
+      js.filter(j => (state.reasons[`${f.no}-${j}`] || '').trim()).map(j => `${ISSUES[j]}：${state.reasons[`${f.no}-${j}`].trim()}`).join('；'));
+  });
+  headers.push('Q8 整體體驗回饋'); row.push(state.q8.trim());
+  for (let i = 0; i < 7; i++) { headers.push(`Q9 上線優先排序｜第 ${i + 1} 名`); row.push(FEATURES[state.rank[i] - 1].name); }
+  return { headers, row };
+}
+
+document.getElementById('survey').addEventListener('submit', async e => {
+  e.preventDefault();
+  let firstBad = null;
+  const qb = document.getElementById('qBranch');
+  const badB = !BRANCH_RE.test(state.branch);
+  qb.classList.toggle('invalid', badB);
+  if (badB) firstBad = qb;
+  FEATURES.forEach(f => {
+    const q = document.getElementById(`q${f.no}-1`);
+    const bad = state.nps[f.no] === undefined;
+    q.classList.toggle('invalid', bad);
+    if (bad && !firstBad) firstBad = q;
+  });
+  const q9 = document.getElementById('q9');
+  q9.classList.toggle('invalid', state.rank.length !== 7);
+  if (state.rank.length !== 7 && !firstBad) firstBad = q9;
+  const formErr = document.getElementById('formErr');
+  if (firstBad) {
+    formErr.style.display = 'block';
+    firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  formErr.style.display = 'none';
+
+  const msg = document.getElementById('doneMsg');
+  if (SUBMIT_URL) {
+    try {
+      await fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(buildSheetPayload()) });
+      msg.textContent = '您的回覆已送出，以下是本次填答內容。';
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    } catch (err) {
+      msg.textContent = '目前無法連線送出，請下載 CSV 後交給承辦人員。';
+    }
+  } else {
+    msg.textContent = '以下是本次填答內容，請下載 CSV 後交給承辦人員。';
+  }
+  const rows = buildRows();
+  document.getElementById('summary').innerHTML = '<table><tr>' + rows[0].map(h => `<th>${h}</th>`).join('') + '</tr>' +
+    rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${String(c).replace(/[&<>]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[s]))}</td>`).join('') + '</tr>').join('') + '</table>';
+  document.getElementById('survey').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('editAgain').addEventListener('click', () => {
+  document.getElementById('done').style.display = 'none';
+  document.getElementById('survey').style.display = 'block';
+});
+document.getElementById('dlCsv').addEventListener('click', () => {
+  const csv = buildRows().map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = `使用者體驗回饋問卷_${state.branch}_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+load();
+renderRank();
+updateProgress();
+</script>
+</body>
+</html>
