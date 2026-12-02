@@ -602,6 +602,15 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .arad label:has(input:focus-visible){outline:3px solid rgba(160,0,57,.35);outline-offset:3px;border-radius:6px}
 .arow.rad .aerr{justify-self:end}
 .aflab{font-size:15px;font-weight:700;color:#333}
+.aro{height:46px;display:flex;align-items:center;border:1px solid #e3e3e3;border-radius:10px;background:#f4f4f4;padding:0 14px;font-size:16px;color:#222}
+.arohint{margin:-2px 0 0;font-size:12.5px;color:#777;line-height:1.5}
+.acd{display:flex;align-items:center;justify-content:center;gap:8px;padding:24px 14px;font-size:16px;color:#333;line-height:1.5;text-align:left}
+.acd svg{flex:none;color:#555}
+.acd b{font-size:30px;font-weight:500;color:var(--ci);font-variant-numeric:tabular-nums;margin:0 4px;vertical-align:-3px;display:inline-block;min-width:1.2em;text-align:center}
+.acdm{width:100%;max-width:320px;background:#fff;border-radius:16px;padding:22px 20px 18px;text-align:center}
+.acdm h3{margin:0 0 8px;font-size:18px;color:#222}
+.acdm p{margin:0 0 16px;font-size:14.5px;color:#555;line-height:1.6}
+.acdm .adark{width:100%;min-height:46px;border:0;border-radius:10px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .aselb{width:100%;height:46px;border:1px solid #d6d6d6;border-radius:10px;background:#fff;padding:0 40px 0 14px;font:inherit;font-size:16px;color:#222;text-align:left;cursor:pointer}
 .aselb:focus-visible{outline:3px solid rgba(160,0,57,.35);outline-offset:1px}
 .apick-scrim{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:24px}
@@ -716,7 +725,7 @@ body{background:var(--wash)}
     {s:4,l:&#x27;l&#x27;,t:&#x27;完成頁列出成交匯率與扣款金額&#x27;,d:&#x27;交易序號、起息日、到期日、續存與付息方式，可查看明細或設定到期提醒。&#x27;}
   ];
   var S,timer;
-  function init(){S={step:0,hours:S?S.hours:&#x27;open&#x27;,limit:&#x27;all&#x27;,sel:[],amt:10000,acct:0,pick:null,mat:null,agree:false,errs:{},otp:false,remind:false,toast:&#x27;&#x27;,left:60,q:0,decl:false,holdings:[],home:true,heldOpen:false,pay:null,notice:false};}
+  function init(){S={step:0,hours:S?S.hours:&#x27;open&#x27;,limit:&#x27;all&#x27;,sel:[],amt:10000,acct:0,pick:null,mat:null,agree:false,errs:{},otp:false,remind:false,toast:&#x27;&#x27;,left:60,q:0,decl:false,holdings:[],home:true,heldOpen:false,pay:null,notice:false,cd:60,cdOut:false,nsecC:true};}
   var app=document.getElementById(&#x27;app&#x27;);
   function H(){return HOURS[S.hours]}
   function esc(s){return String(s).replace(/[&amp;&lt;&gt;&quot;]/g,function(c){return {&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;}[c]})}
@@ -858,7 +867,8 @@ body{background:var(--wash)}
       &#x27;&lt;div class=&quot;af&quot;&gt;&lt;label for=&quot;fAmt&quot;&gt;定存外幣金額&lt;/label&gt;&lt;div class=&quot;ainp&#x27;+(S.ferr&amp;&amp;e?&#x27; bad&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;input id=&quot;fAmt&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; value=&quot;&#x27;+(S.amt||&#x27;&#x27;)+&#x27;&quot;&#x27;+(S.ferr&amp;&amp;e?&#x27; aria-invalid=&quot;true&quot; aria-describedby=&quot;fAmtE&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;span&gt;元&lt;/span&gt;&lt;/div&gt;&#x27;+
         (S.ferr&amp;&amp;e?&#x27;&lt;p class=&quot;aerr&quot; id=&quot;fAmtE&quot; role=&quot;alert&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:&#x27;&#x27;)+
         &#x27;&lt;div class=&quot;abtns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;agb&quot; data-proto=&quot;最低存額資料&quot;&gt;轉存定期存款最低存額資料&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;agb&quot; data-proto=&quot;定存試算&quot;&gt;定存試算&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;af&quot;&gt;&lt;span class=&quot;aflab&quot; id=&quot;fTermL&quot;&gt;定存期別&lt;/span&gt;&lt;div class=&quot;asel&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;aselb&quot; data-termpick aria-haspopup=&quot;dialog&quot; aria-labelledby=&quot;fTermL fTermV&quot;&gt;&lt;span id=&quot;fTermV&quot;&gt;&#x27;+tl(p)+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;+CHEVD+&#x27;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;af&quot;&gt;&lt;span class=&quot;aflab&quot; id=&quot;fTermL&quot;&gt;定存期別&lt;/span&gt;&lt;div class=&quot;aro&quot; id=&quot;fTermV&quot; role=&quot;textbox&quot; aria-readonly=&quot;true&quot; aria-labelledby=&quot;fTermL&quot; aria-describedby=&quot;fTermH&quot;&gt;&#x27;+tl(p)+&#x27;&lt;/div&gt;&#x27;+
+        &#x27;&lt;p class=&quot;arohint&quot; id=&quot;fTermH&quot;&gt;依「比較收益」所選方案帶入；如需變更，請返回上一步重新選擇。&lt;/p&gt;&#x27;+
         &#x27;&lt;div class=&quot;abtns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;agb&quot; data-proto=&quot;外匯存款牌告利率&quot;&gt;外匯存款牌告利率&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
       &#x27;&lt;section class=&quot;nsec&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;nsh&quot; data-nsec aria-expanded=&quot;&#x27;+!S.nsecC+&#x27;&quot; aria-controls=&quot;nsl&quot;&gt;&lt;span class=&quot;nico&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+(S.nsecC?&#x27;+&#x27;:&#x27;−&#x27;)+&#x27;&lt;/span&gt;注意事項&lt;/button&gt;&#x27;+(S.nsecC?&#x27;&#x27;:&#x27;&lt;ul class=&quot;nsl&quot; id=&quot;nsl&quot;&gt;&#x27;+NOTES.map(function(x){return &#x27;&lt;li&gt;&#x27;+x+&#x27;&lt;/li&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/ul&gt;&#x27;)+&#x27;&lt;/section&gt;&#x27;+
     &#x27;&lt;/div&gt;&#x27;+
@@ -885,7 +895,9 @@ body{background:var(--wash)}
       &#x27;&lt;div class=&quot;arow rad&#x27;+(S.errs.pay?&#x27; bad&#x27;:&#x27;&#x27;)+&#x27;&quot; id=&quot;payBox&quot;&gt;&lt;span class=&quot;ak&quot; id=&quot;payT&quot;&gt;付息方式：&lt;/span&gt;&lt;div class=&quot;arad&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;payT&quot;&gt;&#x27;+
         [&#x27;end&#x27;,&#x27;month&#x27;].map(function(k){var dis=k===&#x27;month&#x27;&amp;&amp;!!p.d;return &#x27;&lt;label&#x27;+(dis?&#x27; class=&quot;dis&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;input type=&quot;radio&quot; name=&quot;pay&quot; value=&quot;&#x27;+k+&#x27;&quot;&#x27;+(S.pay===k?&#x27; checked&#x27;:&#x27;&#x27;)+(dis?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;span&gt;&#x27;+PAY[k][0]+&#x27;&lt;/span&gt;&lt;/label&gt;&#x27;}).join(&#x27;&#x27;)+
         (S.errs.pay?&#x27;&lt;p class=&quot;aerr&quot; role=&quot;alert&quot;&gt;請選擇付息方式&lt;/p&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;acd&quot; role=&quot;timer&quot; aria-live=&quot;off&quot;&gt;&lt;svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;M12 7v5l3 2&quot;/&gt;&lt;/svg&gt;&lt;span&gt;請於 &lt;b id=&quot;cdN&quot;&gt;&#x27;+S.cd+&#x27;&lt;/b&gt; 秒之內完成交易，否則交易將取消！&lt;/span&gt;&lt;/div&gt;&#x27;+
     &#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+
+    (S.cdOut?&#x27;&lt;div class=&quot;apick-scrim&quot;&gt;&lt;div class=&quot;acdm&quot; role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;cdT&quot; aria-describedby=&quot;cdD&quot;&gt;&lt;h3 id=&quot;cdT&quot;&gt;交易已逾時&lt;/h3&gt;&lt;p id=&quot;cdD&quot;&gt;您未於 60 秒內完成交易，本次交易已取消，請重新確認資料後再送出。&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;adark&quot; data-cdok&gt;確定&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;:&#x27;&#x27;)+
     &#x27;&lt;div class=&quot;foot afoot two&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;agray&quot; data-go=&quot;3&quot;&gt;取消&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;adark&quot; data-confirm&gt;下一步&lt;/button&gt;&lt;/div&gt;&#x27;;
     function tr(k,v){return &#x27;&lt;div class=&quot;arow&quot;&gt;&lt;span class=&quot;ak&quot;&gt;&#x27;+k+&#x27;：&lt;/span&gt;&lt;span class=&quot;av&quot;&gt;&#x27;+v+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;}
   }
@@ -910,9 +922,18 @@ body{background:var(--wash)}
     var nb=app.querySelector(&#x27;.body&#x27;);if(nb&amp;&amp;same)nb.scrollTop=st;
     try{if(parent!==window&amp;&amp;parent.FD_onRender)parent.FD_onRender({step:S.step,hours:S.hours,home:S.home})}catch(e){}
     var b2=app.querySelector(&#x27;#b2&#x27;);if(b2){var mini=function(){var ab=app.querySelector(&#x27;#amt&#x27;),m=app.querySelector(&#x27;#amtMini&#x27;);if(ab&amp;&amp;m)m.classList.toggle(&#x27;show&#x27;,ab.getBoundingClientRect().bottom&lt;b2.getBoundingClientRect().top+4)};b2.addEventListener(&#x27;scroll&#x27;,mini,{passive:true});mini()}
+    cdSync();
     if(focusSel){var f=app.querySelector(focusSel);if(f){f.focus({preventScroll:!!same});if(f.id===&#x27;amt&#x27;)f.setSelectionRange(f.value.length,f.value.length)}}
   }
-  function go(n){S.step=n;S.otp=false;render();var b=app.querySelector(&#x27;.body&#x27;);if(b)b.scrollTop=0}
+  var cdT=null;
+  function cdSync(){
+    if(S.step===4&amp;&amp;!S.cdOut){if(!cdT)cdT=setInterval(function(){
+      S.cd=Math.max(0,S.cd-1);var n=app.querySelector(&#x27;#cdN&#x27;);if(n)n.textContent=S.cd;
+      if(S.cd&lt;=0){clearInterval(cdT);cdT=null;S.cdOut=true;render(&#x27;[data-cdok]&#x27;)}
+    },1000)}
+    else if(cdT){clearInterval(cdT);cdT=null}
+  }
+  function go(n){if(n===4){S.cd=60;S.cdOut=false}S.step=n;S.otp=false;render();var b=app.querySelector(&#x27;.body&#x27;);if(b)b.scrollTop=0}
   var tt;function toast(m){S.toast=m;clearTimeout(tt);tt=setTimeout(function(){S.toast=&#x27;&#x27;;var t=app.querySelector(&#x27;.toast&#x27;);if(t)t.remove()},2400)}
   app.addEventListener(&#x27;click&#x27;,function(e){
     if(e.target.hasAttribute&amp;&amp;e.target.hasAttribute(&#x27;data-pickclose&#x27;)){S.termPick=false;render(&#x27;[data-termpick]&#x27;);return}
@@ -928,6 +949,7 @@ body{background:var(--wash)}
     if(t.dataset.limit){S.limit=t.dataset.limit;var ids=visible().map(function(p){return p.id}),before=S.sel.length;S.sel=S.sel.filter(function(id){return ids.indexOf(id)&gt;-1});var rm=before-S.sel.length;if(rm)toast(&#x27;已移除不在範圍內的 &#x27;+rm+&#x27; 項方案&#x27;);render(&#x27;[data-limit=&quot;&#x27;+S.limit+&#x27;&quot;]&#x27;);return}
     if(t.dataset.amt){S.amt=Number(t.dataset.amt);render();return}
     if(t.dataset.pick){S.pick=t.dataset.pick;S.mat=null;S.pay=null;S.errs={};S.ferr=false;S.nsecC=false;S.termPick=false;go(3);return}
+    if(t.hasAttribute(&#x27;data-cdok&#x27;)){S.cdOut=false;go(3);return}
     if(t.hasAttribute(&#x27;data-nsec&#x27;)){S.nsecC=!S.nsecC;render(&#x27;[data-nsec]&#x27;);return}
     if(t.hasAttribute(&#x27;data-termpick&#x27;)){S.termPick=true;render(&#x27;.apl [aria-selected=true]&#x27;);return}
     if(t.dataset.term){S.pick=t.dataset.term;if(S.pay===&#x27;month&#x27;&amp;&amp;P.find(function(x){return x.id===S.pick}).d)S.pay=null;S.termPick=false;render(&#x27;[data-termpick]&#x27;);return}
