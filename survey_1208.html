@@ -76,10 +76,6 @@
   #done{display:none}
   .done-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 24px;text-align:center;margin-top:24px}
   .done-card h2{color:var(--red);margin:0 0 6px}
-  .summary{text-align:left;margin:20px auto 0;max-width:720px;font-size:18px}
-  .summary table{width:100%;border-collapse:collapse}
-  .summary th,.summary td{padding:8px 6px;border-bottom:1px solid #EEE;vertical-align:top}
-  .summary th{color:var(--red);text-align:left;font-size:18px;border-bottom:2px solid var(--red)}
   footer{text-align:center;color:var(--muted);font-size:18px;padding:24px 0}
   @media (max-width:600px){
     h1{font-size:28px}
@@ -153,11 +149,10 @@
   <section id="done" aria-live="polite">
     <div class="done-card">
       <h2>感謝您的填答！</h2>
-      <p id="doneMsg">您的回覆已記錄。</p>
+      <p>您的回覆已送出。</p>
       <div class="actions">
-        <button type="button" class="btn ghost" id="editAgain">返回修改</button>
+        <button type="button" class="btn primary" id="backToSurvey">回到問卷</button>
       </div>
-      <div class="summary" id="summary"></div>
     </div>
   </section>
 </main>
@@ -166,7 +161,7 @@
 
 <script>
 /* 若要把填答送到 Google Sheets，請把 Apps Script 網頁應用程式的網址貼在這裡；留空則只在頁面上產生結果並提供 CSV 下載。 */
-const SUBMIT_URL = 'https://script.google.com/u/0/home/projects/1j7It5Kp_KASjWlJCpjX8L-9O0CF9PVxoiI85GgpKku8tD-sjZOS8nmTB/edit';
+const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbwwG_GZXDT_nr1e4GjfVmRe_JezkGnkVby2nSr7xMsNrwYcOaD45UeO3T8zuVjVRnehlQ/exec';
 
 /* 順序依照外匯體驗點子商城的功能排序 */
 const FEATURES = [
@@ -335,18 +330,6 @@ function load() {
 }
 
 /* ---------- submit ---------- */
-function buildRows() {
-  const rows = [['題號', '題目', '回答', '說明'], ['—', '分行代碼', state.branch, '']];
-  FEATURES.forEach(f => {
-    rows.push([`Q${f.no}-1`, `${f.name}｜推薦度`, state.nps[f.no], '']);
-    const js = (state.issues[f.no] || []).slice().sort((a, b) => a - b);
-    if (!js.length) rows.push([`Q${f.no}-2`, `${f.name}｜需改進問題`, '（未勾選）', '']);
-    js.forEach(j => rows.push([`Q${f.no}-2`, `${f.name}｜需改進問題`, ISSUES[j], state.reasons[`${f.no}-${j}`] || '']));
-  });
-  rows.push(['Q8', '整體體驗回饋', state.q8 || '（未填寫）', '']);
-  state.rank.forEach((f, i) => rows.push(['Q9', `上線優先排序｜第 ${i + 1} 名`, FEATURES[f - 1].name, '']));
-  return rows;
-}
 /* 送到 Google 試算表的格式：一位填答者一列，欄名保留題號 */
 function buildSheetPayload() {
   const headers = ['提交時間', '分行代碼'];
@@ -385,30 +368,43 @@ document.getElementById('survey').addEventListener('submit', async e => {
     firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  formErr.style.display = 'none';
-
-  const msg = document.getElementById('doneMsg');
-  if (SUBMIT_URL) {
-    try {
-      await fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(buildSheetPayload()) });
-      msg.textContent = '您的回覆已送出，以下是本次填答內容。';
-      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
-    } catch (err) {
-      msg.textContent = '目前無法連線送出，請稍後再試，或洽承辦人員。';
-    }
-  } else {
-    msg.textContent = '以下是本次填答內容。';
+  if (!SUBMIT_URL) {
+    formErr.textContent = '問卷尚未設定收件網址，暫時無法送出，請洽承辦人員。';
+    formErr.style.display = 'block';
+    return;
   }
-  const rows = buildRows().map(r => r.slice(1)); // 頁面上不顯示題號
-  document.getElementById('summary').innerHTML = '<table><tr>' + rows[0].map(h => `<th>${h}</th>`).join('') + '</tr>' +
-    rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${String(c).replace(/[&<>]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[s]))}</td>`).join('') + '</tr>').join('') + '</table>';
+  const btn = e.submitter || document.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = '送出中…';
+  try {
+    await fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(buildSheetPayload()) });
+  } catch (err) {
+    formErr.textContent = '目前無法連線送出，請稍後再試，或洽承辦人員。';
+    formErr.style.display = 'block';
+    btn.disabled = false; btn.textContent = '送出問卷';
+    return;
+  }
+  formErr.style.display = 'none';
+  btn.disabled = false; btn.textContent = '送出問卷';
+  resetSurvey();
   document.getElementById('survey').style.display = 'none';
   document.getElementById('done').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-document.getElementById('editAgain').addEventListener('click', () => {
+
+/* 送出後清空，讓下一位可以重新填寫 */
+function resetSurvey() {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  Object.keys(state.nps).forEach(f => document.querySelectorAll(`.nps button[data-f="${f}"]`).forEach(x => { x.setAttribute('aria-pressed', false); x.setAttribute('aria-checked', false); }));
+  Object.entries(state.issues).forEach(([f, js]) => js.forEach(j => setIssue(+f, j, false)));
+  document.querySelectorAll('.reason input').forEach(i => { i.value = ''; });
+  state.branch = ''; state.nps = {}; state.issues = {}; state.reasons = {}; state.q8 = ''; state.rank = [];
+  branch.value = ''; q8.value = '';
+  renderRank(); updateProgress();
+}
+document.getElementById('backToSurvey').addEventListener('click', () => {
   document.getElementById('done').style.display = 'none';
   document.getElementById('survey').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 load();
