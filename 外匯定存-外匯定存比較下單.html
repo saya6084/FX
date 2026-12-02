@@ -392,6 +392,14 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .proj .rt{font-size:20px;font-weight:900;color:var(--ci);font-variant-numeric:tabular-nums;text-align:right;line-height:1.15;white-space:nowrap}
 .proj .rt small{display:block;font-size:11px;font-weight:600;color:var(--ink-3)}
 .proj .sub{grid-column:2/4;font-size:12px;color:var(--ink-3)}
+.proj .nm small{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--ink-3)}
+.proj .nm small em{font-style:normal;font-weight:700;color:var(--ink-2)}
+.proj .nm small .tag{margin-right:6px}
+.proj .nm small .rtx{white-space:nowrap}
+.proj .rt .twd{display:table;margin:5px 0 0 auto;padding:2px 9px;border-radius:999px;background:#f7f1e3;color:#6f5424;font-size:12.5px;font-weight:700;line-height:1.5}
+.calcnote{display:flex;gap:6px;align-items:flex-start;margin:0;padding:0 2px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.calcnote i{flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.calcnote b{color:var(--ink-2)}
 .proj:has(input:checked){border-color:var(--ci);background:var(--ci-tint)}
 .proj:focus-within{box-shadow:0 0 0 3px rgba(160,0,57,.18)}
 .cta{min-height:50px;border:0;border-radius:12px;background:var(--ci);color:#fff;font-size:16px;font-weight:800;cursor:pointer;width:100%}
@@ -800,15 +808,16 @@ body{background:var(--wash)}
   }
   function v1(){
     if(S.gate)return bar(&#x27;美元高利定存方案&#x27;,&#x27;0&#x27;)+&#x27;&lt;div class=&quot;gatewrap&quot;&gt;&lt;div class=&quot;gcard&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;gT&quot;&gt;&lt;h3 id=&quot;gT&quot; tabindex=&quot;-1&quot;&gt;注意事項&lt;/h3&gt;&lt;div class=&quot;ntb&quot;&gt;&lt;ul&gt;&#x27;+ntList()+&#x27;&lt;/ul&gt;&lt;/div&gt;&lt;div class=&quot;gfoot&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cta&quot; data-gok&gt;確定&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
-    var vis=visible(),n=S.sel.length;
+    var vis=visible(),n=S.sel.length,TWD_BUY=32.89;
     var lim=[[&#x27;all&#x27;,&#x27;全部&#x27;],[&#x27;3&#x27;,&#x27;3 個月內&#x27;],[&#x27;6&#x27;,&#x27;6 個月內&#x27;],[&#x27;12&#x27;,&#x27;1 年內&#x27;]];
     var btnTxt=n===0?&#x27;請勾選至少 2 項方案&#x27;:n===1?&#x27;再選 1 項即可比較&#x27;:&#x27;比較已選 &#x27;+n+&#x27; 項方案&#x27;;
     return bar(&#x27;美元高利定存方案&#x27;,&#x27;0&#x27;)+
     &#x27;&lt;div class=&quot;body&quot;&gt;&#x27;+banner()+held()+
       &#x27;&lt;p class=&quot;fxline&quot;&gt;&lt;span class=&quot;fxp&quot; aria-hidden=&quot;true&quot;&gt;TWD → USD&lt;/span&gt;以新臺幣結購美元存入，到期領回美元&lt;/p&gt;&#x27;+
       &#x27;&lt;div class=&quot;box&quot;&gt;&lt;p class=&quot;cap&quot;&gt;資金可運用期間&lt;/p&gt;&lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;資金可運用期間&quot;&gt;&#x27;+lim.map(function(x){return &#x27;&lt;button type=&quot;button&quot; data-limit=&quot;&#x27;+x[0]+&#x27;&quot; aria-pressed=&quot;&#x27;+(S.limit===x[0])+&#x27;&quot;&gt;&#x27;+x[1]+&#x27;&lt;/button&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;p class=&quot;calcnote&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;i&lt;/i&gt;&lt;span&gt;以 &lt;b&gt;USD 10,000&lt;/b&gt; 試算；新臺幣金額以本行即期買入匯率 &lt;b&gt;&#x27;+TWD_BUY+&#x27;&lt;/b&gt; 換算，實際以到期時匯率為準。&lt;/span&gt;&lt;/p&gt;&#x27;+
       &#x27;&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;符合條件 &#x27;+vis.length+&#x27; 項&lt;/span&gt;&lt;span&gt;已選 &lt;b&gt;&#x27;+n+&#x27;&lt;/b&gt; 項&lt;/span&gt;&lt;/div&gt;&#x27;+
-      vis.map(function(p){var on=S.sel.indexOf(p.id)&gt;-1,hc=S.holdings.filter(function(h){return h.id===p.id}).length;return &#x27;&lt;label class=&quot;proj&quot;&gt;&lt;input type=&quot;checkbox&quot; data-sel=&quot;&#x27;+p.id+&#x27;&quot;&#x27;+(on?&#x27; checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;span class=&quot;nm&quot;&gt;美元定存・&#x27;+p.name+&#x27;&lt;/span&gt;&lt;span class=&quot;rt&quot;&gt;&lt;small&gt;到期利息約&lt;/small&gt;USD &#x27;+money(10000*p.rate/100*p.m/12)+&#x27;&lt;/span&gt;&lt;span class=&quot;sub&quot;&gt;&#x27;+(hc?&#x27;&lt;span class=&quot;tag&quot;&gt;已承作&#x27;+(hc&gt;1?&#x27; &#x27;+hc+&#x27; 筆&#x27;:&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;優惠年利率 &#x27;+p.rate.toFixed(3)+&#x27;%・以 USD 10,000 試算&lt;/span&gt;&lt;/label&gt;&#x27;}).join(&#x27;&#x27;)+
+      vis.map(function(p){var on=S.sel.indexOf(p.id)&gt;-1,hc=S.holdings.filter(function(h){return h.id===p.id}).length;return &#x27;&lt;label class=&quot;proj&quot;&gt;&lt;input type=&quot;checkbox&quot; data-sel=&quot;&#x27;+p.id+&#x27;&quot;&#x27;+(on?&#x27; checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;span class=&quot;nm&quot;&gt;美元定存・&#x27;+p.name+&#x27;&lt;small&gt;&#x27;+(hc?&#x27;&lt;span class=&quot;tag&quot;&gt;已承作&#x27;+(hc&gt;1?&#x27; &#x27;+hc+&#x27; 筆&#x27;:&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;span class=&quot;rtx&quot;&gt;優惠年利率 &lt;em&gt;&#x27;+p.rate.toFixed(3)+&#x27;%&lt;/em&gt;&lt;/span&gt;&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;rt&quot;&gt;&lt;small&gt;到期利息約&lt;/small&gt;USD &#x27;+money(10000*p.rate/100*p.m/12)+&#x27;&lt;span class=&quot;twd&quot;&gt;≈ 新臺幣 &#x27;+Math.round(Math.round(10000*p.rate/100*p.m/12*100)/100*TWD_BUY).toLocaleString(&#x27;en-US&#x27;)+&#x27; 元&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&#x27;}).join(&#x27;&#x27;)+
     &#x27;&lt;/div&gt;&#x27;+
     &#x27;&lt;div class=&quot;foot&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cta&quot; data-go=&quot;2&quot;&#x27;+(n&lt;2?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+btnTxt+&#x27;&lt;/button&gt;&lt;/div&gt;&#x27;;
   }
