@@ -774,14 +774,16 @@ html.pw-locked body{visibility:hidden}
     'ot-item-2': 'thumbs/ot-item-2.png'
   };
 
-  const CATEGORIES = ['旅遊備鈔', '外匯買賣', '外匯定存', '匯出匯款', '其他', '暫緩開發'];
+  const CATEGORIES = ['第二階段', '第一階段', '暫緩開發'];
   const CAT_ICONS = {
     '外匯買賣': 'M7 7h11l-3-3M17 17H6l3 3',
     '外匯定存': 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
     '匯出匯款': 'M12 21V9M7 14l5-5 5 5M4 3h16',
     '旅遊備鈔': 'M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 10v4M18 10v4',
     '其他': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
-    '暫緩開發': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6'
+    '暫緩開發': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6',
+    '第一階段': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10.5 9 12.5 7.5V16.5',
+    '第二階段': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 0 1 5 0c0 2.2-5 3.8-5 6.5h5'
   };
   const JOURNEYS = { f1: 'F1-1 隨手換匯', f2: 'F2-2 避免撲空跨行', f3: 'F3-1 極速隱形驗證', f4: 'F4-1 無卡極速取鈔', f5: 'F5-2 零碎外幣回收', fx: '外匯買賣', fd: '外匯定存', rm: '匯出匯款', ot: '其他' };
   const JOURNEY_ORDER = ['f1', 'f2', 'f3', 'f4', 'f5', 'fx', 'fd', 'rm', 'ot'];
@@ -790,26 +792,26 @@ html.pw-locked body{visibility:hidden}
   const ITEMS = [
     { id: 'f1-item-1', j: 'f1', cat: '暫緩開發', title: '「佛系旅遊基金」智能定投', summary: '輸入預計出發月份與目標金額，系統運算均價，低於均價自動小額扣款買入。', features: ['設定出發月份與目標金額', '低於均價時自動小額買入'], benefit: '不用盯盤也能分批買在相對低點', diff: 3, platforms: ['APP', '網銀'], with: '' },
     { id: 'f1-item-2', j: 'f1', cat: '暫緩開發', title: '相對低點「預先授權」機制', summary: '提前設定「若跌破某匯率自動買入」，系統後台觸發即自動成交，免盯盤。', features: ['自訂觸發匯率與買入金額', '達標後台自動成交並通知'], benefit: '把「等低點」交給系統，不再錯過時機', diff: 3, platforms: ['APP', '網銀'], with: '' },
-    { id: 'f1-item-4', j: 'f1', cat: '旅遊備鈔', title: '「匯率天氣報」極簡指標', summary: '以晴雨氣象圖直觀呈現，方便使用者快速掌握匯率趨勢。', features: ['以晴、多雲、雨等 5 種天氣呈現', '一眼比較多種外幣，轉晴時推播提醒'], benefit: '降低換匯判斷門檻，新手也敢下手', diff: 2, platforms: ['APP', '網銀', '官網'], with: '' },
-    { id: 'f1-item-7', j: 'f1', cat: '旅遊備鈔', title: 'BUBI GO 快速買賣', summary: '匯率大跌發送推播時，長按通知並透過 Face ID 快速登入APP，3 秒內完成結匯交易。', features: ['匯率大跌即時推播', '長按通知以 Face ID 快速登入APP'], benefit: '縮短從看到好匯率到成交的距離，不再錯過好匯率時機', diff: 4, platforms: ['APP'], with: '' },
-    { id: 'f1-item-8', j: 'f1', cat: '旅遊備鈔', title: '專屬外幣桌面 Widget', summary: '極簡手機桌面小工具，顯示當前匯率與自訂快捷鍵，點擊快速下單，驗證後進入 App 確認交易。', features: ['桌面常駐匯率、走勢與接近低點提示', '自訂快捷金額，Face ID 後接續 App 下單'], benefit: '從桌面快速開啟 App，縮短查價到下單的操作', diff: 3, platforms: ['APP'], with: '' },
-    { id: 'f1-item-15', j: 'f1', cat: '旅遊備鈔', title: '主題式虛擬行李箱帳戶', summary: '包裝成「特定旅程行李箱」，買進時呈現投入動畫，增添專屬感與行前儀式感。', features: ['依旅程建立專屬外幣帳戶', '買進時呈現投入動畫'], benefit: '增加行前儀式感，提高持續存外幣意願', diff: 2, platforms: ['APP'], with: '' },
+    { id: 'f1-item-4', j: 'f1', cat: '第二階段', title: '「匯率天氣報」極簡指標', summary: '以晴雨氣象圖直觀呈現，方便使用者快速掌握匯率趨勢。', features: ['以晴、多雲、雨等 5 種天氣呈現', '一眼比較多種外幣，轉晴時推播提醒'], benefit: '降低換匯判斷門檻，新手也敢下手', diff: 2, platforms: ['APP', '網銀', '官網'], with: '' },
+    { id: 'f1-item-7', j: 'f1', cat: '第二階段', title: 'BUBI GO 快速買賣', summary: '匯率大跌發送推播時，長按通知並透過 Face ID 快速登入APP，3 秒內完成結匯交易。', features: ['匯率大跌即時推播', '長按通知以 Face ID 快速登入APP'], benefit: '縮短從看到好匯率到成交的距離，不再錯過好匯率時機', diff: 4, platforms: ['APP'], with: '' },
+    { id: 'f1-item-8', j: 'f1', cat: '第二階段', title: '專屬外幣桌面 Widget', summary: '極簡手機桌面小工具，顯示當前匯率與自訂快捷鍵，點擊快速下單，驗證後進入 App 確認交易。', features: ['桌面常駐匯率、走勢與接近低點提示', '自訂快捷金額，Face ID 後接續 App 下單'], benefit: '從桌面快速開啟 App，縮短查價到下單的操作', diff: 3, platforms: ['APP'], with: '' },
+    { id: 'f1-item-15', j: 'f1', cat: '第二階段', title: '主題式虛擬行李箱帳戶', summary: '包裝成「特定旅程行李箱」，買進時呈現投入動畫，增添專屬感與行前儀式感。', features: ['依旅程建立專屬外幣帳戶', '買進時呈現投入動畫'], benefit: '增加行前儀式感，提高持續存外幣意願', diff: 2, platforms: ['APP'], with: '' },
     { id: 'f1-item-18', j: 'f1', cat: '暫緩開發', title: '階梯式通關獎勵機制', summary: '當線上買進累積達里程碑，解鎖實體特權（如貴賓室時數），疊加期待。', features: ['累積買進達里程碑解鎖權益', '提供貴賓室時數等實體特權'], benefit: '以獎勵疊加期待，帶動線上換匯量', diff: 3, platforms: ['APP'], with: '' },
     { id: 'f4-item-1', j: 'f4', cat: '暫緩開發', title: 'App 預約快取條碼', summary: '在路上先選好幣別與面額，產生限時 QR Code，抵達機台直接掃碼。', features: ['在路上預選幣別與面額', '抵達機台掃碼即取鈔'], benefit: '機台前只剩核身，縮短等候時間', diff: 4, platforms: ['APP', 'ATM'], with: '' },
     { id: 'f5-item-5', j: 'f5', cat: '暫緩開發', title: '「碎銀投資」微型無痛理財', summary: '存回的零錢自動免手續費轉投入特定美股零股，包裝成投資驚喜。', features: ['存回零錢免手續費轉投資', '包裝成投資驚喜'], benefit: '把零碎外幣導入理財，深化往來', diff: 4, platforms: ['APP'], with: '' },
-    { id: 'fx-item-1', j: 'fx', cat: '外匯買賣', title: '即期外匯走勢圖輔助', summary: '在換匯畫面直接參考近期走勢與歷史匯率，查完資訊即可接續原本的設定。', features: ['換匯畫面內查看近期走勢', '展開歷史匯率查詢，不離開交易'], benefit: '減少為了查資料而離開交易畫面', diff: 3, platforms: ['APP'], with: '' },
+    { id: 'fx-item-1', j: 'fx', cat: '第一階段', title: '即期外匯走勢圖輔助', summary: '在換匯畫面直接參考近期走勢與歷史匯率，查完資訊即可接續原本的設定。', features: ['換匯畫面內查看近期走勢', '展開歷史匯率查詢，不離開交易'], benefit: '減少為了查資料而離開交易畫面', diff: 3, platforms: ['APP'], with: '' },
     { id: 'fx-item-2', j: 'fx', cat: '暫緩開發', title: '交易逾時保留設定', summary: '交易確認頁倒數計時，返回時保留扣帳與入帳帳號；逾時後可從鈴鐺通知接續填寫並重新取得匯率。', features: ['確認頁倒數，返回保留帳號', '逾時後由通知接續未完成交易'], benefit: '減少逾時後重選帳號與重找交易入口的負擔', diff: 3, platforms: ['APP', '網銀'], with: '' },
-    { id: 'fx-item-3', j: 'fx', cat: '外匯買賣', title: '官網外匯快捷服務', summary: '將即期外匯走勢與需求導引直接放在官網外匯選單，查詢資訊與找服務都能在同一層開始。', features: ['選單內即看即期外匯走勢、可切換幣別', '用「我要做什麼」找到對應服務入口'], benefit: '減少逐層尋找與猜測功能名稱，容易取得外匯資訊及入口', diff: 3, platforms: ['官網'], with: '' },
-    { id: 'fx-item-4', j: 'fx', cat: '外匯買賣', title: '換匯平均成本', summary: '在外幣帳戶總覽查看各幣別餘額、換匯平均成本與等值新臺幣參考餘額，點選幣別即可進入交易明細。', features: ['各幣別餘額、換匯平均成本與等值新臺幣參考餘額', '點選幣別查看交易明細'], benefit: '掌握外幣持有狀況，方便查閱資金進出', diff: 3, platforms: ['APP', '網銀'], with: '' },
-    { id: 'fx-item-5', j: 'fx', cat: '外匯買賣', title: '預約換匯', summary: '依需求選擇定期或指定日期換匯，設定幣別、金額及交易性質，並在預約清單查看與管理尚未執行的交易。', features: ['定期或指定日期預約換匯', '查詢並管理預約清單'], benefit: '提前安排外幣準備，需求變動也能調整', diff: 3, platforms: ['APP', '網銀'], with: '' },
-    { id: 'fx-item-6', j: 'fx', cat: '外匯買賣', title: '外幣鯨管家', summary: '建立未來扣款總表，彙整各幣別預定支出與帳戶餘額，試算餘裕與缺口，並以 BUBI 寶物罐呈現備妥進度，缺口一鍵帶入結購外匯。', features: ['未來扣款總表，新增、編輯與管理各幣別支出', '餘裕與缺口試算，BUBI 寶物罐顯示備妥進度', '缺口金額一鍵帶入結購外匯'], benefit: '提前掌握外幣是否足以支付重大扣款，降低餘額不足的焦慮', diff: 4, platforms: ['APP'], with: '' },
-    { id: 'fd-item-1', j: 'fd', cat: '外匯定存', title: '定存到期體驗旅程', summary: '由登入後首頁的到期通知進入明細，掌握到期倒數與本息，切換大字版並規劃後續資金用途。', features: ['首頁到期通知，點選直達定存明細', '一鍵切換大字版，長者閱讀更清晰', '續存或轉投資建議，並提供理專通道'], benefit: '主動提醒並引導下一步，減少資金閒置、提升續存與轉投資', diff: 3, platforms: ['APP', '網銀'], with: '' },
-    { id: 'fd-item-2', j: 'fd', cat: '外匯定存', title: '美元高利定存方案', summary: '在「新臺幣存款轉外匯定期存款」之下新增美元專屬入口，比較各天期到期利息後，一次完成結匯與定存。', features: ['以到期利息比較各天期，標示利息最多', '即時檢查扣款餘額與每日結匯上限', '沿用現行填寫與確認畫面，自動帶入'], benefit: '先看懂能拿多少利息再承作，把試算與下單合為一條流程', diff: 4, platforms: ['APP', '網銀'], with: '' },
-    { id: 'rm-item-1', j: 'rm', cat: '匯出匯款', title: '全額到行', summary: '已臨櫃約定並符合條件的受款人會標示「全額到行」，交易中清楚說明中間銀行與受款行可能收取的費用。', features: ['已約定受款人標示「全額到行」', '提示中間銀行與受款行費用', '確認頁核對受款人、金額與費用'], benefit: '匯款前看懂適用條件與費用，降低到帳金額的不確定感', diff: 3, platforms: ['網銀', 'APP'], with: '' },
-    { id: 'rm-item-2', j: 'rm', cat: '匯出匯款', title: '進度與剩餘步驟提示', summary: '以進度列呈現匯出匯款的四個階段，同步顯示目前步驟、待辦事項與剩餘步驟。', features: ['進度列標示目前階段與總步驟', '各階段同步顯示待辦事項', '受款人資料自動帶入後續步驟'], benefit: '隨時掌握交易進度，減少漏做與重複確認', diff: 3, platforms: ['網銀', 'APP'], with: '' },
-    { id: 'rm-item-3', j: 'rm', cat: '匯出匯款', title: '七大海外匯款服務指南', summary: '以七大海外匯款情境取代專業業務名稱，點選情境後由外匯小幫手 BUBI 引導，分流至臨櫃或網路銀行辦理。', features: ['七大匯款情境卡片，一眼找到用途', 'BUBI 互動提問，引導選擇辦理管道', '網銀路徑確認受款人是否已約定'], benefit: '不懂匯款業務名稱也能快速找到合適的辦理方式', diff: 3, platforms: ['網銀', '官網'], with: '' },
-    { id: 'ot-item-1', j: 'ot', cat: '其他', title: '外匯匯入款申報／查詢', summary: '收到匯入款通知後，登入行動銀行查詢款項，確認匯款資訊並選擇申報性質，完成線上申報與結果回查。', features: ['從到款通知或外匯選單進入查詢／申報', '依期間查詢，清楚辨識待申報款項', '常用申報性質快選，送出後隨時回查'], benefit: '串接到款通知、確認與申報結果，減少切換服務與重複確認', diff: 4, platforms: ['APP'], with: '' },
-    { id: 'ot-item-2', j: 'ot', cat: '其他', title: '申請存款帳戶存摺封面', summary: '選擇存款帳戶並設定文件開啟密碼，即可預覽並下載受密碼保護的存摺封面。', features: ['支援新臺幣與外幣存款帳戶', '整合銀行、分行、SWIFT CODE、帳號與戶名', '自訂文件密碼，預覽後再下載'], benefit: '需要提供收款帳戶資料時，快速取得清楚的存摺封面', diff: 2, platforms: ['APP'], with: '' }
+    { id: 'fx-item-3', j: 'fx', cat: '第一階段', title: '官網外匯快捷服務', summary: '將即期外匯走勢與需求導引直接放在官網外匯選單，查詢資訊與找服務都能在同一層開始。', features: ['選單內即看即期外匯走勢、可切換幣別', '用「我要做什麼」找到對應服務入口'], benefit: '減少逐層尋找與猜測功能名稱，容易取得外匯資訊及入口', diff: 3, platforms: ['官網'], with: '' },
+    { id: 'fx-item-4', j: 'fx', cat: '第一階段', title: '換匯平均成本', summary: '在外幣帳戶總覽查看各幣別餘額、換匯平均成本與等值新臺幣參考餘額，點選幣別即可進入交易明細。', features: ['各幣別餘額、換匯平均成本與等值新臺幣參考餘額', '點選幣別查看交易明細'], benefit: '掌握外幣持有狀況，方便查閱資金進出', diff: 3, platforms: ['APP', '網銀'], with: '' },
+    { id: 'fx-item-5', j: 'fx', cat: '第一階段', title: '預約換匯', summary: '依需求選擇定期或指定日期換匯，設定幣別、金額及交易性質，並在預約清單查看與管理尚未執行的交易。', features: ['定期或指定日期預約換匯', '查詢並管理預約清單'], benefit: '提前安排外幣準備，需求變動也能調整', diff: 3, platforms: ['APP', '網銀'], with: '' },
+    { id: 'fx-item-6', j: 'fx', cat: '第二階段', title: '外幣鯨管家', summary: '建立未來扣款總表，彙整各幣別預定支出與帳戶餘額，試算餘裕與缺口，並以 BUBI 寶物罐呈現備妥進度，缺口一鍵帶入結購外匯。', features: ['未來扣款總表，新增、編輯與管理各幣別支出', '餘裕與缺口試算，BUBI 寶物罐顯示備妥進度', '缺口金額一鍵帶入結購外匯'], benefit: '提前掌握外幣是否足以支付重大扣款，降低餘額不足的焦慮', diff: 4, platforms: ['APP'], with: '' },
+    { id: 'fd-item-1', j: 'fd', cat: '第二階段', title: '定存到期體驗旅程', summary: '由登入後首頁的到期通知進入明細，掌握到期倒數與本息，切換大字版並規劃後續資金用途。', features: ['首頁到期通知，點選直達定存明細', '一鍵切換大字版，長者閱讀更清晰', '續存或轉投資建議，並提供理專通道'], benefit: '主動提醒並引導下一步，減少資金閒置、提升續存與轉投資', diff: 3, platforms: ['APP', '網銀'], with: '' },
+    { id: 'fd-item-2', j: 'fd', cat: '第二階段', title: '美元高利定存方案', summary: '在「新臺幣存款轉外匯定期存款」之下新增美元專屬入口，比較各天期到期利息後，一次完成結匯與定存。', features: ['以到期利息比較各天期，標示利息最多', '即時檢查扣款餘額與每日結匯上限', '沿用現行填寫與確認畫面，自動帶入'], benefit: '先看懂能拿多少利息再承作，把試算與下單合為一條流程', diff: 4, platforms: ['APP', '網銀'], with: '' },
+    { id: 'rm-item-1', j: 'rm', cat: '第一階段', title: '全額到行', summary: '已臨櫃約定並符合條件的受款人會標示「全額到行」，交易中清楚說明中間銀行與受款行可能收取的費用。', features: ['已約定受款人標示「全額到行」', '提示中間銀行與受款行費用', '確認頁核對受款人、金額與費用'], benefit: '匯款前看懂適用條件與費用，降低到帳金額的不確定感', diff: 3, platforms: ['網銀', 'APP'], with: '' },
+    { id: 'rm-item-2', j: 'rm', cat: '第一階段', title: '進度與剩餘步驟提示', summary: '以進度列呈現匯出匯款的四個階段，同步顯示目前步驟、待辦事項與剩餘步驟。', features: ['進度列標示目前階段與總步驟', '各階段同步顯示待辦事項', '受款人資料自動帶入後續步驟'], benefit: '隨時掌握交易進度，減少漏做與重複確認', diff: 3, platforms: ['網銀', 'APP'], with: '' },
+    { id: 'rm-item-3', j: 'rm', cat: '第一階段', title: '七大海外匯款服務指南', summary: '以七大海外匯款情境取代專業業務名稱，點選情境後由外匯小幫手 BUBI 引導，分流至臨櫃或網路銀行辦理。', features: ['七大匯款情境卡片，一眼找到用途', 'BUBI 互動提問，引導選擇辦理管道', '網銀路徑確認受款人是否已約定'], benefit: '不懂匯款業務名稱也能快速找到合適的辦理方式', diff: 3, platforms: ['網銀', '官網'], with: '' },
+    { id: 'ot-item-1', j: 'ot', cat: '第一階段', title: '外匯匯入款申報／查詢', summary: '收到匯入款通知後，登入行動銀行查詢款項，確認匯款資訊並選擇申報性質，完成線上申報與結果回查。', features: ['從到款通知或外匯選單進入查詢／申報', '依期間查詢，清楚辨識待申報款項', '常用申報性質快選，送出後隨時回查'], benefit: '串接到款通知、確認與申報結果，減少切換服務與重複確認', diff: 4, platforms: ['APP'], with: '' },
+    { id: 'ot-item-2', j: 'ot', cat: '第一階段', title: '申請存款帳戶存摺封面', summary: '選擇存款帳戶並設定文件開啟密碼，即可預覽並下載受密碼保護的存摺封面。', features: ['支援新臺幣與外幣存款帳戶', '整合銀行、分行、SWIFT CODE、帳號與戶名', '自訂文件密碼，預覽後再下載'], benefit: '需要提供收款帳戶資料時，快速取得清楚的存摺封面', diff: 2, platforms: ['APP'], with: '' }
   ];
 
   // 熱門點子排行（依投票結果）；未列入者依原順序排在後面；「暫緩開發」一律排最後
@@ -849,6 +851,8 @@ html.pw-locked body{visibility:hidden}
   const fmtN = n => Number(n).toLocaleString('en-US');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const starsText = n => `<span class="on">${'★'.repeat(n)}</span><span class="off">${'★'.repeat(5 - n)}</span>`;
+  // 小卡分類標籤：沿用原型檔名開頭（-之前）的業務分類，例如「旅遊備鈔」
+  const bizOf = it => { const f = PROTOTYPES[it.id]; return f ? f.split('-')[0] : it.cat; };
   const iconSvg = (cat, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${CAT_ICONS[cat]}"/></svg>`;
   const hasFilter = () => state.cats.length || state.diffMin || state.platforms.length || state.sort !== 'rank' || state.q.trim();
 
@@ -948,7 +952,7 @@ html.pw-locked body{visibility:hidden}
       if (!state.cats.length && it.cat === HOLD_CAT) return false;
       if (state.diffMin && (it.diff < state.diffMin || it.diff > state.diffMax)) return false;
       if (state.platforms.length && !state.platforms.some(p => it.platforms.includes(p))) return false;
-      if (q && !(it.title + it.summary + it.features.join('') + it.benefit + it.cat).toLowerCase().includes(q)) return false;
+      if (q && !(it.title + it.summary + it.features.join('') + it.benefit + it.cat + bizOf(it)).toLowerCase().includes(q)) return false;
       return true;
     });
     const jIndex = it => JOURNEY_ORDER.indexOf(it.j);
@@ -967,12 +971,12 @@ html.pw-locked body{visibility:hidden}
     return `
       <article class="card">
         ${url ? `<a class="card-img" href="${url}" aria-label="試玩「${esc(it.title)}」原型">` : '<div class="card-img">'}
-          <span class="tag-cat">${esc(it.cat)}</span>
+          <span class="tag-cat">${esc(bizOf(it))}</span>
           ${url ? '' : '<span class="tag-proto plan">原型規劃中</span>'}
-          ${THUMBS[it.id] ? `<img class="thumb" src="${THUMBS[it.id]}" alt="「${esc(it.title)}」原型畫面示意">` : `<span class="icon">${iconSvg(it.cat, 60)}</span>`}
+          ${THUMBS[it.id] ? `<img class="thumb" src="${THUMBS[it.id]}" alt="「${esc(it.title)}」原型畫面示意">` : `<span class="icon">${iconSvg(bizOf(it), 60)}</span>`}
         ${url ? '</a>' : '</div>'}
         <div class="card-body">
-          <span class="m-cat">${esc(it.cat)}</span>
+          <span class="m-cat">${esc(bizOf(it))}</span>
           <div class="meta">${it.platforms.map(p => `<span class="platform">${p}</span>`).join('')}</div>
           <h2>${url ? `<a href="${url}">${esc(it.title)}</a>` : esc(it.title)}</h2>
           <p class="summary">${esc(it.summary)}</p>
@@ -1012,7 +1016,7 @@ html.pw-locked body{visibility:hidden}
     $('drawer-body').innerHTML = items.length
       ? items.map(it => { const t = state.tokens[it.id] || 0, max = t + left; return `
         <div class="drawer-item">
-          <span class="thumb">${iconSvg(it.cat, 26)}</span>
+          <span class="thumb">${iconSvg(bizOf(it), 26)}</span>
           <div class="info">
             ${PROTOTYPES[it.id] ? `<a href="${PROTOTYPES[it.id]}">${esc(it.title)}</a>` : `<span class="name">${esc(it.title)}</span>`}
             <span class="stars" aria-label="開發難易度 ${it.diff} / 5">${starsText(it.diff)}</span>
@@ -1360,9 +1364,9 @@ html.pw-locked body{visibility:hidden}
         const loc = byId[it.id] || {}, title = loc.title || it.title, cat = loc.cat || it.cat, href = PROTOTYPES[it.id], r = rankNo(items, i);
         return `<li class="st-item${r <= 3 ? ' top' : ''}">
           <span class="st-rank" aria-label="第 ${r} 名">${r}</span>
-          <span class="st-thumb">${THUMBS[it.id] ? `<img src="${THUMBS[it.id]}" alt="">` : iconSvg(cat, 32)}</span>
+          <span class="st-thumb">${THUMBS[it.id] ? `<img src="${THUMBS[it.id]}" alt="">` : iconSvg(PROTOTYPES[it.id] ? bizOf(it) : cat, 32)}</span>
           <div class="st-main">
-            <div class="meta"><span class="tag-cat" style="position:static">${esc(cat)}</span></div>
+            <div class="meta"><span class="tag-cat" style="position:static">${esc(PROTOTYPES[it.id] ? bizOf(it) : cat)}</span></div>
             <h3>${href ? `<a href="${href}">${esc(title)}</a>` : esc(title)}</h3>
             <div class="st-bar" aria-hidden="true"><i style="width:${Math.max(2, it.tokens / max * 100)}%"></i></div>
             <ul class="st-voters" aria-label="投票者">${it.voters.map(v => `<li>${esc(v.name)}${v.unit ? `（${esc(v.unit)}）` : ''}<b>${fmtN(v.tokens)}</b></li>`).join('')}</ul>
@@ -1492,9 +1496,9 @@ html.pw-locked body{visibility:hidden}
       <ol class="co-list">${items.map((it, i) => `
         <li class="co-item">
           <span class="co-no">${i + 1}</span>
-          <span class="co-thumb">${THUMBS[it.id] ? `<img src="${THUMBS[it.id]}" alt="">` : iconSvg(it.cat, 40)}</span>
+          <span class="co-thumb">${THUMBS[it.id] ? `<img src="${THUMBS[it.id]}" alt="">` : iconSvg(bizOf(it), 40)}</span>
           <div class="co-body">
-            <div class="meta"><span class="tag-cat" style="position:static">${esc(it.cat)}</span>${it.platforms.map(p => `<span class="platform">${p}</span>`).join('')}</div>
+            <div class="meta"><span class="tag-cat" style="position:static">${esc(bizOf(it))}</span>${it.platforms.map(p => `<span class="platform">${p}</span>`).join('')}</div>
             <h3>${esc(it.title)}</h3>
             <p>${esc(it.summary)}</p>
             <div class="benefit"><strong>效益｜</strong>${esc(it.benefit)}</div>
