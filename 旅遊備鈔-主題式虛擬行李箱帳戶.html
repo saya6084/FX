@@ -433,7 +433,22 @@ html.pw-locked body{visibility:hidden}
 .journey-progress li.active{color:#a00037;font-weight:700}
 .journey-progress li.active .journey-dot,.journey-progress li.complete .journey-dot{background:#ad1848;color:white}
 .journey-progress li.complete::after{background:#ad1848}
-</style></head>
+</style><style id="fx-purchase-page">
+.fx-page{position:absolute;inset:0;z-index:5;background:#f2f2f2;display:flex;flex-direction:column}
+.fx-header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:40px 16px 14px;background:linear-gradient(105deg,#a00037,#d43355);color:white}
+.fx-header h2{font-size:18px;margin:0}.fx-header button{border:0;background:none;color:white;font-size:34px;width:32px;cursor:pointer}.fx-header>span{width:32px}
+.fx-scroll{flex:1;min-height:0;overflow:auto;padding:20px 16px 28px;scrollbar-width:none}.fx-scroll::-webkit-scrollbar{display:none}
+.fx-steps{display:flex;justify-content:center;align-items:center;margin:0 0 28px;gap:10px}.fx-steps b{width:28px;height:28px;border-radius:50%;background:#bd2450;color:white;display:grid;place-items:center;font-weight:400}.fx-steps b.pending{background:#ccc}.fx-steps>span{height:2px;width:75px;background:#ccc}
+#fx-entry-fields>label{display:block;margin:24px 0 8px;color:#555;font-size:16px}.fx-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}
+.fx-currency,.fx-page input:not([type=radio]),.fx-page select{width:100%;min-width:0;min-height:44px;border:1px solid #ccc;border-radius:8px;background:white;padding:10px;font:inherit;color:#222;font-size:16px}.fx-currency{display:flex;align-items:center}.fx-currency.muted{color:#999}
+.fx-page input:disabled{background:#dedede;color:#666;-webkit-text-fill-color:#666;opacity:1;cursor:not-allowed}
+.fx-hint{font-size:12px;color:#888;line-height:1.6;margin:7px 0 0}.fx-or{display:flex;align-items:center;gap:20px;color:#999;margin:25px 0}.fx-or:before,.fx-or:after{content:'';height:1px;flex:1;background:#ddd}
+.fx-error{font-size:12px;color:#b42318}.fx-error:empty{display:none}.fx-warning{padding:12px;border:1px solid #d98024;border-radius:9px;background:#fff0c5;color:#aa5713;font-size:13px;line-height:1.6;margin:28px 0}.fx-page hr{border:0;border-top:1px solid #ddd;margin:28px 0}
+.fx-purpose{border:0;padding:0;margin:30px 0 0}.fx-purpose legend{color:#555;font-size:16px;margin-bottom:8px}.fx-purpose label{display:flex;align-items:flex-start;gap:10px;padding:20px 0;border-bottom:1px solid #ddd;font-size:16px;line-height:1.55}.fx-purpose input{accent-color:#ae1947;flex:none;width:18px;height:18px;margin:4px 0 0}
+.fx-footer{flex:none;padding:14px 16px 22px;background:white;display:flex;flex-direction:column;gap:6px}.fx-footer .btn{width:100%}#fx-review p{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #ddd;padding:14px 0;font-size:14px}#fx-review p span{color:#666}#fx-review strong{font-size:16px}
+</style><style>.bsub[data-trip-entry]{display:flex;align-items:center;gap:8px;justify-content:space-between}.menu-new{flex:none;display:inline-block;border-radius:999px;background:#a00037;color:#fff;padding:2px 6px;font-size:9px;font-weight:700;line-height:1.2;letter-spacing:.3px}</style><style>.suitcase-open{max-height:85%;overflow-y:auto;scrollbar-width:none}.suitcase-open h4{margin:0;color:#92123c}.suitcase-records{max-height:200px;overflow:auto;scrollbar-width:none}</style><style>.suitcase-alert-wrap{justify-content:center;align-items:center;padding:24px}.sheet.suitcase-alert{width:100%;border-radius:20px;padding:24px;gap:22px;background:#fff}.suitcase-alert p{margin:0;font-size:17px;line-height:1.8;color:#333}</style><style>.suitcase-alert-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.suitcase-alert-actions .btn{min-width:0;font-size:16px}</style><style>.initial-transfer{display:flex;flex-direction:column;gap:12px;border-top:1px solid #ead7df;padding-top:20px;margin-top:4px}.initial-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}.initial-toggle input{width:22px;height:22px;accent-color:#a00037}#initial-fields{display:flex;flex-direction:column;gap:12px}#initial-account{width:100%;padding:12px;border:1px solid #d8bdc7;border-radius:10px;background:#e8e8e8;color:#666;font:inherit}#initial-error{margin:0;font-size:12px;color:#b42318}</style><style>.bag-edit-button{min-width:44px;min-height:44px;padding:0 4px;border:0;background:transparent;color:white;font:inherit;font-size:14px;cursor:pointer}.bag-edit-button:hover{background:#ffffff20;border-radius:10px}.edit-bag-sheet{max-height:90%;overflow:auto;scrollbar-width:none}#edit-bag-error{margin:0;font-size:12px;color:#b42318}#edit-bag-error:empty{display:none}</style><style id="return-receipt-style">
+.receipt-success{text-align:center;padding:10px 0}.receipt-success>span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;margin:0 auto 12px;background:#a00037;color:white;font-size:29px}.receipt-success h3{font-size:22px;color:#92123c;margin:0 0 8px}.receipt-success p{font-size:13px;line-height:1.7;color:#666;margin:0}.receipt-card{background:white;border:1px solid #ead7df;border-radius:18px;padding:20px;box-shadow:0 5px 18px #8d173508}.receipt-amount{text-align:center;border-bottom:1px dashed #d8bdc7;padding:0 0 20px}.receipt-amount span{display:block;color:#666;font-size:13px;margin-bottom:8px}.receipt-amount strong{font-size:28px;color:#a00037;overflow-wrap:anywhere}.receipt-card dl{margin:10px 0 0}.receipt-card dl>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f0e8eb;font-size:13px;line-height:1.6}.receipt-card dl>div:last-child{border:0}.receipt-card dt{color:#777;flex-shrink:0}.receipt-card dd{margin:0;text-align:right;color:#222;overflow-wrap:anywhere}
+</style><style>#screen .opt[data-ccy]:disabled{background:#e9e9e9;color:#969696;border-color:#d6d6d6;box-shadow:none;cursor:not-allowed}#screen .opt[data-ccy]:disabled small{color:#888}</style></head>
 <body>
 
 <div class="topbar">
@@ -446,33 +461,41 @@ html.pw-locked body{visibility:hidden}
 </div>
 
 <div class="stage lv2-stage">
-  <div class="phone lv2-device" aria-label="手機原型畫面">
-    <div class="screen" id="screen"><div class="app-bar"><button class="icon-btn" type="button" data-bank="return-main" aria-label="返回主畫面" title="返回主畫面"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><h2>我的行李箱</h2><span class="ghost"></span></div><ol class="journey-progress" aria-label="備鈔進度"><li class="active" aria-current="step"><span class="journey-dot">1</span><span>我的行李箱</span></li><li class=""><span class="journey-dot">2</span><span>設定目標</span></li><li class=""><span class="journey-dot">3</span><span>存入外幣</span></li><li class=""><span class="journey-dot">4</span><span>目標達成</span></li></ol>
+  <div class="phone lv2-device lv2-sticky" aria-label="手機原型畫面" style="zoom: 0.8412; top: 110.55px;">
+    <div class="screen" id="screen"><div class="app-bar"><button class="icon-btn" type="button" data-go="home" aria-label="上一頁"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><h2>東京賞楓之旅</h2><button type="button" class="bag-edit-button" data-action="edit-bag">修改</button></div><ol class="journey-progress" aria-label="備鈔進度"><li class="complete"><span class="journey-dot">✓</span><span>我的行李箱</span></li><li class="complete"><span class="journey-dot">✓</span><span>設定目標</span></li><li class="active" aria-current="step"><span class="journey-dot">3</span><span>存入外幣</span></li><li class=""><span class="journey-dot">4</span><span>目標達成</span></li></ol>
       <div class="content">
-        <p class="intro">為每段旅程打包一個專屬外幣行李箱，每次換匯就像把外幣放進行李。</p>
-        <div class="bag-list">
-          <button class="bag-card" type="button" data-open="1">
-            <svg class="mini-bag" viewBox="0 0 200 190" role="img" aria-label="東京賞楓之旅行李箱，已裝 41%">
-      <defs><clippath id="c18"><rect x="20" y="32" width="160" height="146" rx="22"></rect></clippath></defs>
+        <div class="stage-bag"><p class="fine">子帳戶編碼：123007456789-1</p>
+          <div class="trip"><strong>日圓行李箱</strong><span style="background:#f7e9ee;color:#9a0036">賞楓・2026/12 出發</span></div>
+          
+          <div id="bag-wrap" class=""><svg class="big-bag" viewBox="0 0 200 190" role="img" aria-label="東京賞楓之旅行李箱，已裝 41%">
+      <defs><clippath id="c17"><rect x="20" y="32" width="160" height="146" rx="22"></rect></clippath></defs>
       <rect x="70" y="8" width="60" height="30" rx="12" fill="none" stroke="#9a0036" stroke-width="7"></rect>
       <rect x="20" y="32" width="160" height="146" rx="22" fill="#fff"></rect>
-      <g clip-path="url(#c18)"><rect class="fill" x="20" y="32" width="160" height="146" fill="#efc7d4" style="transform: scaleY(0.41)"></rect></g>
+      <g clip-path="url(#c17)"><rect class="fill" x="20" y="32" width="160" height="146" fill="#efc7d4" style="transform: scaleY(0.41)"></rect></g>
       <rect x="20" y="32" width="160" height="146" rx="22" fill="none" stroke="#9a0036" stroke-width="6"></rect>
       <path d="M66 34v142M134 34v142" stroke="#9a0036" stroke-opacity=".28" stroke-width="8"></path>
       <circle cx="56" cy="183" r="6" fill="#9a0036"></circle><circle cx="144" cy="183" r="6" fill="#9a0036"></circle>
       <circle cx="100" cy="104" r="24" fill="#fff" stroke="#9a0036" stroke-width="3"></circle>
       <g transform="translate(86 90) scale(1.17)" fill="none" stroke="#9a0036" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7"></path></g>
-      
-    </svg>
-            <span class="t"><strong>東京賞楓之旅</strong><span>日圓・2026/12 出發・¥62,000 / ¥150,000</span>
-              <span class="pbar"><span style="width:41%;background:#9a0036"></span></span></span>
-            <span class="pct" style="color:#9a0036">41%</span>
-          </button>
+      <text x="100" y="152" text-anchor="middle" font-size="18" font-weight="900" fill="#9a0036">41%</text>
+    </svg></div>
+          <div class="bal"><b>¥62,000</b><span>目標 ¥150,000・還差 ¥88,000</span></div>
         </div>
-        <button class="new-bag" type="button" data-action="new">＋ 打包新行李箱</button>
-      </div><div class="toast" id="toast" role="status" aria-live="polite"></div><section id="bank-entry" aria-label="銀行登入互動原型"><div class="bhero"><button class="bmenu" aria-label="開啟選單" data-bank="menu">☰</button></div><div class="blogin"><div class="bpair"><button data-bank="quick">快速登入</button><button data-bank="normal">一般登入</button></div><p class="blinks">友善網銀 ｜ 臺銀支付 ｜ 忘記代號/密碼</p><p class="bdemo">互動原型 · 模擬登入，無須真實帳密</p></div><div class="bcards"><div class="bcard">▰ 綠行卡上市<small>全台首張木質卡</small></div><div class="bcard">▣ 數位存款帳戶<small>臺幣高利活存</small></div></div><div class="bbanner"><strong>greenGo</strong><p>綠行一小步 美好生活大進步</p></div></section></div>
+        
+        <div class="sec-title"><h3>旅程貼紙</h3><span>裝滿到指定程度解鎖</span></div>
+        <div class="stickers">
+          <div class="sticker got "><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>開始打包</div>
+          <div class="sticker  "><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>50%</div>
+          <div class="sticker  "><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>75%</div>
+          <div class="sticker  "><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>100%</div></div>
+        <div class="sec-title" id="deposit-history" tabindex="-1"><h3>存入紀錄</h3><span>共 3 筆</span></div>
+        <ul class="hist"><li><span><strong>放入 ¥12,000</strong><br>10/22・匯率 0.2093</span><b>NT$2,512</b></li><li><span><strong>放入 ¥20,000</strong><br>10/15・匯率 0.2098</span><b>NT$4,196</b></li><li><span><strong>放入 ¥30,000</strong><br>10/03・匯率 0.2112</span><b>NT$6,336</b></li></ul>
+        <div class="demo"><span class="demo-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"></path></svg>原型示範（實際上線不會出現）</span>
+          <button class="demo-btn" type="button" data-action="almost">把行李箱裝到 95%</button></div>
+      </div>
+      <div class="cta-bar"><button class="btn btn-primary" type="button" data-action="open-buy">存入外幣</button><button class="btn btn-outline" type="button" data-action="open-suitcase">打開行李箱</button></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
   </div>
-  <aside class="info lv2-info" aria-label="功能說明">
+  <aside class="info lv2-info" aria-label="功能說明" style="padding-bottom: 64.8906px;">
     <div class="info-card">
       <div class="tags"><span class="tag-cat">旅遊備鈔</span><span class="platform">APP</span></div>
       <h1>主題式虛擬行李箱帳戶</h1>
@@ -490,7 +513,7 @@ html.pw-locked body{visibility:hidden}
 
     <div class="info-card flow lv2-flow">
       <h2>操作流程</h2>
-      <ol class="flow-list" id="flow-list"><li><button class="flow-btn" type="button" data-jump="login" aria-current="step"><span class="no">1</span><span><strong>登入 APP</strong>快速登入並以 Face ID 模擬驗證</span></button></li><li><button class="flow-btn" type="button" data-jump="settings"><span class="no">2</span><span><strong>個人設定</strong>開啟選單，選擇主題式虛擬行李箱帳戶</span></button></li><li><button class="flow-btn" type="button" data-jump="home"><span class="no">3</span><span><strong>我的行李箱</strong>每一段旅程一個專屬主題行李箱</span></button></li><li><button class="flow-btn" type="button" data-jump="create"><span class="no">4</span><span><strong>打包新行李箱</strong>取名、選主題、幣別與目標</span></button></li><li><button class="flow-btn" type="button" data-jump="detail"><span class="no">5</span><span><strong>行李箱詳情</strong>裝滿程度、貼紙與紀錄</span></button></li><li><button class="flow-btn" type="button" data-jump="buy"><span class="no">6</span><span><strong>存入外幣</strong>買入時的放進行李箱動畫</span></button></li><li><button class="flow-btn" type="button" data-jump="full"><span class="no">7</span><span><strong>備鈔達標</strong>回顧存入紀錄，開啟下一趟旅程</span></button></li></ol>
+      <ol class="flow-list" id="flow-list"><li><button class="flow-btn" type="button" data-jump="login"><span class="no">1</span><span><strong>登入 APP</strong>快速登入並以 Face ID 模擬驗證</span></button></li><li><button class="flow-btn" type="button" data-jump="settings"><span class="no">2</span><span><strong>個人設定</strong>開啟選單，選擇主題式虛擬行李箱帳戶</span></button></li><li><button class="flow-btn" type="button" data-jump="home"><span class="no">3</span><span><strong>我的行李箱</strong>每一段旅程一個專屬主題行李箱</span></button></li><li><button class="flow-btn" type="button" data-jump="create"><span class="no">4</span><span><strong>打包新行李箱</strong>取名、選主題、幣別與目標</span></button></li><li><button class="flow-btn" type="button" data-jump="detail" aria-current="step"><span class="no">5</span><span><strong>行李箱詳情</strong>裝滿程度、貼紙與紀錄</span></button></li><li><button class="flow-btn" type="button" data-jump="buy"><span class="no">6</span><span><strong>存入外幣</strong>買入時的放進行李箱動畫</span></button></li><li><button class="flow-btn" type="button" data-jump="full"><span class="no">7</span><span><strong>備鈔達標</strong>回顧存入紀錄，開啟下一趟旅程</span></button></li></ol>
       <button class="reset" type="button" id="reset">重設原型</button>
       <p class="note">行李箱為外幣活存下的子帳戶（示意），餘額可隨時轉出使用。原型內匯率、餘額與紀錄皆為示意數字，帳戶規範依[本行規定]。</p>
     </div>
@@ -513,8 +536,10 @@ html.pw-locked body{visibility:hidden}
     city: { name: '城市', color: '#7a5300', soft: '#fdf6e3', mid: '#f1dfae', icon: '<path d="M4 21V9l5-3v15M9 21V4l6 3v14M15 21v-9l5 2v7M3 21h18"/>' }
   };
   const SUGGEST = [
-    { name: '東京賞楓之旅', ccy: 'JPY', theme: 'maple' }, { name: '哈爾濱滑雪之旅', ccy: 'CNY', theme: 'ski' },
-    { name: '關島海島假期', ccy: 'USD', theme: 'island' }, { name: '巴黎城市漫遊', ccy: 'EUR', theme: 'city' }
+    { name: '東京賞楓之旅', ccy: 'JPY', theme: 'maple' },
+    { name: '巴黎城市漫遊', ccy: 'EUR', theme: 'city' },
+    { name: '保費扣款' },
+    { name: '定期定額' }
   ];
   const MONTHS = ['2026/12', '2027/01', '2027/02', '2027/03', '2027/04', '2027/05'];
   const STICKERS = [
@@ -547,6 +572,7 @@ html.pw-locked body{visibility:hidden}
     draft: null
   });
   let S = fresh();
+  const subAccount = b => '123007456789-' + b.id;
   const bag = () => S.bags.find(b => b.id === S.cur);
   const pct = b => Math.min(100, Math.round(b.bal / b.target * 100));
   const money = (b, v) => CCY[b.ccy].sym + fmt(v);
@@ -589,7 +615,8 @@ html.pw-locked body{visibility:hidden}
       </div>`;
   }
 
-  function viewCreate() {
+  const currencyUsed = ccy => S.bags.some(b=>b.ccy===ccy);
+  function viewCreate() { if(currencyUsed(S.draft.ccy)){const available=Object.keys(CCY).find(k=>!currencyUsed(k));if(available)S.draft.ccy=available;}
     const d = S.draft, c = CCY[d.ccy];
     return appBar('打包新行李箱', 'home') + `
       <div class="content">
@@ -597,12 +624,13 @@ html.pw-locked body{visibility:hidden}
         <span class="field-title">幫這趟旅程取個名字</span>
         <input class="text-input" id="bag-name" type="text" maxlength="12" value="${d.name}" aria-label="行李箱名稱">
         <div class="suggest" role="group" aria-label="名稱建議">${SUGGEST.map((s, i) => `<button type="button" data-suggest="${i}">${s.name}</button>`).join('')}</div>
-        <span class="field-title">要存的外幣</span>
-        <div class="opts four" role="group" aria-label="幣別">${Object.keys(CCY).map(k => `<button class="opt" type="button" data-ccy="${k}" aria-pressed="${d.ccy === k}">${k}<small>${CCY[k].name}</small></button>`).join('')}</div>
+        <span class="field-title">要存的外幣</span><p class="fine">每個幣別限建立一個行李箱。${Object.keys(CCY).every(currencyUsed)?'所有幣別皆已建立，請先取消既有行李箱。':''}</p>
+        <div class="opts four" role="group" aria-label="幣別">${Object.keys(CCY).map(k => `<button class="opt" type="button" data-ccy="${k}" ${currencyUsed(k)?'disabled':''} aria-pressed="${d.ccy === k && !currencyUsed(k)}">${k}<small>${currencyUsed(k)?'已建立':CCY[k].name}</small></button>`).join('')}</div>
         <span class="field-title">出發月份</span>
         <div class="departure-picker"><label>年份（西元）<input id="departure-year" type="number" min="1" max="9999" step="1" value="${Number(d.month.split('/')[0])}" aria-label="西元年份"></label><label>月份<select id="departure-month" aria-label="出發月份">${Array.from({length:12},(_,i)=>{const m=String(i+1).padStart(2,'0');return `<option value="${m}" ${d.month.split('/')[1]===m?'selected':''}>${i+1} 月</option>`;}).join('')}</select></label></div><p id="departure-error" role="status" style="color:#b42318;font-size:12px;margin:0"></p>
         <span class="field-title">目標金額</span>
         <label class="target-input"><span>${d.ccy}</span><input id="target-amount" type="number" inputmode="numeric" min="0" step="100" value="${d.target || ''}" placeholder="請輸入目標金額" aria-label="目標金額（${c.name}）" aria-describedby="target-error"></label><p id="target-error" role="status" style="color:#b42318;font-size:12px;margin:0"></p>
+        <section class="initial-transfer"><label class="initial-toggle"><span class="field-title">從外幣帳戶提存</span><input id="initial-enabled" type="checkbox" ${d.initialEnabled?'checked':''} aria-controls="initial-fields"></label><p class="fine">可從同幣別外幣帳戶轉入，作為行李箱的第一筆存款。</p><div id="initial-fields" ${d.initialEnabled?'':'hidden'}><label for="initial-account" class="field-title">外幣轉出帳戶</label><input id="initial-account" value="123007456789" disabled><label for="initial-amount" class="field-title">提存金額</label><label class="target-input"><span>${d.ccy}</span><input id="initial-amount" type="number" inputmode="numeric" min="0" step="100" value="${d.initialAmount||''}" placeholder="請輸入提存金額" aria-describedby="initial-error"></label><p class="fine">原型模擬轉入，不會扣動實際帳戶。</p><p id="initial-error" role="status"></p></div></section>
       </div>
       <div class="cta-bar"><button class="btn btn-primary" type="button" id="create-btn" data-action="create" ${d.name.trim() ? '' : 'disabled'}>打包完成，建立行李箱</button></div>`;
   }
@@ -610,9 +638,9 @@ html.pw-locked body{visibility:hidden}
   function viewDetail() {
     const b = bag(), t = THEMES[b.theme], c = CCY[b.ccy];
     const p = S.anim ? S.anim.from : pct(b), full = pct(b) >= 100 && !S.anim;
-    return appBar(b.name, 'home') + `
+    return appBar(b.name, 'home').replace('<span class="ghost"></span>', '<button type="button" class="bag-edit-button" data-action="edit-bag">修改</button>') + `
       <div class="content">
-        <div class="stage-bag">
+        <div class="stage-bag"><p class="fine">子帳戶編碼：${subAccount(b)}</p>
           <div class="trip"><strong>${c.name}行李箱</strong><span style="background:${t.soft};color:${t.color}">${t.name}・${b.month} 出發</span></div>
           ${S.anim ? `<span class="drop-coin">${c.sym.slice(-1)}</span><span class="drop-coin c2">${c.sym.slice(-1)}</span><span class="drop-coin c3">${c.sym.slice(-1)}</span>` : ''}
           <div id="bag-wrap" class="${S.anim ? 'bag-bounce' : ''}">${bagSVG(b, p)}</div>
@@ -625,36 +653,48 @@ html.pw-locked body{visibility:hidden}
         <div class="stickers">${STICKERS.map(s => { const got = pct(b) >= s.at && !(S.anim && S.anim.from < s.at); return `
           <div class="sticker ${got ? 'got' : ''} ${S.newSticker === s.at ? 'new' : ''}"><span class="si">${got ? svg(s.icon, 18) : svg('lock', 16)}</span>${got ? s.name : s.at + '%'}</div>`; }).join('')}</div>
         <div class="sec-title" id="deposit-history" tabindex="-1"><h3>存入紀錄</h3><span>共 ${b.hist.length} 筆</span></div>
-        <ul class="hist">${b.hist.length ? b.hist.slice().reverse().map(h => `<li><span><strong>放入 ${money(b, h.amt)}</strong><br>${h.date}・匯率 ${fmt(h.rate, c.dec)}</span><b>NT$${fmt(h.amt * h.rate)}</b></li>`).join('') : '<li>行李箱還是空的，放入第一筆外幣吧！</li>'}</ul>
+        <ul class="hist">${b.hist.length ? b.hist.slice().reverse().map(h => `<li><span><strong>放入 ${money(b, h.amt)}</strong><br>${h.date}・${h.source?'外幣帳戶提存':'匯率 '+fmt(h.rate, c.dec)}</span><b>${h.source?b.ccy+' '+fmt(h.amt):'NT$'+fmt(h.amt * h.rate)}</b></li>`).join('') : '<li>行李箱還是空的，放入第一筆外幣吧！</li>'}</ul>
         <div class="demo"><span class="demo-label">${svg('flask', 14)}原型示範（實際上線不會出現）</span>
           <button class="demo-btn" type="button" data-action="almost">把行李箱裝到 95%</button></div>
       </div>
-      <div class="cta-bar"><button class="btn btn-primary" type="button" data-action="open-buy" ${full ? 'disabled' : ''}>${full ? '已達目標' : '存入外幣'}</button></div>`;
+      <div class="cta-bar"><button class="btn btn-primary" type="button" data-action="open-buy" ${full ? 'disabled' : ''}>${full ? '已達目標' : '存入外幣'}</button><button class="btn btn-outline" type="button" data-action="open-suitcase">打開行李箱</button></div>`;
   }
 
   function sheetHTML() {
     if (!S.sheet) return '';
     const b = bag(), c = CCY[b.ccy];
-    if (S.sheet === 'buy') return `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="放入外幣">
-      <span class="grab"></span><h3>放入${c.name}到「${b.name}」</h3>
-      <label class="target-input"><span>${b.ccy}</span><input id="deposit-amount" type="number" inputmode="numeric" min="0" step="100" value="${S.amount || ''}" placeholder="請輸入存入金額" aria-label="存入金額（${b.ccy}）" aria-describedby="deposit-error"></label><p id="deposit-error" role="status" style="color:#b42318;font-size:12px;margin:0"></p>
-      <div class="summary">
-        <div class="row"><span>參考匯率</span><strong>${fmt(c.rate, c.dec)}</strong></div>
-        <div class="row"><span>預估扣款</span><strong id="deposit-estimate">NT$${fmt(S.amount * c.rate)}</strong></div>
-        <div class="row"><span>放入後裝滿</span><strong id="deposit-progress">${Math.min(100, Math.round((b.bal + S.amount) / b.target * 100))}%</strong></div>
-        <div class="row"><span>扣款帳戶</span><strong>台幣活存 •• [末四碼]</strong></div>
-      </div>
-      <button class="btn btn-primary" type="button" data-action="buy">${svg('face', 22)}以 Face ID 驗證並存入外幣</button>
-      <button class="btn btn-ghost" type="button" data-action="close">取消</button></div></div>`;
-    if (S.sheet === 'verify') return `<div class="sheet-wrap"><div class="sheet verify" role="status" aria-live="polite"><span class="face">${svg('face', 72, 1.6)}</span><h3>Face ID 驗證中…</h3></div></div>`;
+    if (S.sheet === 'edit-bag') return `<div class="sheet-wrap"><section class="sheet edit-bag-sheet" role="dialog" aria-modal="true" aria-labelledby="edit-bag-title"><span class="grab"></span><h3 id="edit-bag-title">修改行李箱</h3><label class="field-title" for="edit-target">目標金額</label><label class="target-input"><span>${b.ccy}</span><input id="edit-target" type="number" inputmode="numeric" min="0" step="100" value="${b.target}" aria-describedby="edit-bag-error"></label><span class="field-title">出發時間</span><div class="departure-picker"><label for="edit-year">年份（西元）<input id="edit-year" type="number" min="1" max="9999" step="1" value="${Number(b.month.split('/')[0])}"></label><label for="edit-month">月份<select id="edit-month">${Array.from({length:12},(_,i)=>{const m=String(i+1).padStart(2,'0');return `<option value="${m}" ${b.month.split('/')[1]===m?'selected':''}>${i+1} 月</option>`;}).join('')}</select></label></div><p id="edit-bag-error" role="status"></p><button class="btn btn-primary" type="button" id="save-bag-edit">儲存修改</button><button class="btn btn-ghost" type="button" data-action="close">取消</button></section></div>`;
+    if (S.sheet === 'suitcase') return `<div class="sheet-wrap suitcase-alert-wrap"><section class="sheet suitcase-alert" role="alertdialog" aria-modal="true" aria-labelledby="suitcase-warning"><p id="suitcase-warning">提醒!執行此功能，將取消這個行李箱，剩餘款項逕入活存。</p><div class="suitcase-alert-actions"><button type="button" class="btn btn-primary" data-action="confirm-open-suitcase">確定</button><button type="button" class="btn btn-outline" data-action="close">取消</button></div></section></div>`;
+    if (S.sheet === 'buy') return `<section class="fx-page" aria-label="買外幣（結購）">
+      <header class="fx-header"><button type="button" data-action="close" aria-label="返回行李箱">‹</button><h2>買外幣（結購）</h2><span></span></header>
+      <div class="fx-scroll"><div class="fx-steps"><b>1</b><span></span><b class="pending">2</b></div>
+      <div id="fx-entry-fields">
+      <label for="deposit-amount">我要買</label><div class="fx-pair"><div class="fx-currency">${c.name} ${b.ccy}</div><input id="deposit-amount" type="number" inputmode="numeric" min="0" step="100" value="${S.amount || ''}" aria-label="買入外幣金額"></div>
+      <p class="fx-hint">牌告匯率 ${fmt(c.rate,c.dec)} <small>（原型示意）</small></p>
+      <div class="fx-or">或</div><label for="fx-twd">轉出金額</label><div class="fx-pair"><div class="fx-currency muted">新臺幣 TWD</div><input id="fx-twd" type="number" inputmode="numeric" min="0" step="100" aria-label="新臺幣轉出金額"></div>
+      <p class="fx-hint">結購金額不得小於等值新臺幣 1,000 元</p><p id="deposit-error" class="fx-error" role="status"></p>
+      <p class="fx-warning">⚠ 試算僅供參考，實際匯率以交易完成時間為準。</p><hr>
+      <label for="fx-source">新臺幣轉出帳戶</label><select id="fx-source"><option value="123004987654" selected>123004987654</option></select>
+      <label for="fx-destination">外匯轉入帳戶</label><input id="fx-destination" value="${subAccount(b)}" disabled><p class="fx-hint">此行李箱指定轉入帳戶</p>
+      <label for="fx-identity">結匯人身分別</label><input id="fx-identity" value="個人（持國民身分證者）" disabled>
+      <fieldset class="fx-purpose"><legend>交易性質</legend>${['結購外匯存款，不再匯出','結購外匯存款為國內貨款之支付','結購外匯存款購買國內外幣保單、基金及債券','國內贍家、捐贈、繼承等移轉支出','結購外匯存款為國內外幣借款','結購外匯存款為國內外幣還款','結購外匯存款為國內服務之支付','其他涉及境外資金之交易，請再選擇下列匯款分類編號'].map((t,i)=>`<label><input type="radio" name="fx-purpose" value="${i}"><span>${t}</span></label>`).join('')}</fieldset>
+      <label id="fx-code-label" hidden>匯款分類編號<input id="fx-code" inputmode="numeric" placeholder="請輸入分類編號（示意）"></label>
+      </div><div id="fx-review" hidden></div></div>
+      <footer class="fx-footer"><button class="btn btn-primary" id="fx-next" type="button" disabled>下一步</button><button class="btn btn-primary" type="button" data-action="buy" hidden>確認並存入外幣</button><button class="btn btn-ghost" id="fx-edit" type="button" hidden>返回修改</button></footer>
+      </section>`;
     return '';
   }
 
   /* ================== 繪製 ================== */
-  const VIEWS = { home: viewHome, create: viewCreate, detail: viewDetail };
+  function viewReturnReceipt(){
+    const r=S.returnReceipt;
+    const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    return appBar('轉入活存明細',r.completed?'home':'detail')+`<div class="content receipt-content"><div class="receipt-success"><span aria-hidden="true">${r.completed?'✓':'!'}</span><h3>${r.completed?'已轉入外幣活存':'確認轉入活存'}</h3><p>${r.completed?'行李箱已取消，剩餘款項已轉回活期存款。':'請確認以下明細，按確定執行後才會取消行李箱並轉入活存。'}</p></div><section class="receipt-card" aria-label="交易明細"><div class="receipt-amount"><span>轉入金額</span><strong>${safe(r.ccy)} ${fmt(r.amount)}</strong></div><dl>${[['交易狀態',r.completed?'交易成功（模擬）':'待確認'],['交易類型','子帳戶結清轉入活存'],['轉出子帳戶',r.name],['子帳戶編碼',r.subAccount],['轉入帳戶','外幣活期存款'],['入帳帳號','123007456789'],[r.completed?'入帳帳號餘額':'預計入帳後餘額',r.ccy+' '+fmt(r.savingsBalance)],['交易時間',r.time],['交易編號',r.reference],['子帳戶狀態',r.completed?'已取消':'尚未取消'],['子帳戶剩餘金額',r.ccy+' '+fmt(r.completed?0:r.amount)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${safe(v)}</dd></div>`).join('')}</dl></section><p class="fine center">此為互動原型交易明細，未進行實際款項移轉。入帳帳號餘額以 0 起算，累計本次體驗中同幣別轉回活存的款項。</p></div><div class="cta-bar">${r.completed?'<button class="btn btn-primary" type="button" data-go="home">返回我的行李箱</button>':'<div class="suitcase-alert-actions"><button class="btn btn-primary" type="button" data-action="execute-return">確定執行</button><button class="btn btn-outline" type="button" data-go="detail">返回</button></div>'}</div>`;
+  }
+  const VIEWS = { home: viewHome, create: viewCreate, detail: viewDetail, receipt: viewReturnReceipt };
   const screenEl = document.getElementById('screen');
-  const current = () => S.sheet ? 'buy' : S.screen === 'detail' && pct(bag()) >= 100 ? 'full' : S.screen;
-  function journeyProgress(){
+  const current = () => S.sheet === 'buy' ? 'buy' : S.screen === 'detail' && pct(bag()) >= 100 ? 'full' : S.screen;
+  function journeyProgress(){ if(S.screen==='receipt')return '';
     const step=S.screen==='home'?0:S.screen==='create'?1:pct(bag())>=100?3:2;
     const labels=['我的行李箱','設定目標','存入外幣','目標達成'];
     return '<ol class="journey-progress" aria-label="備鈔進度">'+labels.map((label,i)=>'<li class="'+(i<step?'complete':i===step?'active':'')+'" '+(i===step?'aria-current="step"':'')+'><span class="journey-dot">'+(i<step?'✓':i+1)+'</span><span>'+label+'</span></li>').join('')+'</ol>';
@@ -666,21 +706,61 @@ html.pw-locked body{visibility:hidden}
     const nc = screenEl.querySelector('.content'); if (nc) nc.scrollTop = top;
     const cur = current();
     document.getElementById('flow-list').innerHTML = STEPS.map((s, i) => `<li><button class="flow-btn" type="button" data-jump="${s.id}" ${cur === s.id ? 'aria-current="step"' : ''}><span class="no">${i + 1}</span><span><strong>${s.title}</strong>${s.desc}</span></button></li>`).join('');
+    const editTarget=document.getElementById('edit-target');
+    if(editTarget){
+      const year=document.getElementById('edit-year'),month=document.getElementById('edit-month'),save=document.getElementById('save-bag-edit'),error=document.getElementById('edit-bag-error');
+      function validEdit(){
+        const amount=Number(editTarget.value),y=Number(year.value);
+        const amountOK=/^\d+$/.test(editTarget.value)&&Number.isSafeInteger(amount)&&amount>0;
+        const yearOK=/^\d+$/.test(year.value)&&Number.isInteger(y)&&y>=1&&y<=9999;
+        error.textContent=!amountOK?'目標金額請輸入大於 0 的整數':!yearOK?'請輸入 1 至 9999 的西元年份':'';
+        save.disabled=!amountOK||!yearOK;return !save.disabled;
+      }
+      editTarget.addEventListener('keydown',e=>{if(['.','e','E','+','-',','].includes(e.key))e.preventDefault();if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();editTarget.value=String(Math.max(0,(Number(editTarget.value)||0)+(e.key==='ArrowUp'?100:-100)));validEdit();}});
+      editTarget.addEventListener('paste',e=>{if(!/^\d+$/.test(e.clipboardData.getData('text').trim()))e.preventDefault();});
+      [editTarget,year,month].forEach(input=>input.addEventListener('input',validEdit));
+      save.addEventListener('click',()=>{if(!validEdit())return;const b=bag();b.target=Number(editTarget.value);b.month=String(Number(year.value)).padStart(4,'0')+'/'+month.value;S.sheet=null;S.anim=null;S.newSticker=null;render(true);toast('已更新目標金額與出發時間');screenEl.querySelector('[data-action="edit-bag"]').focus();});
+      validEdit();
+    }
     const deposit=document.getElementById('deposit-amount');
     if(deposit){
-      const error=document.getElementById('deposit-error');
-      function updateDeposit(){
-        const value=Number(deposit.value),valid=deposit.value!==''&&/^\d+$/.test(deposit.value)&&Number.isSafeInteger(value)&&value>0;
-        S.amount=valid?value:0;
-        deposit.setAttribute('aria-invalid',String(!valid));
-        error.textContent=valid?'':'請輸入大於 0 的整數金額，不可包含小數';
-        screenEl.querySelector('[data-action="buy"]').disabled=!valid;
-        document.getElementById('deposit-estimate').textContent=valid?'NT$'+fmt(value*CCY[bag().ccy].rate):'—';
-        document.getElementById('deposit-progress').textContent=valid?Math.min(100,Math.round((bag().bal+value)/bag().target*100))+'%':'—';
+      const twd=document.getElementById('fx-twd'),source=document.getElementById('fx-source'),error=document.getElementById('deposit-error'),next=document.getElementById('fx-next'),code=document.getElementById('fx-code');
+      const rate=CCY[bag().ccy].rate;
+      let touched=false;
+      function updateDeposit(origin){
+        if(origin==='twd'){const n=Number(twd.value);deposit.value=twd.value&&Number.isSafeInteger(n)&&n>0?String(Math.floor(n/rate)):'';}
+        const n=Number(deposit.value),valid=deposit.value!==''&&/^\d+$/.test(deposit.value)&&Number.isSafeInteger(n)&&n>0;
+        S.amount=valid?n:0;
+        if(origin!=='twd')twd.value=valid?String(Math.ceil(n*rate)):'';
+        const purpose=screenEl.querySelector('[name="fx-purpose"]:checked');
+        document.getElementById('fx-code-label').hidden=purpose?.value!=='7';
+        const enough=valid&&Math.ceil(n*rate)>=1000;
+        error.textContent=!touched?'':!valid?'請輸入大於 0 的整數金額':!enough?'結購金額不得小於等值新臺幣 1,000 元':'';
+        next.disabled=!(enough&&source.value&&purpose&&(purpose.value!=='7'||/^\d+$/.test(code.value)));
       }
-      deposit.addEventListener('keydown',e=>{if(['.','e','E','+','-',','].includes(e.key))e.preventDefault();});
-      deposit.addEventListener('paste',e=>{if(!/^\d+$/.test(e.clipboardData.getData('text').trim())){e.preventDefault();error.textContent='請輸入大於 0 的整數金額，不可包含小數';}});
-      deposit.addEventListener('input',updateDeposit);updateDeposit();
+      [deposit,twd].forEach(input=>{
+        input.addEventListener('keydown',e=>{if(['.','e','E','+','-',','].includes(e.key))e.preventDefault();});
+        input.addEventListener('paste',e=>{if(!/^\d+$/.test(e.clipboardData.getData('text').trim()))e.preventDefault();});
+        input.addEventListener('input',()=>{touched=true;updateDeposit(input===twd?'twd':'fx');});
+      });
+      source.addEventListener('change',()=>updateDeposit('fx'));
+      code.addEventListener('input',()=>updateDeposit('fx'));
+      screenEl.querySelectorAll('[name="fx-purpose"]').forEach(r=>r.addEventListener('change',()=>updateDeposit('fx')));
+      function showReview(on){
+        document.getElementById('fx-entry-fields').hidden=on;document.getElementById('fx-review').hidden=!on;
+        next.hidden=on;screenEl.querySelector('[data-action="buy"]').hidden=!on;document.getElementById('fx-edit').hidden=!on;
+        const dots=screenEl.querySelectorAll('.fx-steps b');dots[0].classList.toggle('pending',on);dots[1].classList.toggle('pending',!on);
+        screenEl.querySelector('.fx-scroll').scrollTop=0;
+      }
+      next.addEventListener('click',()=>{
+        updateDeposit('fx');if(next.disabled)return;
+        const purpose=screenEl.querySelector('[name="fx-purpose"]:checked').parentElement.innerText;
+        const review=document.getElementById('fx-review');review.innerHTML='<h3>確認結購資料</h3>';
+        [['買入外幣',bag().ccy+' '+fmt(S.amount)],['預估扣款','TWD '+fmt(Math.ceil(S.amount*rate))],['新臺幣轉出帳戶',source.value],['外匯轉入帳戶',subAccount(bag())],['交易性質',purpose]].forEach(([k,v])=>{const row=document.createElement('p');const title=document.createElement('span');title.textContent=k;const value=document.createElement('strong');value.textContent=v;row.append(title,value);review.appendChild(row);});
+        showReview(true);
+      });
+      document.getElementById('fx-edit').addEventListener('click',()=>showReview(false));
+      updateDeposit('fx');
     }
     screenEl.querySelectorAll('#target-amount,#deposit-amount').forEach(input=>{
       input.addEventListener('keydown',e=>{
@@ -700,8 +780,19 @@ const y=Number(year.value),valid=year.value!==''&&Number.isInteger(y)&&y>=1&&y<=
 year.setAttribute('aria-invalid',String(!valid));
 document.getElementById('departure-error').textContent=valid?'':'請輸入 1 至 9999 的西元年份';
 if(valid) S.draft.month=String(y).padStart(4,'0')+'/'+month.value;
-const amount=document.getElementById('target-amount'), value=Number(amount.value), amountValid=amount.value!==''&&Number.isSafeInteger(value)&&value>0; S.draft.target=amountValid?value:0; amount.setAttribute('aria-invalid',String(!amountValid)); document.getElementById('target-error').textContent=amountValid?'':'請輸入大於 0 的整數金額，不可包含小數'; document.getElementById('create-btn').disabled=!nm.value.trim()||!valid||!amountValid;
+const amount=document.getElementById('target-amount'), value=Number(amount.value), amountValid=amount.value!==''&&Number.isSafeInteger(value)&&value>0; S.draft.target=amountValid?value:0; amount.setAttribute('aria-invalid',String(!amountValid)); document.getElementById('target-error').textContent=amountValid?'':'請輸入大於 0 的整數金額，不可包含小數'; const enabled=document.getElementById('initial-enabled'),initial=document.getElementById('initial-amount');
+S.draft.initialEnabled=enabled.checked;S.draft.initialAmount=initial.value;
+document.getElementById('initial-fields').hidden=!enabled.checked;
+const initialValid=!enabled.checked||(/^\d+$/.test(initial.value)&&Number.isSafeInteger(Number(initial.value))&&Number(initial.value)>0);
+document.getElementById('initial-error').textContent=initialValid||!initial.value?'':'請輸入大於 0 的整數金額';
+initial.setAttribute('aria-invalid',String(!initialValid&&initial.value!==''));
+document.getElementById('create-btn').disabled=!nm.value.trim()||!valid||!amountValid||!initialValid||currencyUsed(S.draft.ccy);
 }
+const initialInput=document.getElementById('initial-amount');
+document.getElementById('initial-enabled').addEventListener('change',updateDeparture);
+initialInput.addEventListener('input',updateDeparture);
+initialInput.addEventListener('keydown',e=>{if(['.','e','E','+','-',','].includes(e.key))e.preventDefault();if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();initialInput.value=String(Math.max(0,(Number(initialInput.value)||0)+(e.key==='ArrowUp'?100:-100)));updateDeparture();}});
+initialInput.addEventListener('paste',e=>{if(!/^\d+$/.test(e.clipboardData.getData('text').trim()))e.preventDefault();});
 const targetInput=document.getElementById('target-amount'); targetInput.addEventListener('keydown',e=>{if(['.','e','E','+','-',','].includes(e.key))e.preventDefault();}); targetInput.addEventListener('paste',e=>{const text=e.clipboardData.getData('text').trim();if(!/^\d+$/.test(text)){e.preventDefault();document.getElementById('target-error').textContent='請輸入大於 0 的整數金額，不可包含小數';}}); targetInput.addEventListener('input',updateDeparture);nm.addEventListener('input',updateDeparture);year.addEventListener('input',updateDeparture);month.addEventListener('change',updateDeparture);updateDeparture();
 }
   }
@@ -729,9 +820,9 @@ const targetInput=document.getElementById('target-amount'); targetInput.addEvent
     const d = bt.dataset;
     if (d.go) { S.screen = d.go; S.sheet = null; render(); return; }
     if (d.open) { S.cur = Number(d.open); S.screen = 'detail'; S.newSticker = null; render(); return; }
-    if (d.suggest) { const s = SUGGEST[d.suggest]; Object.assign(S.draft, { name: s.name, ccy: s.ccy, theme: s.theme, target: '' }); render(true); return; }
+    if (d.suggest) { const s = SUGGEST[d.suggest]; Object.assign(S.draft, { name: s.name, ccy: s.ccy && !currencyUsed(s.ccy) ? s.ccy : S.draft.ccy, theme: s.theme || S.draft.theme, target: '' }); render(true); return; }
     if (d.theme) { S.draft.theme = d.theme; render(true); return; }
-    if (d.ccy) { S.draft.ccy = d.ccy; S.draft.target = ''; render(true); return; }
+    if (d.ccy) { if(currencyUsed(d.ccy))return; S.draft.ccy = d.ccy; S.draft.target = ''; render(true); return; }
     if (d.month) { S.draft.month = d.month; render(true); return; }
     if (d.target) { S.draft.target = Number(d.target); render(true); return; }
     if (d.amt) { S.amount = Number(d.amt); render(true); return; }
@@ -746,18 +837,36 @@ const targetInput=document.getElementById('target-amount'); targetInput.addEvent
     switch (d.action) {
       case 'new': S.draft = { name: '', ccy: 'CNY', theme: 'ski', month: '2027/01', target: '' }; S.screen = 'create'; render(); break;
       case 'create': {
+        if(currencyUsed(S.draft.ccy)){toast('此幣別已有行李箱，請選擇其他幣別');return;}
         const dr = S.draft, id = S.nextId++;
-        S.bags.push({ id, name: dr.name.trim(), ccy: dr.ccy, theme: dr.theme, target: dr.target, bal: 0, month: dr.month, hist: [] });
+        S.bags.push({ id, name: dr.name.trim(), ccy: dr.ccy, theme: dr.theme, target: dr.target, bal: dr.initialEnabled?Number(dr.initialAmount):0, month: dr.month, hist: dr.initialEnabled?[{date:new Date().toLocaleDateString('zh-TW'),amt:Number(dr.initialAmount),source:'123007456789',rate:0}]:[] });
         S.cur = id; S.draft = null; S.screen = 'detail'; render(); toast('行李箱打包好了，開始放入外幣吧！'); break;
       }
       case 'open-buy': S.amount = ''; S.sheet = 'buy'; render(true); break;
-      case 'buy': { if(!Number.isSafeInteger(S.amount)||S.amount<=0)return; const amt = S.amount; S.sheet = 'verify'; render(true); later(() => { S.sheet = null; addMoney(amt); }, 1100); break; }
+      case 'buy': { if(!Number.isSafeInteger(S.amount)||S.amount<=0)return; const amt = S.amount; S.sheet = null; addMoney(amt); break; }
+      case 'edit-bag': timers.forEach(clearTimeout); timers=[]; S.anim=null; S.sheet='edit-bag'; render(true); document.getElementById('edit-target').focus(); break;
       case 'close': S.sheet = null; render(true); break;
       case 'almost': { const b = bag(); const to95 = Math.max(0, Math.round(b.target * 0.95 - b.bal)); if (to95 > 0) addMoney(to95, false); toast('已裝到 95%，再放一筆就滿了'); break; }
+      case 'confirm-open-suitcase': {
+        const closing=bag();if(!closing)return;
+        S.returnReceipt={bagId:closing.id,completed:false,name:closing.name,subAccount:subAccount(closing),ccy:closing.ccy,amount:closing.bal,savingsBalance:(S.returnedToSavings?.[closing.ccy]||0)+closing.bal,time:'執行後產生',reference:'執行後產生'};
+        S.sheet=null;S.screen='receipt';render();break;
+      }
+      case 'execute-return': {
+        const r=S.returnReceipt;if(!r||r.completed)return;
+        const closing=S.bags.find(b=>b.id===r.bagId);if(!closing)return;
+        S.returnedToSavings=S.returnedToSavings||{};
+        S.returnedToSavings[closing.ccy]=(S.returnedToSavings[closing.ccy]||0)+closing.bal;
+        r.amount=closing.bal;r.savingsBalance=S.returnedToSavings[closing.ccy];r.completed=true;
+        const now=new Date();r.time=now.toLocaleString('zh-TW',{hour12:false});r.reference='DEMO-'+now.getTime();
+        S.bags=S.bags.filter(b=>b.id!==closing.id);S.cur=S.bags.length?S.bags[0].id:null;
+        S.sheet=null;S.screen='receipt';render();break;
+      }
+      case 'open-suitcase': S.sheet='suitcase'; render(true); screenEl.querySelector('[data-action=close]').focus(); break;
       case 'history': { const history = document.getElementById('deposit-history'); history.focus({ preventScroll: true }); history.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); break; }
     }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet === 'buy') { S.sheet = null; render(true); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet === 'buy' || S.sheet === 'suitcase' || S.sheet === 'edit-bag')) { S.sheet = null; render(true); } });
   document.getElementById('reset').addEventListener('click', () => { timers.forEach(clearTimeout); timers = []; S = fresh(); render(); });
   render();
 </script>
@@ -975,7 +1084,7 @@ entry.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-selected',
 }
 screen.addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(b)rateView(b.dataset.rate);});
 function close(){entry.querySelector('.bshade')?.remove();entry.querySelector('.bmenu')?.focus();}
-function drawer(){expanded=false;const shade=document.createElement('div');shade.className='bshade';shade.innerHTML='<nav class="bdrawer" aria-label="服務選單"><div class="bhead">服務選單<button data-bank="close" aria-label="關閉選單">×</button></div><div class="blist">'+menu.map((m,i)=>'<button class="brow" data-bank="'+(m==='個人設定'?'settings':'item')+'" '+(m==='個人設定'?'aria-expanded="false" aria-controls="bank-settings"':'')+'><i>'+(['▤','＄','▰','▣','⌕','⌕','♙','⌂','▰','▣','▥','▤','♙','⚙','⋮'][i])+'</i><span>'+m+'</span><b>⌄</b></button>'+(m==='個人設定'?'<div id="bank-settings" hidden>'+settings.map(s=>'<button class="bsub" data-bank="item">'+s+'</button>').join('')+'</div>':'')).join('')+'</div><div class="bfooter">APP 1.4.0<br>iOS 26.5.2<span>安全鯨管家 ›</span></div></nav>';entry.appendChild(shade);shade.addEventListener('click',e=>{if(e.target===shade)close();});shade.querySelector('[data-bank=close]').focus();}
+function drawer(){expanded=false;const shade=document.createElement('div');shade.className='bshade';shade.innerHTML='<nav class="bdrawer" aria-label="服務選單"><div class="bhead">服務選單<button data-bank="close" aria-label="關閉選單">×</button></div><div class="blist">'+menu.map((m,i)=>'<button class="brow" data-bank="'+(m==='個人設定'?'settings':'item')+'" '+(m==='個人設定'?'aria-expanded="false" aria-controls="bank-settings"':'')+'><i>'+(['▤','＄','▰','▣','⌕','⌕','♙','⌂','▰','▣','▥','▤','♙','⚙','⋮'][i])+'</i><span>'+m+'</span><b>⌄</b></button>'+(m==='個人設定'?'<div id="bank-settings" hidden>'+settings.map(s=>'<button class="bsub" data-bank="item"'+(s==='主題式虛擬行李箱帳戶'?' data-trip-entry="true"':'')+'><span>'+s+'</span>'+(s==='主題式虛擬行李箱帳戶'?'<span class="menu-new">NEW</span>':'')+'</button>').join('')+'</div>':'')).join('')+'</div><div class="bfooter">APP 1.4.0<br>iOS 26.5.2<span>安全鯨管家 ›</span></div></nav>';entry.appendChild(shade);shade.addEventListener('click',e=>{if(e.target===shade)close();});shade.querySelector('[data-bank=close]').focus();}
 let faceTimer;
 function faceID(){
 clearTimeout(faceTimer);
@@ -999,7 +1108,7 @@ function form(){entry.innerHTML='<form class="bform"><h2>一般登入</h2><p cla
 screen.addEventListener('click',e=>{const b=e.target.closest('[data-bank]');if(!b)return;const a=b.dataset.bank;
 if(a==='return-main'){logged=true;mount();entry.querySelector('.dh-header button')?.focus();return;}if(a==='menu')drawer();if(a==='close')close();if(a==='quick'){faceID();}if(a==='normal')form();if(a==='back')home();if(a==='logout'){logged=false;home();}if(a==='trip'){entry.remove();S.screen='home';S.sheet=null;render();}
 if(a==='settings'){expanded=!expanded;b.setAttribute('aria-expanded',String(expanded));entry.querySelector('#bank-settings').hidden=!expanded;b.querySelector('b').textContent=expanded?'⌃':'⌄';if(expanded)b.parentElement.scrollTop=b.offsetTop-b.parentElement.offsetTop;}
-if(a==='item'&&b.textContent.trim()==='主題式虛擬行李箱帳戶'){entry.remove();S.screen='home';S.sheet=null;render();return;}if(a==='item'){let note=entry.querySelector('.bnotice');if(!note){note=document.createElement('p');note.className='bnotice';note.setAttribute('role','status');note.style.cssText='position:absolute;bottom:80px;left:12px;right:12px;z-index:12;background:#222;color:white;padding:14px;border-radius:10px;font-size:14px';entry.appendChild(note);}note.textContent=b.textContent.replace(/[⌄⌃]/g,'').trim()+'：此功能為展示項目';setTimeout(()=>note.remove(),2200);}
+if(a==='item'&&b.dataset.tripEntry==='true'){entry.remove();S.screen='home';S.sheet=null;render();return;}if(a==='item'){let note=entry.querySelector('.bnotice');if(!note){note=document.createElement('p');note.className='bnotice';note.setAttribute('role','status');note.style.cssText='position:absolute;bottom:80px;left:12px;right:12px;z-index:12;background:#222;color:white;padding:14px;border-radius:10px;font-size:14px';entry.appendChild(note);}note.textContent=b.textContent.replace(/[⌄⌃]/g,'').trim()+'：此功能為展示項目';setTimeout(()=>note.remove(),2200);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&entry.isConnected)close();});
 document.getElementById('reset').addEventListener('click',()=>{logged=false;mount();});
@@ -1024,4 +1133,4 @@ mount();
 })();
 </script>
 
-<div class="mb-bar" role="toolbar" aria-label="原型操作"><button type="button" class="mb-ic" data-mb="info" aria-label="功能說明"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></button><button type="button" class="mb-ic" data-mb="prev" aria-label="上一步" disabled=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="mb-step" data-mb="steps" aria-label="操作流程，目前第 1 步，共 7 步"><span class="no">1</span><span class="t">登入 APP<small>1 / 7</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="mb-ic" data-mb="next" aria-label="下一步"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div><div class="mb-scrim" hidden=""></div><div class="mb-sheet" hidden="" role="dialog" aria-modal="true"></div></body></html>
+<div class="mb-bar" role="toolbar" aria-label="原型操作"><button type="button" class="mb-ic" data-mb="info" aria-label="功能說明"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></button><button type="button" class="mb-ic" data-mb="prev" aria-label="上一步"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="mb-step" data-mb="steps" aria-label="操作流程，目前第 5 步，共 7 步"><span class="no">5</span><span class="t">行李箱詳情<small>5 / 7</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="mb-ic" data-mb="next" aria-label="下一步"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div><div class="mb-scrim" hidden=""></div><div class="mb-sheet" hidden="" role="dialog" aria-modal="true"></div></body></html>
