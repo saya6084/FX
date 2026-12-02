@@ -155,7 +155,6 @@
       <h2>感謝您的填答！</h2>
       <p id="doneMsg">您的回覆已記錄。</p>
       <div class="actions">
-        <button type="button" class="btn primary" id="dlCsv">下載填答結果（CSV）</button>
         <button type="button" class="btn ghost" id="editAgain">返回修改</button>
       </div>
       <div class="summary" id="summary"></div>
@@ -167,7 +166,7 @@
 
 <script>
 /* 若要把填答送到 Google Sheets，請把 Apps Script 網頁應用程式的網址貼在這裡；留空則只在頁面上產生結果並提供 CSV 下載。 */
-const SUBMIT_URL = 'https://docs.google.com/spreadsheets/d/136r1gWpVPE_ucC5l4JdKMr9tAEuW5prZZzpyH_jn9Ds/edit?gid=0#gid=0';
+const SUBMIT_URL = 'https://script.google.com/u/0/home/projects/1j7It5Kp_KASjWlJCpjX8L-9O0CF9PVxoiI85GgpKku8tD-sjZOS8nmTB/edit';
 
 /* 順序依照外匯體驗點子商城的功能排序 */
 const FEATURES = [
@@ -395,12 +394,12 @@ document.getElementById('survey').addEventListener('submit', async e => {
       msg.textContent = '您的回覆已送出，以下是本次填答內容。';
       try { localStorage.removeItem(STORE_KEY); } catch (e) {}
     } catch (err) {
-      msg.textContent = '目前無法連線送出，請下載 CSV 後交給承辦人員。';
+      msg.textContent = '目前無法連線送出，請稍後再試，或洽承辦人員。';
     }
   } else {
-    msg.textContent = '以下是本次填答內容，請下載 CSV 後交給承辦人員。';
+    msg.textContent = '以下是本次填答內容。';
   }
-  const rows = buildRows();
+  const rows = buildRows().map(r => r.slice(1)); // 頁面上不顯示題號
   document.getElementById('summary').innerHTML = '<table><tr>' + rows[0].map(h => `<th>${h}</th>`).join('') + '</tr>' +
     rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${String(c).replace(/[&<>]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[s]))}</td>`).join('') + '</tr>').join('') + '</table>';
   document.getElementById('survey').style.display = 'none';
@@ -410,15 +409,6 @@ document.getElementById('survey').addEventListener('submit', async e => {
 document.getElementById('editAgain').addEventListener('click', () => {
   document.getElementById('done').style.display = 'none';
   document.getElementById('survey').style.display = 'block';
-});
-document.getElementById('dlCsv').addEventListener('click', () => {
-  const csv = buildRows().map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  const d = new Date();
-  a.href = URL.createObjectURL(blob);
-  a.download = `使用者體驗回饋問卷_${state.branch}_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.csv`;
-  document.body.appendChild(a); a.click(); a.remove();
 });
 
 load();
