@@ -186,6 +186,7 @@ html.pw-locked body{visibility:hidden}
 .phone{width:390px;height:844px}
 .screen{background:#f2f2f2;font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Heiti TC",Arial,sans-serif;color:#262626}
 .surplus-top{background:linear-gradient(110deg,#961235,#d62e51);color:#fff;flex:none}
+.screen .surplus-disclaimer{margin:0;padding:0 16px 12px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.95);text-align:center;font-weight:500}
 .screen .app-bar{height:60px;padding:8px 10px;background:transparent;border:0;gap:4px}
 .screen .app-bar h2{font-size:18px;font-weight:600}
 .screen .icon-btn{color:inherit;width:40px;min-height:44px;border-radius:9px}
@@ -228,7 +229,8 @@ html.pw-locked body{visibility:hidden}
 .screen .list-plan-badge{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fdf6e3;border:1px solid #f3e3b8;border-radius:8px;padding:7px 10px;font-size:12.5px;color:#5c4205}
 .screen .list-plan-badge strong{color:#7a5300}
 .screen .list-btn-row{display:flex;gap:8px}
-.screen .list-btn-row .btn{flex:1;min-height:44px;font-size:15px}
+.screen .list-btn-row .btn{flex:2;min-height:44px;font-size:15px}
+.screen .list-btn-row .btn-done{flex:1;min-height:44px;font-size:14px;border-color:#888;color:#444}
 
 /* 步驟 5 未來扣款項目總表樣式 */
 .screen .plan-summary-strip{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px 14px}
@@ -254,6 +256,16 @@ html.pw-locked body{visibility:hidden}
 .screen .btn-sm-save{border:0;background:var(--accent);color:#fff}
 .screen .btn-sm-save:disabled{background:#aaa;cursor:default}
 .screen .plan-empty{background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:24px 16px;text-align:center;color:#64748b;font-size:14px}
+
+/* 步驟 6 幣別頁籤樣式 */
+.screen .ov-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 8px;background:#fff;border-bottom:1px solid #ddd;flex:none;scrollbar-width:none}
+.screen .ov-tabs::-webkit-scrollbar{display:none}
+.screen .ov-tab{flex:none;min-height:36px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#475569;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.screen .ov-tab:hover{border-color:var(--accent);color:var(--accent)}
+.screen .ov-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 步驟 5 未來扣款項目總表警語 */
+.screen .plan-disclaimer{font-size:13px;font-weight:700;color:#d32f2f;line-height:1.6;margin:4px 0 0}
 
 /* 步驟 6 目標卡片右上角「查詢／維護」微按鈕 */
 .screen .btn-edit-plan{background:#fff;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
@@ -432,10 +444,10 @@ html.pw-locked body{visibility:hidden}
 
 <div class="topbar">
   <div class="topbar-row">
-    <a class="back" href="file:///C:/Users/User/Documents/Codex/2026-11-25/vui/outputs/index.html">
+    <a class="back" href="index.html">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>返回
     </a>
-    <a class="brand" href="file:///C:/Users/User/Documents/Codex/2026-11-25/vui/outputs/index.html">外匯體驗點子商城</a><span class="nav-actions" id="nav-actions"><button type="button" class="nv-add" id="nv-add">＋ 加入評估</button></span>
+    <a class="brand" href="index.html">外匯體驗點子商城</a><span class="nav-actions" id="nav-actions"><button type="button" class="nv-add" id="nv-add">＋ 加入評估</button></span>
   </div>
 </div>
 
@@ -443,7 +455,7 @@ html.pw-locked body{visibility:hidden}
   <div class="phone lv2-device lv2-sticky" aria-label="手機原型畫面" style="zoom: 0.8412; top: 110.55px;">
     <div class="screen" id="screen"><div class="surplus-top"><div class="app-bar">
       <button class="icon-btn" type="button" data-go="plan" aria-label="上一步"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
-      <h2>外幣鯨管家</h2><span class="ghost"></span></div></div><div class="content">
+      <h2>外幣鯨管家</h2><span class="ghost"></span></div><p class="surplus-disclaimer">＊此功能提供客戶自行維護未來外幣扣款項目，係備忘性質，並非實際扣款或預約交易。</p></div><div class="content">
         <div class="balance-card">
             <div style="font-size:13px; color:var(--muted);">美金帳戶實際餘額</div>
             <div style="font-size: 28px; font-weight: 900; color: #262626; margin: 8px 0;">
@@ -738,6 +750,7 @@ html.pw-locked body{visibility:hidden}
     bought: 0,
     boughtByCurrency: {},
     exchangeCurrency: 'USD',
+    overviewCurrency: 'USD',
     buy: null,
     gapOpen: 0,
     nature: null,
@@ -753,7 +766,7 @@ html.pw-locked body{visibility:hidden}
   function appBar(title, back) {
     return `<div class="surplus-top"><div class="app-bar">
       ${back ? `<button class="icon-btn" type="button" data-go="${back}" aria-label="上一步">${svg('back', 22, 2.4)}</button>` : '<span class="ghost"></span>'}
-      <h2>外幣鯨管家</h2><span class="ghost"></span></div></div>`;
+      <h2>外幣鯨管家</h2><span class="ghost"></span></div><p class="surplus-disclaimer">＊此功能提供客戶自行維護未來外幣扣款項目，係備忘性質，並非實際扣款或預約交易。</p></div>`;
   }
 
   function completionNotice() {
@@ -869,7 +882,14 @@ html.pw-locked body{visibility:hidden}
 
   function viewOverview() {
     const currencies = Object.keys(PLAN_CURRENCIES).filter(c => S.plans.some(it => (it.currency || 'USD') === c));
-    return appBar('餘裕與缺口試算', 'plan') + `<div class="content">${currencies.length ? currencies.map(overviewCurrency).join('') : '<div class="plan-empty">目前尚無未來扣款項目</div>'}</div><div class="cta-bar"><div style="display:flex; gap:10px;"><button class="btn btn-outline" type="button" data-go="plan" style="flex:1;">返回扣款總表</button><button class="btn btn-outline" type="button" data-action="exit" style="flex:1; border-color:#888; color:#444;">離開</button></div></div>`;
+    const activeCcy = currencies.includes(S.overviewCurrency) ? S.overviewCurrency : (currencies[0] || 'USD');
+    if (currencies.length && S.overviewCurrency !== activeCcy) S.overviewCurrency = activeCcy;
+    const tabsHtml = currencies.length
+      ? `<div class="ov-tabs" role="tablist" aria-label="切換試算幣別">${currencies.map(c =>
+          `<button type="button" role="tab" class="ov-tab" aria-selected="${c === activeCcy}" data-action="ov-tab" data-currency="${c}">${c} ${PLAN_CURRENCIES[c]}</button>`
+        ).join('')}</div>`
+      : '';
+    return appBar('餘裕與缺口試算', 'plan') + tabsHtml + `<div class="content">${currencies.length ? overviewCurrency(activeCcy) : '<div class="plan-empty">目前尚無未來扣款項目</div>'}</div><div class="cta-bar"><div style="display:flex; gap:10px;"><button class="btn btn-outline" type="button" data-go="plan" style="flex:1;">返回扣款總表</button><button class="btn btn-outline" type="button" data-action="exit" style="flex:1; border-color:#888; color:#444;">離開</button></div></div>`;
   }
 
   function buyNum() { const n = parseFloat(String(S.buy == null ? '' : S.buy).replace(/,/g, '')); return n > 0 ? n : 0; }
@@ -1013,13 +1033,14 @@ html.pw-locked body{visibility:hidden}
             <strong>${Object.keys(PLAN_CURRENCIES).filter(c => S.plans.some(it => (it.currency || 'USD') === c)).map(c => `${c} ${fmtMoney(planAmt(c), true)}`).join('<br>')}</strong>
           </div>
           <div class="list-btn-row">
-            <button class="btn btn-outline" type="button" data-go="plan">查詢／維護扣款總表</button>
-            <button class="btn btn-primary" type="button" data-go="overview">缺口試算</button>
+            <button class="btn btn-primary" type="button" data-go="plan">進入外幣鯨管家</button>
+            <button class="btn btn-outline btn-done" type="button" data-go="menu">完成</button>
           </div>
         </div>`
       : `<div class="list-bottom-bar">
           <div class="list-btn-row">
-            <button class="btn btn-primary" type="button" data-go="plan">下一步（管理未來扣款）</button>
+            <button class="btn btn-primary" type="button" data-go="plan">進入外幣鯨管家</button>
+            <button class="btn btn-outline btn-done" type="button" data-go="menu">完成</button>
           </div>
         </div>`;
     return `<div class="shot"><div class="shot-in" style="aspect-ratio:${IMG.result.w}/${IMG.result.h}">
@@ -1034,8 +1055,8 @@ html.pw-locked body{visibility:hidden}
   const draftAmtNum = () => parseFloat(String(S.draft.amount).replace(/,/g, ''));
   function draftError() {
     if (!S.draft.name.trim()) return '請輸入項目名稱';
-    if (!S.draft.date) return '請選擇扣款日期';
-    if (!(draftAmtNum() > 0)) return '請輸入大於 0 的扣款金額';
+    if (!S.draft.date) return '請選擇預計扣款日期';
+    if (!(draftAmtNum() > 0)) return '請輸入大於 0 的預計扣款金額';
     return '';
   }
 
@@ -1049,16 +1070,16 @@ html.pw-locked body{visibility:hidden}
         <input id="draft-name" type="text" data-draft="name" value="${esc(d.name)}" placeholder="例如：美元保單扣款" maxlength="20" autocomplete="off">
       </div>
       <div class="form-group" style="margin-bottom:8px;">
-        <label for="draft-date">扣款日期</label>
+        <label for="draft-date">預計扣款日期</label>
         <input id="draft-date" type="date" data-draft="date" value="${esc(d.date)}">
       </div>
       <div style="display:flex; gap:10px; margin-bottom:4px;">
         <div class="form-group" style="flex:0 0 52%; min-width:150px; margin-bottom:0;">
-          <label for="draft-ccy">扣款幣別</label>
+          <label for="draft-ccy">預計扣款幣別</label>
           <select id="draft-ccy" data-draft="currency">${Object.entries(PLAN_CURRENCIES).map(([code, name]) => `<option value="${code}" ${d.currency === code ? 'selected' : ''}>${code} ${name}</option>`).join('')}</select>
         </div>
         <div class="form-group" style="flex:1; min-width:0; margin-bottom:0;">
-          <label for="draft-amount">扣款金額</label>
+          <label for="draft-amount">預計扣款金額</label>
           <input id="draft-amount" type="text" inputmode="decimal" data-draft="amount" value="${esc(d.amount)}" placeholder="0.00" autocomplete="off" style="text-align:right; font-weight:700;">
         </div>
       </div>
@@ -1100,7 +1121,7 @@ html.pw-locked body{visibility:hidden}
 
     return `<div class="surplus-top"><div class="app-bar">
         <button class="icon-btn" type="button" data-go="list" aria-label="上一步">${svg('back', 22, 2.4)}</button>
-        <h2>外幣鯨管家</h2><span class="ghost"></span></div></div>
+        <h2>外幣鯨管家</h2><span class="ghost"></span></div><p class="surplus-disclaimer">＊此功能提供客戶自行維護未來外幣扣款項目，係備忘性質，並非實際扣款或預約交易。</p></div>
       <div class="content">
         <div>
           <div class="plan-title">未來扣款項目總表</div>
@@ -1237,6 +1258,9 @@ html.pw-locked body{visibility:hidden}
         S.screen = 'list'; render();
         break;
       case 'toast': showToast(d.msg); break;
+      case 'ov-tab':
+        if (d.currency && PLAN_CURRENCIES[d.currency]) { S.overviewCurrency = d.currency; render(); }
+        break;
       case 'search-clear':
         S.planSearch = ''; render();
         break;
