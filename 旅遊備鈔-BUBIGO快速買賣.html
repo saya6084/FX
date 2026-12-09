@@ -419,6 +419,12 @@ html.pw-locked body{visibility:hidden}
 #bank-entry .drawerfoot b{margin-left:auto;color:#c71b55;font-size:16px}
 </style>
 <style id="bubi-exchange">
+.setup-percent{display:flex;align-items:center;gap:8px;color:#514951}
+.setup-percent input{width:100%;min-width:0;border:0;background:transparent;color:#29252a;font:inherit;font-weight:400;outline:0}
+.setup-percent:focus-within{outline:2px solid #a52047;outline-offset:1px}
+.setup-amount{font-weight:400}
+.setup-complete-expiry{margin:-14px 0 0;color:#504851;font-size:12px;line-height:1.55}
+.setup-complete-expiry strong{color:#a52047;font-variant-numeric:tabular-nums}
 #screen .setup-complete-page{padding:28px 16px 24px;gap:20px}
 .setup-complete-title{margin:0;text-align:center;color:#29252a;font-size:24px;font-weight:700}
 .setup-complete-summary{margin:0;background:#fff;border:1px solid #e3dbdf;border-radius:12px;overflow:hidden}
@@ -481,15 +487,20 @@ html.pw-locked body{visibility:hidden}
 <script>
   /* ================== 資料 ================== */
   const CCY = {
-    JPY: { name: '日圓', sym: '¥', prev: 0.2102, low: 0.2072, dec: 4, presets: [10000, 30000, 50000] },
-    USD: { name: '美元', sym: 'US$', prev: 32.60, low: 31.98, dec: 2, presets: [100, 300, 500] },
-    EUR: { name: '歐元', sym: '€', prev: 35.30, low: 34.55, dec: 2, presets: [100, 300, 500] },
-    CNY: { name: '人民幣', sym: '¥', prev: 4.50, low: 4.40, dec: 2, presets: [1000, 3000, 5000] }
+    JPY: { name: '日圓', sym: '¥', prev: 0.2102, low: 0.2072, dec: 4 },
+    USD: { name: '美元', sym: 'US$', prev: 32.60, low: 31.98, dec: 2 },
+    EUR: { name: '歐元', sym: '€', prev: 35.30, low: 34.55, dec: 2 },
+    CNY: { name: '人民幣', sym: '¥', prev: 4.50, low: 4.40, dec: 2 }
   };
   const CONDS = [
     { id: 'd05', label: '單日跌幅 ≥ 0.5%', short: '跌幅 ≥ 0.5%', drop: 0.0081 },
     { id: 'd1', label: '單日跌幅 ≥ 1%', short: '跌幅 ≥ 1%', drop: 0.0124 },
     { id: 'low30', label: '跌破 30 日低點', short: '跌破 30 日低點', drop: null }
+  ];
+  const RISE_CONDS = [
+    { id:'d05',label:'單日漲幅 ≥ 0.5%',short:'漲幅 ≥ 0.5%',rise:0.0081 },
+    { id:'d1',label:'單日漲幅 ≥ 1%',short:'漲幅 ≥ 1%',rise:0.0124 },
+    { id:'low30',label:'突破 30 日高點',short:'突破 30 日高點',rise:0.02 }
   ];
   const STEPS = [
     { id: 'entry-login', title: '登入行動銀行', desc: '選擇快速登入或一般登入' },
@@ -497,12 +508,12 @@ html.pw-locked body{visibility:hidden}
     { id: 'entry-home', title: '登入後首頁', desc: '開啟漢堡選單' },
     { id: 'entry-menu', title: '第一層功能選單', desc: '選擇外匯' },
     { id: 'entry-fx', title: '第二層外匯選單', desc: '點選第 3 項 BUBI GO 快速買賣' },
-    { id: 'setup', title: '開啟BUBI GO', desc: '設定條件與一鍵買入金額' },
+    { id: 'setup', title: '開啟BUBI GO', desc: '選擇交易設定、匯率條件與金額' },
     { id: 'setup-complete', title: '設定完成', desc: '查看設定摘要，完成後進入鎖定畫面' },
-    { id: 'lock', title: '收到大跌推播', desc: '鎖定畫面顯示大跌推播' },
+    { id: 'lock', title: '收到匯率推播', desc: '鎖定畫面顯示大跌或大漲推播' },
     { id: 'done', title: 'APP 登入與 Face ID', desc: '辨識完成後進入 APP 外匯買賣' },
     { id: 'records', title: 'APP外匯買賣', desc: '自動帶入幣別與金額' },
-    { id: 'review', title: '確認買外幣', desc: '確認交易明細，60 秒內送出' },
+    { id: 'review', title: '確認外幣交易', desc: '確認交易明細，60 秒內送出' },
     { id: 'settlement', title: '完成交易', desc: '交易成功，查看結匯明細' }
   ];
   const ICON = {
@@ -520,11 +531,16 @@ html.pw-locked body{visibility:hidden}
   const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
   /* ================== 狀態 ================== */
-  const fresh = () => ({ screen: 'entry-login', on: false, ccy: 'USD', cond: 'd05', amount: CCY.USD.presets[1], daily: 1,
+  const fresh = () => ({ screen: 'entry-login', on: false, ccy: 'USD', mode: 'buy', cond: 'd05', customPct: '', amount: '', expiry: null, daily: 1,
     push: null, records: [], todayCount: 0 });
   let S = fresh();
   const C = () => CCY[S.ccy];
-  const condOf = id => CONDS.find(c => c.id === id);
+  const setupConditions = () => S.mode === 'sell' ? RISE_CONDS : CONDS;
+  const setupConditionLabel = () => S.mode === 'sell' ? '漲幅' : '跌幅';
+  const setupConditionText = () => S.customPct
+    ? '單日' + setupConditionLabel() + ' ≥ ' + Number(S.customPct) + '%'
+    : setupConditions().find(condition => condition.id === S.cond).label;
+  const expiryLabel = date => date ? [date.getFullYear(), date.getMonth()+1, date.getDate()].join('/') : '—';
   const lockWeekday = new Intl.DateTimeFormat('zh-TW', { weekday: 'long' });
   const clockPart = number => String(number).padStart(2, '0');
   const lockDateLabel = now => (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + lockWeekday.format(now);
@@ -537,10 +553,14 @@ html.pw-locked body{visibility:hidden}
   }
 
   function makeEvent() {
-    const c = C(), cond = condOf(S.cond);
-    const rate = cond.drop ? c.prev * (1 - cond.drop) : c.low * 0.998;
-    const chg = (rate - c.prev) / c.prev * 100;
-    return { ccy: S.ccy, rate, chg, cond: cond.id, capped: S.todayCount >= S.daily };
+    const c = C();
+    const cond = setupConditions().find(condition => condition.id === S.cond);
+    const selling = S.mode === 'sell';
+    const pct = Number(S.customPct) / 100;
+    const rate = S.customPct ? c.prev * (1 + (selling ? pct : -pct)) :
+      selling ? c.prev * (1 + cond.rise) : cond.drop ? c.prev * (1 - cond.drop) : c.low * 0.998;
+    const chg = S.customPct ? (selling ? pct : -pct) * 100 : (rate - c.prev) / c.prev * 100;
+    return { ccy: S.ccy, mode: S.mode, amount: S.amount, rate, chg, capped: S.todayCount >= S.daily };
   }
 
   /* ================== 畫面 ================== */
@@ -549,19 +569,26 @@ html.pw-locked body{visibility:hidden}
   }
 
   function viewSetup() {
-    const c = C();
+    const condition = setupConditionLabel();
     return appBar('BUBI GO 快速買賣', 'entry-home') + `
       <div class="content">
         <div class="master"><span class="ic">${svg('bell', 24)}</span>
           <span class="t"><strong>BUBI GO</strong><span>符合條件時推播，點擊通知即可用 Face ID 快速登入 APP</span></span>
           <button class="switch" type="button" role="switch" data-action="toggle-on" aria-checked="${S.on}" aria-label="BUBI GO"></button></div>
         <div class="fieldset ${S.on ? '' : 'off'}">
+          <span class="field-title" id="trade-mode-label">交易設定</span>
+          <div class="opts" role="group" aria-labelledby="trade-mode-label">
+            <button class="opt" type="button" data-mode="buy" aria-pressed="${S.mode === 'buy'}">快速買入</button>
+            <button class="opt" type="button" data-mode="sell" aria-pressed="${S.mode === 'sell'}">快速賣出</button>
+          </div>
           <span class="field-title" id="focus-currency-label">關注幣別</span>
           ${fxCurrencyPicker(S.ccy, "focus-currency-label")}
-          <span class="field-title">什麼叫「大跌」？</span>
-          <div class="opts three" role="group" aria-label="大跌條件">${CONDS.map(x => `<button class="opt" type="button" data-cond="${x.id}" aria-pressed="${S.cond === x.id}">${x.short.replace('單日', '')}</button>`).join('')}</div>
-          <span class="field-title">快速買入</span>
-          <div class="opts three" role="group" aria-label="快速買入">${c.presets.map(p => `<button class="opt" type="button" data-amt="${p}" aria-pressed="${S.amount === p}">${c.sym}${fmt(p)}</button>`).join('')}</div>
+          <span class="field-title" id="setup-condition-label">${condition}設定：</span>
+          <div class="opts three" role="group" aria-labelledby="setup-condition-label">${setupConditions().map(x => `<button class="opt" type="button" data-cond="${x.id}" aria-pressed="${!S.customPct && S.cond === x.id}">${x.short}</button>`).join('')}</div>
+          <label class="field-title setup-number-label" for="setup-pct">自訂${condition}</label>
+          <div class="fx-field setup-percent"><input id="setup-pct" type="number" step="any" inputmode="decimal" placeholder="請輸入${condition}" value="${S.customPct}"><span aria-hidden="true">%</span></div>
+          <label class="field-title" for="setup-amount">輸入金額</label>
+          <input class="fx-field setup-amount" id="setup-amount" type="number" min="0.01" step="0.01" inputmode="decimal" value="${S.amount}">
         </div>
       </div>
       ${S.on ? '<div class="cta-bar"><button class="btn btn-outline" type="button" data-action="save-settings">送出設定</button></div>' : ''}`;
@@ -573,10 +600,11 @@ html.pw-locked body{visibility:hidden}
         <h3 class="setup-complete-title">設定完成</h3>
         <dl class="setup-complete-summary" aria-label="已儲存的設定">
           <div><dt>關注幣別</dt><dd>${fxCurrencyLabel(S.ccy)}</dd></div>
-          <div><dt>大跌條件</dt><dd>${condOf(S.cond).label}</dd></div>
-          <div><dt>快速買入金額</dt><dd>${C().sym}${fmt(S.amount)}</dd></div>
+          <div><dt>${S.mode === "sell" ? "大漲條件" : "大跌條件"}</dt><dd>${setupConditionText()}</dd></div>
+          <div><dt>${S.mode === "sell" ? "快速賣出金額" : "快速買入金額"}</dt><dd>${S.amount ? formatFxAmount(Number(S.amount)) : "—"}</dd></div>
         </dl>
         <p class="fx-notes setup-complete-note">匯率<strong>符合設定條件</strong>時，將<strong>推播通知</strong>。</p>
+        <p class="setup-complete-expiry">通知設定有效日期：<strong>${expiryLabel(S.expiry)}</strong></p>
       </div>
       <div class="cta-bar fx-footer"><button type="button" class="btn fx-next" data-action="complete-settings">完成</button></div>`;
   }
@@ -589,7 +617,7 @@ html.pw-locked body{visibility:hidden}
       const c = CCY[p.ccy];
       body = `<button class="notif" type="button" id="notif" data-action="login-from-notification" aria-label="點擊推播通知，以 Face ID 登入 APP">
         <span class="app-ic">${svg('bell', 20)}</span>
-        <span class="txt"><strong>${c.name}大跌 ${fmt(Math.abs(p.chg), 2)}%！</strong><span>${p.capped ? `現在 ${fmt(p.rate, c.dec)}。今日一鍵買已達上限，點開 App 查看。` : `現在 ${fmt(p.rate, c.dec)}`}</span></span>
+        <span class="txt"><strong>${c.name}${p.mode === "sell" ? "大漲" : "大跌"} ${fmt(Math.abs(p.chg), 2)}%！</strong><span>${p.capped ? `現在 ${fmt(p.rate, c.dec)}。今日快速買賣已達上限，點開 App 查看。` : `現在 ${fmt(p.rate, c.dec)}`}</span></span>
         <span class="time">現在</span></button>
         <span class="hint-pill">點擊通知，以 Face ID 登入 APP</span>`;
     }
@@ -599,7 +627,7 @@ html.pw-locked body{visibility:hidden}
       <span class="lock-date">${lockDateLabel(now)}</span>
       <span class="lock-time">${lockTimeLabel(now)}</span>
       ${body}${older}
-      ${!p && !older ? '<span class="hint-pill">等待大跌推播中…可在設定頁模擬</span>' : ''}
+      ${!p && !older ? '<span class="hint-pill">等待匯率推播中…可在設定頁模擬</span>' : ''}
       <span class="lock-foot">${!p ? `<button class="btn btn-ghost" type="button" data-go="records" style="color:#e2e8f0">前往APP外匯買賣</button>` : ''}</span>
     </div>`;
   }
@@ -619,6 +647,17 @@ html.pw-locked body{visibility:hidden}
     '結購外匯存款為國內服務之支付',
     '其他涉及境外資金之交易，請再選擇下列匯款分類編號'
   ];
+  const FX_SELL_NATURES = [
+    '結售金額原係以新臺幣結購存外匯存款',
+    '結售金額係為國內貨款之收入',
+    '結售金額原係由國內外幣保單、基金、債券等投資款項之收回',
+    '國內贍家、捐贈、繼承等移轉收入',
+    '結售金額係來自國內外幣借款',
+    '結售金額係來自國內外幣還款',
+    '結售金額係為國內服務之收入',
+    '其他涉及境外資金之交易，請再選擇下列匯款分類編號'
+  ];
+  const FX_WARNING = '<div class="fx-warning"><span aria-hidden="true">⚠</span>利用網際網路辦理新臺幣結匯申報，經本行查獲有申報不實情形者，其日後辦理新臺幣結匯申報事宜，需至營業櫃檯辦理。</div>';
   const FX_IDENTITY = '個人 (持國民身分證者)';
   const FX_CODES = ['USD', 'JPY', 'EUR', 'CNY'];
   const flagRect = color => '<rect width="40" height="30" fill="' + color + '"/>';
@@ -655,25 +694,42 @@ html.pw-locked body{visibility:hidden}
       '<span id="fx-code-value">' + fxCurrencyLabel(code) + '</span><i aria-hidden="true"></i></button>';
   }
   const fxName = code => code === 'USD' ? '美金' : CCY[code].name;
-  const fxDraft = () => S.fx ||= { code: S.ccy, amount: String(S.amount), credit: '', nature: '', remittance: '' };
+  const fxDraft = () => {
+    const mode = S.push?.mode ?? S.mode;
+    const code = S.push?.ccy ?? S.ccy;
+    return S.fx ||= { mode, code, amount: S.push?.amount ?? S.amount, debit: mode === 'sell' ? '2' : '0',
+      credit: mode === 'sell' ? '0' : '', nature: '', remittance: '' };
+  };
+  const fxTitle = mode => mode === 'sell' ? '賣外幣 (結售)' : '買外幣 (結購)';
+  const fxAccountLabels = mode => mode === 'sell' ? ['外匯轉出帳戶','新臺幣轉入帳戶'] : ['新臺幣轉出帳戶','外匯轉入帳戶'];
+  const fxNatures = mode => mode === 'sell' ? FX_SELL_NATURES : FX_NATURES;
+  const formatFxAmount = amount => fmt(amount, Number.isInteger(amount) ? 0 : 2);
   let fxClock;
   let fxDeadline;
 
-  function fxQuotes(code) {
-    if (code === 'USD') return { listed: 33.065, rate: 33.017 };
+  function fxQuotes(code, mode) {
+    if (code === 'USD') return mode === 'sell' ? { listed: 32.910, rate: 32.958 } : { listed: 33.065, rate: 33.017 };
+    if (mode === 'sell') {
+      const listed = Number((CCY[code].prev * 0.998).toFixed(5));
+      return { listed, rate: Number((listed * 1.001).toFixed(5)) };
+    }
     const rate = S.push?.ccy === code ? S.push.rate : CCY[code].prev;
     return { listed: CCY[code].prev, rate: Number(rate.toFixed(5)) };
   }
 
   function fxDetails(transaction) {
-    const { code, amount, credit, nature, remittance, rate, listed } = transaction;
+    const { mode, code, amount, debit, credit, nature, remittance, rate, listed } = transaction;
+    const selling = mode === 'sell';
+    const [debitLabel, creditLabel] = fxAccountLabels(mode);
     return {
-      debitText: FX_ACCOUNTS[0].join('<br>'),
-      creditText: FX_ACCOUNTS[credit].join('<br>'),
-      bought: fxName(code) + ' ' + fmt(amount, Number.isInteger(amount) ? 0 : 2) + ' 元',
-      debited: '新臺幣 ' + fmt(Math.round(amount * rate)) + ' 元',
-      natureText: FX_NATURES[nature],
-      remitText: nature === '0' ? '692-兌購外匯存外匯存款' : remittance || '—',
+      selling,
+      accounts: [[debitLabel,FX_ACCOUNTS[debit].join('<br>')],[creditLabel,FX_ACCOUNTS[credit].join('<br>')]],
+      foreign: fxName(code) + ' ' + formatFxAmount(amount) + ' 元',
+      local: '新臺幣 ' + fmt(Math.round(amount * rate)) + ' 元',
+      natureLabel: selling ? '結售外匯交易性質' : '結購外匯交易性質',
+      natureText: fxNatures(mode)[nature],
+      remitText: nature === '0' ? (selling ? '692-外匯存款結售' : '692-兌購外匯存外匯存款') : remittance || '—',
+      listedLabel: selling ? '本行即期買入牌告匯率' : '本行即期賣出牌告匯率',
       listedText: fmt(listed, 5),
       rateText: fmt(rate, 5)
     };
@@ -693,22 +749,25 @@ html.pw-locked body{visibility:hidden}
 
   function viewRecords() {
     const draft = fxDraft();
-    const { listed } = fxQuotes(draft.code);
-    const natures = FX_NATURES.map((nature,i) => '<label><input type="radio" name="fx-nature" value="' + i + '"' + (draft.nature === String(i) ? ' checked' : '') + '><span>' + nature + '</span></label>').join('');
-    return appBar('買外幣 (結購)', 'setup') + `
+    const selling = draft.mode === 'sell';
+    const [debitLabel, creditLabel] = fxAccountLabels(draft.mode);
+    const { listed } = fxQuotes(draft.code, draft.mode);
+    const natures = fxNatures(draft.mode).map((nature,i) => '<label><input type="radio" name="fx-nature" value="' + i + '"' + (draft.nature === String(i) ? ' checked' : '') + '><span>' + nature + '</span></label>').join('');
+    return appBar(fxTitle(draft.mode), 'setup') + `
       <div class="content fx-page">
         ${fxProgress(false)}
-        <div class="fx-buy-head"><strong id="buy-currency-label">我要買</strong><button type="button" data-fx-picker="rates">牌價查詢</button></div>
+        <div class="fx-buy-head"><strong id="buy-currency-label">${selling ? "我要賣" : "我要買"}</strong><button type="button" data-fx-picker="rates">牌價查詢</button></div>
         <div class="fx-buy">${fxCurrencyPicker(draft.code, "buy-currency-label")}
-        <input class="fx-field" id="fx-amount" type="number" min="0.01" step="0.01" inputmode="decimal" aria-label="買入金額" value="${draft.amount}"></div>
-        <div class="fx-meta">牌告匯率 <strong>${fmt(listed, draft.code === 'USD' ? 3 : 5)}</strong>　報價時間 <strong>09:31:53</strong></div>
-        <section>${fxPicker('新臺幣轉出帳戶', 'debit', FX_ACCOUNTS[0].join(' '))}
-        <div class="fx-meta">帳戶餘額 <strong>1,250,000</strong></div></section>
-        <section>${fxPicker('外匯轉入帳戶','credit',draft.credit ? FX_ACCOUNTS[draft.credit].join(' ') : '請選擇帳號',!draft.credit)}</section>
-        <hr><div class="fx-warning"><span aria-hidden="true">⚠</span>利用網際網路辦理新臺幣結匯申報，經本行查獲有申報不實情形者，其日後辦理新臺幣結匯申報事宜，需至營業櫃檯辦理。</div>
+        <input class="fx-field" id="fx-amount" type="number" min="0.01" step="0.01" inputmode="decimal" aria-label="${selling ? "賣出金額" : "買入金額"}" value="${draft.amount}"></div>
+        <div class="fx-meta">${selling ? "本行即期買入牌告匯率" : "牌告匯率"} <strong>${fmt(listed, draft.code === 'USD' ? 3 : 5)}</strong>　報價時間 <strong>09:31:53</strong></div>
+        <section>${fxPicker(debitLabel, 'debit', FX_ACCOUNTS[draft.debit].join(' '))}
+        <div class="fx-meta">${selling ? fxName(draft.code) + '可用餘額 <strong>1,250.00</strong>' : '帳戶餘額 <strong>1,250,000</strong>'}</div></section>
+        <section>${fxPicker(creditLabel,'credit',draft.credit ? FX_ACCOUNTS[draft.credit].join(' ') : '請選擇帳號',!draft.credit)}</section>
+        <hr>${selling ? '' : FX_WARNING}
         <section><div class="fx-label">結匯人身分別</div><div class="fx-field fx-identity">${FX_IDENTITY}</div></section>
         <fieldset class="fx-natures"><legend class="fx-label">交易性質</legend>${natures}</fieldset>
         ${draft.nature === '7' ? '<label class="fx-label">匯款分類編號<input class="fx-field" id="fx-remittance" type="text" inputmode="numeric" maxlength="3" value="' + draft.remittance + '"></label>' : ''}
+        ${selling ? FX_WARNING : ""}
         <div class="fx-notes"><p>請詳閱 <span>匯率優惠說明</span> 與 <span>外匯數存優惠方案</span></p><p>請詳閱 <b>注意事項</b></p></div>
       </div>
       <div class="cta-bar fx-footer"><button class="btn fx-next" type="button" data-action="review-fx">下一步</button></div>`;
@@ -716,20 +775,20 @@ html.pw-locked body{visibility:hidden}
 
   function viewReview() {
     const t = fxDetails(S.transaction);
-    return appBar('買外幣 (結購)') + `
+    return appBar(fxTitle(S.transaction.mode)) + `
       <div class="content fx-page">
         ${fxProgress(true)}
-        <section class="fx-summary"><strong>買入</strong><strong class="fx-purchase">${t.bought}</strong><span class="fx-transfer">轉出</span><strong class="fx-deduct">${t.debited}</strong><span>交易優惠匯率 <b>${t.rateText}</b></span></section>
-        ${fxRows([['新臺幣轉出帳戶',t.debitText],['外匯轉入帳戶',t.creditText],['本行即期賣出牌告匯率',t.listedText],['交易優惠匯率',t.rateText],['結匯人身分別',FX_IDENTITY],['結購外匯交易性質',t.natureText],['匯款性質',t.remitText]])}
+        <section class="fx-summary"><strong>${t.selling ? "賣出" : "買入"}</strong><strong class="fx-purchase">${t.foreign}</strong><span class="fx-transfer">${t.selling ? "轉入" : "轉出"}</span><strong class="fx-deduct">${t.local}</strong><span>交易優惠匯率 <b>${t.rateText}</b></span></section>
+        ${fxRows([...t.accounts,[t.listedLabel,t.listedText],['交易優惠匯率',t.rateText],['結匯人身分別',FX_IDENTITY],[t.natureLabel,t.natureText],['匯款性質',t.remitText]])}
       </div><div class="cta-bar fx-footer"><p id="fx-count">請於 <b>60</b> 秒內完成</p><div class="fx-buttons"><button type="button" class="btn fx-cancel" data-go="records">取消</button><button type="button" class="btn fx-next" data-action="confirm-fx">確認</button></div></div>`;
   }
 
   function viewSettlement() {
     const t = fxDetails(S.transaction);
-    return appBar('買外幣 (結購)') + `
+    return appBar(fxTitle(S.transaction.mode)) + `
       <div class="content fx-page">
         <div class="fx-success" role="status"><span>${svg('check', 26, 2.5)}</span><h3>交易完成</h3></div>
-        ${fxRows([['新臺幣轉出帳戶',t.debitText],['外匯轉入帳戶',t.creditText],['成交匯率',String(S.transaction.rate)],['買入幣別',t.bought],['扣款金額',t.debited],['結匯人身分別',FX_IDENTITY],['結購外匯交易性質',t.natureText],['匯款性質',t.remitText]])}
+        ${fxRows([...t.accounts,['成交匯率',String(S.transaction.rate)],[t.selling ? '賣出幣別' : '買入幣別',t.foreign],[t.selling ? '入帳金額' : '扣款金額',t.local],['結匯人身分別',FX_IDENTITY],[t.natureLabel,t.natureText],['匯款性質',t.remitText]])}
       </div><div class="cta-bar fx-footer"><button type="button" class="btn fx-next" data-go="entry-home">完成</button></div>`;
   }
 
@@ -737,11 +796,12 @@ html.pw-locked body{visibility:hidden}
     const currency = kind === 'currency';
     const rates = kind === 'rates';
     const title = currency ? '選擇幣別' : rates ? '牌價查詢' : '請選擇帳號...';
-    const accounts = kind === 'debit' ? [0] : [1, 2];
+    const mode = S.screen === 'records' ? fxDraft().mode : S.mode;
+    const accounts = (kind === 'debit') === (mode === 'buy') ? [0] : [1, 2];
     const options = currency ? FX_CODES.map(code =>
       '<button type="button" data-fx-currency="' + code + '">' + fxCurrencyLabel(code) + '</button>'
     ) : rates ? FX_CODES.map(code =>
-      '<div>' + fxName(code) + ' ' + code + '　' + fmt(fxQuotes(code).listed, 5) + '</div>'
+      '<div>' + fxName(code) + ' ' + code + '　' + fmt(fxQuotes(code, mode).listed, 5) + '</div>'
     ) : accounts.map(index =>
       '<button type="button" data-fx-account="' + index + '">' + FX_ACCOUNTS[index].join(' ') + '</button>'
     );
@@ -781,14 +841,14 @@ html.pw-locked body{visibility:hidden}
       if (code) {
         if (S.screen === 'setup' && S.ccy !== code) {
           S.ccy = code;
-          S.amount = C().presets[1];
+          S.amount = '';
           S.fx = null;
         } else if (S.screen === 'records') {
           fxDraft().code = code;
         }
         close(true);
-      } else if (kind === 'credit') {
-        fxDraft().credit = button.dataset.fxAccount;
+      } else if (button.dataset.fxAccount !== undefined) {
+        fxDraft()[kind] = button.dataset.fxAccount;
         close(true);
       } else {
         close();
@@ -800,14 +860,14 @@ html.pw-locked body{visibility:hidden}
     const draft = fxDraft();
     const amount = Number(draft.amount);
     if (!Number.isFinite(amount) || amount <= 0 || !screenEl.querySelector('#fx-amount').validity.valid) {
-      toast('請輸入有效的買入金額'); screenEl.querySelector('#fx-amount').focus(); return;
+      toast(draft.mode === 'sell' ? '請輸入有效的賣出金額' : '請輸入有效的買入金額'); screenEl.querySelector('#fx-amount').focus(); return;
     }
-    if (!draft.credit) { toast('請選擇外匯轉入帳戶'); screenEl.querySelector('[data-fx-picker="credit"]').focus(); return; }
+    if (!draft.credit) { toast('請選擇' + fxAccountLabels(draft.mode)[1]); screenEl.querySelector('[data-fx-picker="credit"]').focus(); return; }
     if (draft.nature === '') { toast('請選擇交易性質'); screenEl.querySelector('[name="fx-nature"]').focus(); return; }
     if (draft.nature === '7' && !/^\d{3}$/.test(draft.remittance)) {
       toast('請輸入三位數匯款分類編號'); screenEl.querySelector('#fx-remittance').focus(); return;
     }
-    S.transaction = { ...draft, amount, ...fxQuotes(draft.code) };
+    S.transaction = { ...draft, amount, ...fxQuotes(draft.code, draft.mode) };
     openEntry('review');
   }
 
@@ -892,14 +952,22 @@ function entryFxMenu() {
     }
     if (d.fxPicker) { openFxPicker(d.fxPicker, b); return; }
     if (d.go) { openEntry(d.go); return; }
-    if (d.cond) { S.cond = d.cond; render(true); return; }
-    if (d.amt) { S.fx = null; S.amount = Number(d.amt); render(true); return; }
+    if (d.mode && d.mode !== S.mode) {
+      S.mode = d.mode;
+      S.cond = 'd05';
+      S.customPct = '';
+      S.fx = null;
+      render(true);
+      screenEl.querySelector('[data-mode="' + d.mode + '"]').focus({preventScroll:true});
+      return;
+    }
+    if (d.cond) { S.cond = d.cond; S.customPct = ''; render(true); return; }
     if (d.daily) { S.daily = Number(d.daily); render(true); return; }
     if (d.jump) {
       if (d.jump === 'review' || d.jump === 'settlement') {
         if (!S.transaction) {
           const draft = fxDraft();
-          S.transaction = { ...draft, amount: Number(draft.amount) || S.amount, credit: draft.credit || '2', nature: draft.nature || '0', ...fxQuotes(draft.code) };
+          S.transaction = { ...draft, amount: Number(draft.amount) || 100, credit: draft.credit || '2', nature: draft.nature || '0', ...fxQuotes(draft.code, draft.mode) };
         }
         openEntry(d.jump); return;
       }
@@ -912,7 +980,25 @@ function entryFxMenu() {
     }
     switch (d.action) {
       case 'toggle-on': S.on = !S.on; render(true); toast(S.on ? '已開啟BUBI GO' : '已關閉BUBI GO'); break;
-      case 'save-settings': openEntry('setup-complete'); break;
+      case 'save-settings': {
+        const amount = screenEl.querySelector('#setup-amount');
+        const percent = screenEl.querySelector('#setup-pct');
+        if (!amount.value || !amount.validity.valid || !Number.isFinite(amount.valueAsNumber)) {
+          toast('請輸入有效的金額'); amount.focus(); break;
+        }
+        if (percent.validity.badInput || (percent.value &&
+          (!Number.isFinite(percent.valueAsNumber) || percent.valueAsNumber <= 0 ||
+            (S.mode === 'buy' && percent.valueAsNumber >= 100)))) {
+          toast('請輸入有效的' + setupConditionLabel()); percent.focus(); break;
+        }
+        S.push = null;
+        S.fx = null;
+        S.transaction = null;
+        S.expiry = new Date();
+        S.expiry.setDate(S.expiry.getDate() + 60);
+        openEntry('setup-complete');
+        break;
+      }
       case 'complete-settings': simulate(); break;
       case 'login-from-notification': openEntry('done'); break;
       case 'review-fx': reviewFx(); break;
@@ -923,6 +1009,12 @@ function entryFxMenu() {
   });
   screenEl.addEventListener('input', event => {
     const field = event.target;
+    if (field.id === 'setup-amount') S.amount = field.value;
+    if (field.id === 'setup-pct') {
+      S.customPct = field.value;
+      screenEl.querySelectorAll('[data-cond]').forEach(button =>
+        button.setAttribute('aria-pressed', String(!S.customPct && S.cond === button.dataset.cond)));
+    }
     if (field.id === 'fx-amount') fxDraft().amount = field.value;
     if (field.id === 'fx-remittance') fxDraft().remittance = field.value = field.value.replace(/[^0-9]/g, '');
   });
