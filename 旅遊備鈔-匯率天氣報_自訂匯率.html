@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<style id="pw-gate-style">
+html.pw-locked body{visibility:hidden}
+#pw-gate{visibility:visible;position:fixed;inset:0;z-index:2147483000;background:#f6f6f7;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif;color:#0f172a}
+#pw-gate form{width:min(420px,100%);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:40px 36px 40px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+#pw-gate h1{margin:0 0 32px;text-align:center;font-size:26px;font-weight:900;line-height:1.4;color:#9a0036;letter-spacing:.02em}
+#pw-gate .pw-field{position:relative}
+#pw-gate input{display:block;height:50px;border:1px solid #cbd5e1;border-radius:12px;padding:0 54px 0 16px;font:inherit;font-size:16px;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;outline:none;transition:border-color .15s}
+#pw-gate input::placeholder{color:#64748b}
+#pw-gate input:focus{border-color:#9a0036}
+#pw-gate .pw-eye{position:absolute;right:6px;top:5px;width:40px;height:40px;border:none;border-radius:10px;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#pw-gate .pw-eye:hover{color:#0f172a;background:#f1f5f9}
+#pw-gate .pw-eye:focus-visible{outline:2px solid #9a0036;outline-offset:1px}
+#pw-gate .pw-err{min-height:26px;padding-top:6px;font-size:14px;font-weight:700;color:#b42318}
+#pw-gate .pw-submit{height:50px;border:none;border-radius:12px;background:#9a0036;color:#fff;font:inherit;font-size:17px;font-weight:700;letter-spacing:.1em;cursor:pointer;margin-top:4px}
+#pw-gate .pw-submit:hover{background:#7f002d}
+#pw-gate .pw-submit:focus-visible{outline:3px solid #9a0036;outline-offset:2px}
+@media (max-width:440px){#pw-gate form{padding:32px 22px}#pw-gate h1{font-size:23px;margin-bottom:26px}}
+</style>
+<script id="pw-gate-script">
+(function(){
+  var KEY='fx-idea-shop-pass', HASH='ccb3e5c24e8e841cb63c9c7fc29d5287cf87e0440821b1027d0ae6e1d4bf3869';
+  var EYE='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', EYEOFF='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-1.67 2.68M6.61 6.61A18.4 18.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="m2 2 20 20"/></svg>';
+  var ok=false; try{ok=sessionStorage.getItem(KEY)===HASH}catch(e){}
+  if(ok) return;
+  document.documentElement.classList.add('pw-locked');
+  function sha(s){ if(!(window.crypto&&crypto.subtle)) return Promise.reject(); return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}) }
+  function build(){
+    var g=document.createElement('div'); g.id='pw-gate';
+    g.innerHTML='<form novalidate><h1>外匯體驗點子商城</h1><label for="pw-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">密碼</label><div class="pw-field"><input id="pw-input" type="password" autocomplete="current-password" placeholder="請輸入密碼"><button type="button" class="pw-eye" id="pw-eye" aria-label="顯示密碼" aria-pressed="false">'+EYEOFF+'</button></div><div class="pw-err" id="pw-err" role="alert"></div><button type="submit" class="pw-submit">登入</button></form>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'), inp=g.querySelector('#pw-input'), err=g.querySelector('#pw-err'), eye=g.querySelector('#pw-eye');
+    eye.addEventListener('click',function(){ var show=inp.type==='password'; inp.type=show?'text':'password'; eye.setAttribute('aria-pressed',String(show)); eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼'); eye.innerHTML=show?EYE:EYEOFF; inp.focus(); });
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); err.textContent='';
+      sha(inp.value).then(function(h){
+        if(h===HASH){ try{sessionStorage.setItem(KEY,HASH)}catch(e){} g.remove(); document.documentElement.classList.remove('pw-locked'); }
+        else { err.textContent='密碼錯誤，請再試一次。'; inp.focus(); inp.select(); }
+      },function(){ err.textContent='此瀏覽器無法驗證密碼，請改用其他瀏覽器。'; });
+    });
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「匯率天氣報」極簡指標｜互動原型</title>
+<style>
+  :root {
+    --accent: #9a0036;
+    --accent-dark: #7f002d;
+    --accent-soft: #f7e9ee;
+    --ink: #0f172a;
+    --text: #334155;
+    --muted: #475569;
+    --faint: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --ground: #f6f6f7;
+    --panel: #f8fafc;
+    --star: #b45309;
+    --star-off: #d6d3d1;
+    --gold-bg: #fdf6e3;
+    --gold-line: #f3e3b8;
+    --gold-text: #5c4205;
+    --gold-strong: #7a5300;
+    --ok: #166534;
+    --ok-bg: #ecfdf3;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', 'Heiti TC', system-ui, -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); }
+  button, input { font-family: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- 頁首 ---------- */
+  .topbar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .topbar-row { max-width: 1440px; margin: 0 auto; padding: 12px 64px; display: flex; align-items: center; gap: 16px; }
+  .back { min-height: 44px; padding: 0 14px 0 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+  .back:hover { border-color: var(--ink); }
+  .topbar .crumb { font-size: 14px; color: var(--muted); }
+  .topbar .crumb strong { color: var(--ink); }
+  .brand { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 900; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+  /* ---------- 版面 ---------- */
+  .stage { max-width: 1440px; margin: 0 auto; padding: 32px 64px 56px; display: flex; flex-wrap: wrap; gap: 48px; justify-content: center; align-items: flex-start; }
+  .info { flex: 1 1 380px; max-width: 520px; display: flex; flex-direction: column; gap: 20px; }
+  .info-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag-cat { font-size: 12px; font-weight: 700; color: var(--ink); background: #eef0f3; padding: 4px 10px; border-radius: 999px; }
+  .platform { font-size: 12px; font-weight: 700; color: var(--accent); background: #fff; border: 1px solid var(--accent); padding: 1px 8px; border-radius: 6px; }
+  .info h1 { margin: 0; font-size: 28px; font-weight: 900; line-height: 1.35; }
+  .info p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.75; }
+  .rating { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .stars { font-size: 17px; letter-spacing: 1px; }
+  .stars .on { color: var(--star); } .stars .off { color: var(--star-off); }
+  .label { font-size: 13px; font-weight: 700; color: var(--faint); }
+  .features { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .features li { font-size: 14px; color: var(--text); line-height: 1.6; display: flex; gap: 8px; }
+  .features li::before { content: "✓"; color: var(--faint); font-weight: 900; }
+  .benefit { font-size: 14px; line-height: 1.6; color: var(--gold-text); background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: 12px; padding: 10px 12px; }
+  .benefit strong { color: var(--gold-strong); }
+  .flow h2 { margin: 0; font-size: 17px; font-weight: 900; }
+  .flow-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .flow-btn { width: 100%; min-height: 52px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; color: var(--text); font-size: 14px; }
+  .flow-btn:hover { border-color: var(--ink); }
+  .flow-btn .no { width: 28px; height: 28px; flex: none; border-radius: 50%; background: #f1f5f9; color: var(--muted); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .flow-btn strong { display: block; color: var(--ink); font-size: 15px; }
+  .flow-btn[aria-current="step"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .flow-btn[aria-current="step"] .no { background: var(--accent); color: #fff; }
+  .note { font-size: 12px; color: var(--faint); line-height: 1.7; margin: 0; }
+  .reset { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .reset:hover { border-color: var(--ink); }
+
+  /* ---------- 手機 ---------- */
+  .phone { width: 390px; height: 844px; flex: none; border-radius: 48px; background: #0f172a; padding: 12px; box-shadow: 0 24px 60px rgba(15,23,42,.22); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #f6f6f7; display: flex; flex-direction: column; }
+  .app-bar { flex: none; height: 92px; padding: 44px 12px 0; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; }
+  .app-bar h2 { margin: 0; flex: 1; text-align: center; font-size: 17px; font-weight: 900; }
+  .app-bar .ghost { width: 44px; height: 44px; }
+  .icon-btn { width: 44px; height: 44px; flex: none; border: none; border-radius: 12px; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .icon-btn:hover { background: var(--panel); }
+  .content { flex: 1; overflow-y: auto; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .content::-webkit-scrollbar { width: 0; }
+  .cta-bar { flex: none; padding: 12px 20px 28px; background: #fff; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .btn { min-height: 52px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { border: none; background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-primary:disabled { background: #cbd5e1; cursor: not-allowed; }
+  .btn-ghost { border: none; background: transparent; color: var(--muted); min-height: 44px; font-size: 15px; }
+  .btn-outline { border: 1.5px solid var(--accent); background: #fff; color: var(--accent); }
+  .btn-outline:hover { background: var(--accent-soft); }
+  .cta-bar.two { flex-direction: row; }
+  .lg-lead { margin: 0; font-size: 15px; line-height: 1.7; color: var(--text); }
+  .legend-list.compact li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+  .legend-list.compact li .ic { width: 36px; height: 36px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .legend-list.compact li strong { font-size: 15px; min-width: 64px; }
+  .legend-list.compact li .rg { flex: 1; font-size: 13px; color: var(--muted); }
+  .legend-list.compact li .now { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .lg-tgt { display: flex; flex-direction: column; gap: 8px; }
+  .lg-tgt h3 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 15px; }
+  .lg-tgt .fine { margin: 0; font-size: 13px; }
+  .lg-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .lg-steps span { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .lg-steps .ic { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+  .lg-steps b { font-size: 12px; white-space: nowrap; }
+  .lg-steps small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .sec-title .sec-act { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--accent); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .sec-title:has(.sec-act) { align-items: center; }
+  .sec-title .sec-act:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .ts-now { display: flex; justify-content: space-between; align-items: baseline; background: #f8fafc; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  .ts-now b { font-size: 20px; color: var(--ink); }
+  .al-set { display: flex; align-items: center; gap: 10px; background: #f8fafc; border-radius: 12px; padding: 10px 12px; }
+  .al-set .t { flex: 1; display: flex; flex-direction: column; }
+  .al-set .t small { font-size: 12px; color: var(--muted); }
+  .al-set .t b { font-size: 18px; color: var(--ink); }
+  .al-set .gap { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .demo-ext { border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .demo-ext h3 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .demo-ext h3 small { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--faint); }
+  .demo-ext .demo-btn { text-align: left; padding: 0 14px; }
+  .lock { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 30px 14px 22px; background: linear-gradient(170deg, #4a0f27 0%, #1b1f3a 55%, #0f172a 100%); color: #fff; overflow-y: auto; }
+  .lk-demo { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: rgba(255,255,255,.75); border: 1px dashed rgba(255,255,255,.4); border-radius: 999px; padding: 3px 10px; }
+  .lk-time { font-size: 68px; font-weight: 300; letter-spacing: 1px; line-height: 1.05; margin-top: 40px; font-variant-numeric: tabular-nums; }
+  .lk-date { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.85); }
+  .lk-list { width: 100%; margin-top: 26px; display: flex; flex-direction: column; align-items: center; }
+  .lk-n { width: 100%; border: none; border-radius: 20px; background: rgba(255,255,255,.94); color: var(--ink); padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 3px; cursor: pointer; font: inherit; position: relative; z-index: 2; }
+  .lk-n strong { font-size: 15px; }
+  .lk-n > span:last-child { font-size: 13px; line-height: 1.55; color: var(--text); }
+  .lk-hd { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .lk-hd b { color: var(--ink); font-size: 12px; }
+  .lk-hd > span:last-child { margin-left: auto; }
+  .lk-app { width: 20px; height: 20px; border-radius: 6px; background: #a3003f; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .lk-stack { width: 93%; height: 10px; margin-top: -4px; border-radius: 0 0 16px 16px; background: rgba(255,255,255,.6); z-index: 1; }
+  .lk-stack.s2 { width: 85%; background: rgba(255,255,255,.32); }
+  .lk-hint { margin: 14px 0 0; font-size: 12px; color: rgba(255,255,255,.7); text-align: center; }
+  .lk-back { margin-top: auto; border: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff; border-radius: 999px; min-height: 40px; padding: 0 18px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .hit-hd { display: flex; align-items: center; gap: 12px; }
+  .hit-hd .big-ic { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .hit-hd h2 { margin: 0; font-size: 22px; font-weight: 900; }
+  .hit-list { display: flex; flex-direction: column; gap: 10px; }
+  .hit { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .hit-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .hit-t strong { font-size: 15px; }
+  .hit-t span { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .hit-r { display: flex; flex-direction: column; align-items: flex-end; }
+  .hit-r b { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .hit-r small { font-size: 11px; color: var(--muted); }
+  .btn-mini.solid { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .req { color: var(--accent); font-weight: 800; margin-left: 2px; }
+  .probe-row input.invalid { border-color: #c0262d; box-shadow: 0 0 0 3px rgba(192,38,45,.15); }
+  .f-err { margin: -2px 0 0; font-size: 13px; font-weight: 700; color: #c0262d; }
+  .cta-bar.two .btn-outline { flex: 1; gap: 6px; padding: 0 10px; white-space: nowrap; }
+  .cta-bar.two .btn-primary { flex: 1.6; }
+  .tgt-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  .tgt-row .bl { width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+  .tgt-row .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .tgt-row .tt b { font-size: 15px; color: var(--ink); }
+  .tgt-row .tt small { font-size: 13px; color: var(--accent); font-weight: 700; }
+
+  /* 底部面板與驗證 */
+  .sheet-wrap { position: absolute; inset: 0; background: rgba(2,6,23,.55); display: flex; flex-direction: column; justify-content: flex-end; z-index: 5; }
+  .sheet { background: #fff; border-radius: 28px 28px 0 0; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 14px; animation: up .25s cubic-bezier(.2,.8,.2,1); }
+  .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line-strong); align-self: center; }
+  .sheet h3 { margin: 0; font-size: 22px; font-weight: 900; }
+  .verify { align-items: center; text-align: center; padding: 44px 20px 64px; }
+  .verify .face { color: var(--accent); animation: pulse 1s ease-in-out infinite; }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.94); } }
+  .toast { position: absolute; left: 50%; bottom: 112px; transform: translate(-50%, 12px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; opacity: 0; pointer-events: none; transition: all .25s; z-index: 6; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 960px) { .topbar-row, .stage { padding-left: 24px; padding-right: 24px; } .brand { display: none; } }
+  @media (max-width: 440px) {
+    .stage { padding: 16px; gap: 24px; }
+    .phone { width: 100%; height: 760px; padding: 6px; border-radius: 36px; }
+    .screen { border-radius: 30px; }
+    .topbar .crumb { display: none; }
+  }
+  /* ---------- 匯率天氣報原型專用 ---------- */
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+  .row strong { color: var(--ink); text-align: right; }
+  .fine { font-size: 12px; color: var(--faint); line-height: 1.6; margin: 0; }
+  .sec-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .sec-title h3 { margin: 0; font-size: 16px; font-weight: 900; }
+  .sec-title span { font-size: 12px; color: var(--faint); }
+  .link-btn { border: none; background: none; padding: 0; min-height: 32px; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  .wx-hero { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .wx-hero-top { display: flex; align-items: center; gap: 16px; }
+  .wx-hero-top .big-ic { width: 88px; height: 88px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; }
+  .wx-hero-top .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .wx-hero-top .txt small { font-size: 13px; color: var(--muted); }
+  .wx-hero-top .txt b { font-size: 26px; font-weight: 900; line-height: 1.25; }
+  .wx-hero-top .txt span { font-size: 14px; font-weight: 700; color: var(--text); }
+  #screen.m-sell { --accent: #8a6417; --accent-dark: #6b4c0e; --accent-soft: #fbf3df; }
+  .al-hit .btn-mini { white-space: nowrap; flex: none; }
+  .rbar { position: relative; display: block; height: 6px; margin-top: 5px; border-radius: 999px; background: linear-gradient(90deg, #fbe7b5 0%, #f1f5f9 50%, #cbd5e1 100%); overflow: visible !important; max-width: 160px; }
+  .rbar.rev { background: linear-gradient(90deg, #cbd5e1 0%, #f1f5f9 50%, #fbe7b5 100%); }
+  .rbar i { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); transform: translate(-50%, -50%); }
+  .rbar i.t { width: 2px; height: 12px; border: none; border-radius: 1px; background: var(--accent); }
+  .city-list .city { touch-action: pan-y; transition: transform .18s ease, box-shadow .18s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .city-list .city.dragging { transition: none; position: relative; z-index: 3; box-shadow: 0 10px 24px rgba(15,23,42,.18); border-color: var(--accent); }
+  .disclaimer { font-size: 12px; color: var(--faint); line-height: 1.6; }
+  .al-hit { display: flex; align-items: center; gap: 8px; justify-content: space-between; background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--ink); }
+  .al-hit span { display: flex; gap: 6px; align-items: flex-start; }
+  .al-hit span svg { color: var(--accent); flex: none; margin-top: 2px; }
+  .wx-disc { margin: 0; display: flex; gap: 8px; align-items: flex-start; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 9px 12px; color: #9a3412; font-size: 13px; line-height: 1.6; }
+  .wx-disc svg { flex: none; margin-top: 1px; }
+  .wx-disc strong { font-weight: 800; }
+  .wx-disc .txt-link { color: #9a3412; margin-left: 6px; white-space: nowrap; }
+  .advice { font-size: 14px; line-height: 1.65; color: var(--text); background: #f8fafc; border-radius: 12px; padding: 10px 12px; }
+  .advice strong { color: var(--ink); }
+
+  .lv-sunny { background: #fdf6e3; color: #b45309; }
+  .lv-fair { background: #fdf8ec; color: #a16207; }
+  .lv-cloudy { background: #f1f5f9; color: #64748b; }
+  .lv-overcast { background: #e2e8f0; color: #475569; }
+  .lv-rain { background: #e7edf5; color: #334155; }
+
+  .city-list { display: flex; flex-direction: column; gap: 8px; }
+  .city { width: 100%; min-height: 72px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; color: var(--ink); }
+  .city:hover { border-color: var(--ink); }
+  .city .ic { width: 48px; height: 48px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .city .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .city .mid strong { font-size: 15px; }
+  .city .mid span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .city .right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .city .right b { font-size: 21px; font-weight: 900; letter-spacing: .2px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.15; }
+  .city .right span { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .city .bell { font-size: 11px; font-weight: 700; color: var(--accent); }
+
+  .gauge { display: flex; flex-direction: column; gap: 6px; }
+  .gauge-bar { position: relative; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #fbe7b5 0%, #f1f5f9 50%, #cbd5e1 100%); }
+  .gauge-bar .mark { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); transform: translate(-50%, -50%); transition: left .5s cubic-bezier(.2,.8,.2,1); }
+  .gauge-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .gauge-labels span { display: flex; flex-direction: column; gap: 1px; }
+  .gauge-labels b { font-size: 14px; color: var(--ink); font-weight: 800; }
+  .rt-tog { border: none; background: none; padding: 4px 0; min-height: 36px; font: inherit; font-size: 14px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .rt-tog .rt-alt { font-size: 12px; font-weight: 800; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; }
+  .txt-link { border: none; background: none; padding: 0; margin-left: 4px; font: inherit; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .home-legend { font-size: 13px; color: var(--muted); margin: 0; }
+  .mini { background: #f8fafc; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .mini span { font-size: 11px; color: var(--muted); }
+  .mini strong { font-size: 15px; font-weight: 900; }
+
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 12px; font-size: 11px; color: var(--muted); }
+  .day .d-ic { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .day.today { background: #f8fafc; color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+  .legend-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .legend-list li { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .legend-list li.cur { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .legend-list .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .legend-list .t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .legend-list .t strong { font-size: 15px; }
+  .legend-list .t span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt { min-height: 48px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; font-weight: 700; }
+  .opt small { font-size: 11px; font-weight: 500; color: var(--faint); }
+  .opt:hover { border-color: var(--ink); }
+  .opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .opt[aria-pressed="true"] small { color: var(--accent); }
+  .switch-row { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .switch-row .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .switch-row .t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .switch-row .t strong { font-size: 15px; }
+  .switch-row .t span { font-size: 12px; color: var(--muted); }
+  .switch { width: 52px; height: 32px; flex: none; border: none; border-radius: 999px; background: #94a3b8; position: relative; cursor: pointer; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .switch[aria-checked="true"] { background: var(--accent); }
+  .switch[aria-checked="true"]::after { left: 23px; }
+  .field-title { font-size: 15px; font-weight: 700; }
+
+  .demo { border: 1.5px dashed var(--line-strong); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .demo-label { font-size: 12px; font-weight: 700; color: var(--faint); display: flex; align-items: center; gap: 6px; }
+  .demo-btn { min-height: 44px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .demo-btn:hover { border-color: var(--ink); }
+
+  .summary { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .done-ic { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; align-self: center; animation: pop .28s cubic-bezier(.2,.9,.3,1.3) both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .center { text-align: center; align-self: center; }
+
+  .push { position: absolute; left: 10px; right: 10px; top: 10px; z-index: 7; background: rgba(255,255,255,.97); border: none; border-radius: 20px; box-shadow: 0 12px 30px rgba(15,23,42,.25); padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; text-align: left; cursor: pointer; animation: drop .3s cubic-bezier(.2,.8,.2,1); }
+  .push .app-ic { width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .push .p-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .push .p-txt strong { font-size: 14px; }
+  .push .p-txt span { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .push .p-time { font-size: 11px; color: var(--faint); }
+  @keyframes drop { from { transform: translateY(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ---------- 買賣分流、自訂匯率、排序（2026/12/09） ---------- */
+  .mode-seg { display: grid; grid-template-columns: 1fr 1fr; background: #eef0f3; border-radius: 14px; padding: 4px; gap: 4px; }
+  .mode-seg button { min-height: 44px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mode-seg button[aria-checked="true"] { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+  .sort-seg { display: inline-flex; background: #eef0f3; border-radius: 999px; padding: 3px; }
+  .sort-seg button { min-height: 30px; padding: 0 10px; border: none; border-radius: 999px; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .sort-seg button[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,.12); }
+  .manage-btn { min-height: 44px; border: 1px dashed var(--line-strong); border-radius: 12px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+  .manage-btn:hover { border-color: var(--ink); }
+  .mg-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .mg-list li { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 10px; }
+  .mg-list .ic { width: 38px; height: 38px; flex: none; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+  .mg-list .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .mg-list .t strong { font-size: 15px; }
+  .mg-list .t span { font-size: 12px; color: var(--muted); }
+  .sq { width: 40px; height: 40px; flex: none; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .sq:hover:not(:disabled) { border-color: var(--ink); }
+  .sq:disabled { opacity: .3; cursor: default; }
+  .sq.del { color: var(--accent); }
+  .mg-list li { position: relative; transition: transform .18s ease, box-shadow .18s; touch-action: pan-y; }
+  .mg-list li.dragging { transition: none; z-index: 3; box-shadow: 0 10px 24px rgba(15,23,42,.18); border-color: var(--accent); }
+  .drag { width: 36px; height: 44px; flex: none; margin: -4px 0 -4px -6px; border: none; border-radius: 10px; background: transparent; color: var(--faint); display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; }
+  .drag:hover { background: var(--panel); color: var(--ink); }
+  .mg-list li.dragging .drag { cursor: grabbing; color: var(--accent); }
+  .mg-list .rank { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; color: var(--muted); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .add-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .add-c { min-height: 44px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+  .add-c:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .add-c:disabled { opacity: .4; cursor: not-allowed; }
+  .probe-row { display: flex; gap: 8px; align-items: stretch; }
+  .probe-row input { flex: 1; min-width: 0; height: 48px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 12px; font-size: 18px; font-weight: 700; color: var(--ink); background: #fff; }
+  .probe-row input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(154,0,54,.15); }
+  .probe-out { flex: none; min-width: 112px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; }
+  .probe-out b { font-size: 14px; font-weight: 900; }
+  .probe-out small { font-size: 12px; color: var(--faint); }
+  .gauge-bar.rev { background: linear-gradient(90deg, #cbd5e1 0%, #f1f5f9 50%, #fbe7b5 100%); }
+  .gauge-bar .tmark { position: absolute; top: -5px; width: 3px; height: 22px; margin-left: -1.5px; background: var(--accent); border-radius: 2px; }
+  .btn.sm { min-height: 44px; font-size: 14px; }
+  .btn-mini { min-height: 36px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .al { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .al.on { border-color: var(--line-strong); }
+  .al-h { display: flex; align-items: center; gap: 12px; }
+  .al-h .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .al-h .t { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .al-h .t strong { font-size: 15px; }
+  .al-h .t span { font-size: 12px; color: var(--muted); }
+  .al-body { display: flex; flex-direction: column; gap: 10px; }
+  .qk { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qk button { min-height: 32px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; }
+  .qk button:hover { border-color: var(--ink); }
+  .err { margin: 0; min-height: 0; font-size: 13px; font-weight: 700; color: #b42318; }
+  .err:empty { display: none; }
+</style>
+<style id="inner-nav-style">
+.topbar .brand, .bot-topbar .bot-brand { margin-left: 4px !important; text-decoration: none; color: #0f172a; font-size: 16px; font-weight: 900; white-space: nowrap; }
+.topbar .brand:hover, .bot-topbar .bot-brand:hover { color: #9a0036; }
+.topbar .brand:focus-visible, .bot-topbar .bot-brand:focus-visible { outline: 3px solid #9a0036; outline-offset: 3px; border-radius: 6px; }
+@media (min-width: 561px) { .topbar .brand, .bot-topbar .bot-brand { display: flex !important; } }
+@media (max-width: 560px) { .topbar .brand, .bot-topbar .bot-brand { display: none !important; } }
+.topbar .back, .bot-topbar .bot-back { flex: none; white-space: nowrap; }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; }
+.nv-add, .nv-cart { min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; text-decoration: none; box-sizing: border-box; }
+.nv-add { border: 1.5px solid #9a0036; background: #9a0036; color: #fff; }
+.nv-add:hover { background: #7f002d; border-color: #7f002d; }
+.nv-add.on { background: #f7e9ee; color: #9a0036; }
+.nv-add.on:hover { background: #f0d5df; }
+.nv-cart { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
+.nv-cart:hover { border-color: #0f172a; }
+.nv-cart .b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #9a0036; color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+.nv-add:focus-visible, .nv-cart:focus-visible { outline: 3px solid #9a0036; outline-offset: 2px; }
+@media (max-width: 560px) { .nv-cart .t { display: none; } .nv-cart { padding: 0 10px; } .nv-add { padding: 0 12px; } }
+.nv-wrap { position: fixed; inset: 0; z-index: 2147482000; background: rgba(15,23,42,.5); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; }
+.nv-modal { width: min(420px, 100%); background: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(15,23,42,.25); color: #0f172a; box-sizing: border-box; }
+.nv-modal h2 { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.4; }
+.nv-modal p { margin: 0; font-size: 15px; color: #475569; line-height: 1.7; }
+.nv-step { display: flex; align-items: center; gap: 10px; }
+.nv-step button { width: 48px; height: 48px; flex: none; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; font-size: 22px; cursor: pointer; color: #0f172a; }
+.nv-step input { flex: 1; min-width: 0; height: 48px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; font: inherit; font-size: 22px; font-weight: 900; color: #0f172a; box-sizing: border-box; }
+.nv-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.nv-quick button { min-height: 36px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; }
+.nv-quick button:disabled { opacity: .4; cursor: default; }
+.nv-note { display: flex; justify-content: space-between; font-size: 14px; color: #475569; }
+.nv-note strong { color: #0f172a; }
+.nv-err { font-size: 13px; font-weight: 700; color: #b42318; min-height: 18px; }
+.nv-actions { display: flex; flex-direction: column; gap: 8px; }
+.nv-ok { min-height: 52px; border: none; border-radius: 12px; background: #9a0036; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.nv-ok:disabled { background: #cbd5e1; cursor: not-allowed; }
+.nv-link { border: none; background: none; min-height: 40px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: #64748b; }
+.nv-link.del { color: #9a0036; }
+.nv-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 2147482001; font-family: 'Microsoft JhengHei','微軟正黑體',system-ui,sans-serif; max-width: calc(100vw - 32px); }
+.nv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="layout-v3">
+.more { border-top: 1px solid var(--line, #e2e8f0); padding-top: 12px; }
+.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--accent, #9a0036); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
+.more[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.more > summary:focus-visible { outline: 3px solid var(--accent, #9a0036); outline-offset: 2px; border-radius: 6px; }
+.more .more-body { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.more .more-body > ul { margin: 0; }
+:root { --tb-h: 69px; }
+@media (min-width: 961px) {
+  .lv2-stage { padding-bottom: 24px !important; }
+  .lv2-sticky { position: sticky; top: calc(var(--tb-h) + 24px); align-self: flex-start; }
+  .lv2-info { align-self: stretch; }
+  .lv2-flow { position: sticky; top: calc(var(--tb-h) + 24px); z-index: 2; }
+}
+</style>
+<style id="mobile-bar-style">
+.mb-bar, .mb-sheet, .mb-scrim { display: none; }
+@media (max-width: 960px) {
+  body.mb-on { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body.mb-on .lv2-info { display: none !important; }
+  body.mb-on .lv2-stage { display: flex !important; flex-direction: column; align-items: center; padding: 12px 12px 12px !important; gap: 12px !important; }
+  body.mb-on .lv2-device.mb-fit { width: 390px !important; height: 844px !important; padding: 12px !important; border-radius: 48px !important; flex: none; }
+  body.mb-on .lv2-device.mb-fit .screen { border-radius: 38px !important; }
+  .mb-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; min-height: 68px; box-sizing: border-box; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px; align-items: center; background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 -6px 18px rgba(15,23,42,.06); font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; }
+  .mb-bar button { font-family: inherit; cursor: pointer; }
+  .mb-ic { width: 46px; height: 46px; flex: none; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0f172a; display: flex; align-items: center; justify-content: center; }
+  .mb-ic:disabled { opacity: .35; cursor: default; }
+  .mb-step { flex: 1; min-width: 0; height: 46px; border: 1.5px solid #9a0036; border-radius: 12px; background: #f7e9ee; color: #9a0036; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14px; font-weight: 800; }
+  .mb-step .no { width: 24px; height: 24px; flex: none; border-radius: 50%; background: #9a0036; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .mb-step .t { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb-step small { font-weight: 700; opacity: .75; margin-left: 4px; }
+  .mb-step svg { flex: none; }
+  .mb-info-wide { flex: 1; height: 46px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0f172a; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mb-ic:focus-visible, .mb-step:focus-visible, .mb-info-wide:focus-visible { outline: 3px solid #9a0036; outline-offset: 2px; }
+  .mb-scrim { display: block; position: fixed; inset: 0; z-index: 2147481000; background: rgba(15,23,42,.42); }
+  .mb-sheet { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147481001; height: min(520px, 82vh); box-sizing: border-box; flex-direction: column; gap: 12px; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 22px 16px calc(18px + env(safe-area-inset-bottom)); font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; color: #0f172a; box-shadow: 0 -12px 32px rgba(15,23,42,.16); }
+  .mb-sheet[hidden], .mb-scrim[hidden] { display: none; }
+  .mb-sheet::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #cbd5e1; }
+  .mb-hd { display: flex; align-items: center; justify-content: space-between; }
+  .mb-hd b { font-size: 17px; font-weight: 900; }
+  .mb-x { width: 36px; height: 36px; border: none; border-radius: 50%; background: #f1f5f9; color: #64748b; font-size: 15px; cursor: pointer; }
+  .mb-sheet .info-card, .mb-sheet .travel-card, .mb-sheet .card, .mb-sheet .rx-card { border: none !important; padding: 0 !important; box-shadow: none !important; background: none !important; }
+  .mb-sheet .more { border-top: none; padding-top: 0; }
+  .mb-sheet h1 { font-size: 21px !important; line-height: 1.4 !important; margin: 0 !important; }
+  .mb-sheet .more > summary { display: none; }
+  .mb-steps { display: flex; flex-direction: column; gap: 6px; }
+  .mb-s { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; font-family: inherit; text-align: left; cursor: pointer; color: #0f172a; }
+  .mb-s .n { width: 28px; height: 28px; flex: none; border-radius: 50%; background: #f1f5f9; color: #64748b; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .mb-s b { display: block; font-size: 15px; }
+  .mb-s small { display: block; font-size: 12.5px; color: #64748b; line-height: 1.5; }
+  .mb-s[aria-current="step"] { border-color: #9a0036; box-shadow: inset 0 0 0 1px #9a0036; }
+  .mb-s[aria-current="step"] .n { background: #9a0036; color: #fff; }
+  .mb-demo { display: flex; flex-direction: column; gap: 6px; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px; margin-top: 4px; }
+  .mb-demo b { font-size: 12px; color: #64748b; }
+  .mb-reset { align-self: flex-start; min-height: 40px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .mb-note { margin: 0; font-size: 12.5px; color: #64748b; line-height: 1.7; }
+  .mb-hint { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 2147481002; max-width: calc(100vw - 32px); font-family: 'Microsoft JhengHei','微軟正黑體',system-ui,sans-serif; }
+  .mb-hint.show { opacity: 1; transform: translate(-50%, 0); }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-row">
+    <a class="back" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>返回
+    </a>
+    <a class="brand" href="index.html">外匯體驗點子商城</a><span class="nav-actions" id="nav-actions"></span>
+  </div>
+</div>
+
+<div class="stage lv2-stage">
+  <div class="phone lv2-device" aria-label="手機原型畫面">
+    <div class="screen" id="screen"></div>
+  </div>
+
+  <aside class="info lv2-info" aria-label="功能說明">
+    <div class="info-card">
+      <div class="tags"><span class="tag-cat">旅遊備鈔</span><span class="platform">APP</span></div>
+      <h1>「匯率天氣報」極簡指標</h1>
+      <div class="rating" aria-label="開發難易度 2 / 5"><span>開發難易度</span><span class="stars" aria-hidden="true"><span class="on">★★</span><span class="off">★★★</span></span></div>
+      <p>以晴雨氣象圖直觀呈現，方便使用者快速掌握匯率趨勢。可切換買外幣／賣外幣，也能輸入自己的匯率看看算什麼天氣。</p>
+      <details class="more"><summary>功能特色與效益</summary><div class="more-body"><div>
+        <ul class="features">
+          <li>首頁切換「買外幣／賣外幣」，兩邊的幣別清單與到價提醒各自獨立（各最多 5 種）；賣外幣時匯率越高越晴朗；預設看現金匯率，詳情頁可臨時改看即期</li>
+          <li>以晴、多雲、雨等 5 種天氣呈現，最多關注 5 種幣別，長按或在管理頁拖曳排序</li>
+          <li>輸入目標匯率時，即時顯示該價位在近 30 日區間屬於什麼天氣</li>
+          <li>開啟提醒必須輸入到價通知匯率，可快速帶入 30／60 日高低點；天氣改依與目標的差距（5 階段）判斷，到價後自動暫停</li>
+        </ul>
+      </div>
+      <div class="benefit"><strong>效益｜</strong>降低換匯判斷門檻，新手也敢下手；也能作為官網、網銀的匯率入口，帶動線上換匯。</div></div></details>
+    </div>
+
+    <div class="info-card flow lv2-flow">
+      <h2>操作流程</h2>
+      <ol class="flow-list" id="flow-list"></ol>
+      <div class="demo-ext" id="demo-box" aria-label="原型示範"></div>
+      <button class="reset" type="button" id="reset">重設原型</button>
+      <p class="note">天氣依「匯率落在近 30 日高低區間的位置」換算：買外幣看即期賣出、越低越晴；賣外幣看即期買入、越高越晴。設定到價提醒後，該幣別改依與目標的差距判斷。原型內匯率與天氣皆為示意，可用上方「原型示範」模擬隔天匯率與到價通知。天氣不代表未來走勢。</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+  /* ================== 天氣等級 ================== */
+  // 天氣依「位置」判斷：0＝最划算、1＝最不划算，切成 5 等分
+  const LEVELS = [
+    { id: 'sunny', name: '晴天', short: '晴', tag: '', cls: 'lv-sunny', rule: '最划算的 20%' },
+    { id: 'fair', name: '晴時多雲', short: '晴時多雲', tag: '', cls: 'lv-fair', rule: '20%–40%' },
+    { id: 'cloudy', name: '多雲', short: '多雲', tag: '', cls: 'lv-cloudy', rule: '40%–60%' },
+    { id: 'overcast', name: '陰天', short: '陰', tag: '', cls: 'lv-overcast', rule: '60%–80%' },
+    { id: 'rain', name: '雨天', short: '雨', tag: '', cls: 'lv-rain', rule: '最不划算的 20%' }
+  ];
+  // 中性描述：只說明匯率位置，不給買賣建議
+  const ADVICE = {
+    buy: {
+      sunny: '目前匯率<strong>接近近 30 日低點</strong>，位於區間最低的 20%。',
+      fair: '目前匯率<strong>低於近 30 日均價</strong>，位於區間偏低的 20%–40%。',
+      cloudy: '目前匯率<strong>接近近 30 日均價</strong>，位於區間中段。',
+      overcast: '目前匯率<strong>高於近 30 日均價</strong>，位於區間偏高的 60%–80%。',
+      rain: '目前匯率<strong>接近近 30 日高點</strong>，位於區間最高的 20%。'
+    },
+    sell: {
+      sunny: '目前匯率<strong>接近近 30 日高點</strong>，位於區間最高的 20%。',
+      fair: '目前匯率<strong>高於近 30 日均價</strong>，位於區間偏高的 20%–40%。',
+      cloudy: '目前匯率<strong>接近近 30 日均價</strong>，位於區間中段。',
+      overcast: '目前匯率<strong>低於近 30 日均價</strong>，位於區間偏低的 60%–80%。',
+      rain: '目前匯率<strong>接近近 30 日低點</strong>，位於區間最低的 20%。'
+    },
+    custom: {
+      buy: { sunny: '目前匯率<strong>已達到你設定的價位</strong>。', other: '目前匯率<strong>尚未達到你設定的價位</strong>，天氣依與目標的差距計算。' },
+      sell: { sunny: '目前匯率<strong>已達到你設定的價位</strong>。', other: '目前匯率<strong>尚未達到你設定的價位</strong>，天氣依與目標的差距計算。' }
+    }
+  };
+  const TAGS = {
+    buy: { sunny: '接近 30 日低點', fair: '低於 30 日均價', cloudy: '接近 30 日均價', overcast: '高於 30 日均價', rain: '接近 30 日高點' },
+    sell: { sunny: '接近 30 日高點', fair: '高於 30 日均價', cloudy: '接近 30 日均價', overcast: '低於 30 日均價', rain: '接近 30 日低點' }
+  };
+  const RULES = {
+    buy: { sunny: '最低的 20%', fair: '偏低的 20%–40%', cloudy: '中段 40%–60%', overcast: '偏高的 60%–80%', rain: '最高的 20%' },
+    sell: { sunny: '最高的 20%', fair: '偏高的 20%–40%', cloudy: '中段 40%–60%', overcast: '偏低的 60%–80%', rain: '最低的 20%' }
+  };
+  const tagOf = (L, k) => k != null && customOf(k) != null ? (L.id === 'sunny' ? '已達你設定的價位' : '尚未達到你設定的價位') : TAGS[MODE()][L.id];
+  const WX_ICON = {
+    sunny: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    fair: '<circle cx="9" cy="8.5" r="3.5"/><path d="M9 2v1.5M3.4 3.9l1 1M2 8.5h1.5M14.6 3.9l-1 1"/><path d="M8 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 20z"/>',
+    cloudy: '<path d="M7 19h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 19z"/>',
+    overcast: '<path d="M7 17h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 17z"/><path d="M5 21h14"/>',
+    rain: '<path d="M7 15h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>'
+  };
+  const wx = (id, size = 28, sw = 1.8) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WX_ICON[id]}</svg>`;
+  const levelOf = p => LEVELS[Math.min(4, Math.max(0, Math.floor(p * 5 - 1e-9)))];
+
+  /* ================== 幣別資料（示意） ================== */
+  // rate/low/high/avg/week 為本行即期賣出（客戶買外幣）；客戶賣外幣使用即期買入＝賣出 − spread
+  // 現鈔：現金賣出＝即期賣出 ＋ cash；現金買入＝即期買入 − cash（示意價差）
+  const BASE = {
+    JPY: { name: '日圓', place: '日本', sym: '¥', rate: 0.2081, low: 0.2072, high: 0.2138, avg: 0.2105, cash: 0.0040, spread: 0.004, dec: 4, presets: [30000, 50000, 100000], week: [0.2112, 0.2104, 0.2098, 0.2101, 0.2090, 0.2086] },
+    USD: { name: '美元', place: '美國', sym: 'US$', rate: 32.40, low: 31.98, high: 32.86, avg: 32.40, cash: 0.22, spread: 0.1, dec: 2, presets: [300, 500, 1000], week: [32.20, 32.25, 32.31, 32.36, 32.42, 32.38] },
+    EUR: { name: '歐元', place: '歐洲', sym: '€', rate: 35.42, low: 34.55, high: 35.60, avg: 35.02, cash: 0.45, spread: 0.4, dec: 2, presets: [300, 500, 1000], week: [35.05, 35.12, 35.20, 35.31, 35.38, 35.45] },
+    AUD: { name: '澳幣', place: '澳洲', sym: 'A$', rate: 21.46, low: 21.35, high: 22.10, avg: 21.70, cash: 0.25, spread: 0.2, dec: 2, presets: [300, 500, 1000], week: [21.80, 21.72, 21.66, 21.60, 21.52, 21.49] },
+    GBP: { name: '英鎊', place: '英國', sym: '£', rate: 43.42, low: 42.20, high: 43.80, avg: 43.00, cash: 0.50, spread: 0.4, dec: 2, presets: [200, 500, 1000], week: [43.05, 43.12, 43.20, 43.31, 43.36, 43.40] },
+    HKD: { name: '港幣', place: '香港', sym: 'HK$', rate: 4.221, low: 4.180, high: 4.260, avg: 4.220, cash: 0.070, spread: 0.06, dec: 3, presets: [2000, 5000, 10000], week: [4.210, 4.215, 4.222, 4.218, 4.224, 4.220] },
+    CNY: { name: '人民幣', place: '中國', sym: '¥', rate: 4.913, low: 4.905, high: 5.020, avg: 4.960, cash: 0.070, spread: 0.05, dec: 3, presets: [2000, 5000, 10000], week: [4.952, 4.946, 4.938, 4.930, 4.924, 4.917] },
+    THB: { name: '泰銖', place: '泰國', sym: '฿', rate: 0.9845, low: 0.9690, high: 1.0120, avg: 0.9920, cash: 0.0600, spread: 0.04, dec: 4, presets: [5000, 10000, 20000], week: [0.9902, 0.9890, 0.9876, 0.9866, 0.9858, 0.9850] }
+  };
+  const ORDER_ALL = ['JPY', 'USD', 'EUR', 'AUD', 'GBP', 'HKD', 'CNY', 'THB'];
+  const MAX_WATCH = 5;
+  // 原型示範：「隔天」的匯率，以 30 日區間位置（0 低～1 高）循環
+  const NEXT_POS = {
+    JPY: [0.37, 0.70, 0.08, 0.14], USD: [0.77, 0.23, 0.01, 0.48], EUR: [0.70, 0.45, 0.14, 0.83],
+    AUD: [0.30, 0.55, 0.05, 0.15], GBP: [0.95, 0.70, 0.40, 0.76], HKD: [0.60, 0.35, 0.10, 0.51],
+    CNY: [0.20, 0.45, 0.70, 0.07], THB: [0.25, 0.05, 0.40, 0.36]
+  };
+  const DAYS = ['10/21', '10/22', '10/23', '10/24', '10/25', '10/26'];
+  const STEPS = [
+    { id: 'home', title: '我的匯率天氣', desc: '切換買／賣外幣，長按卡片可拖曳排序' },
+    { id: 'manage', title: '管理幣別', desc: '新增、移除，拖曳調整順序' },
+    { id: 'detail', title: '幣別天氣詳情', desc: '近 30 日區間與 7 日天氣' },
+    { id: 'buy', title: '直接換匯', desc: '從天氣頁快速買入或賣出' },
+    { id: 'alert', title: '提醒設定', desc: '打開幣別前先設定到價價格' },
+    { id: 'lock1', title: '到價通知', desc: '單一幣別到價，鎖定畫面推播' },
+    { id: 'lockN', title: '多幣別同時到價', desc: '合併成一則通知' },
+    { id: 'hits', title: '到價幣別一覽', desc: '逐一立即換匯或前往設定' },
+    { id: 'legend', title: '天氣怎麼算', desc: '5 種天氣與自訂匯率的判斷規則' }
+  ];
+  const ICON = {
+    back: '<path d="m15 18-6-6 6-6"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+    face: '<path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2M9 9v1M15 9v1M12 9v4h-1M9 16c1.6 1.2 4.4 1.2 6 0"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    chev: '<path d="m9 18 6-6-6-6"/>',
+    up: '<path d="m18 15-6-6-6 6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    sort: '<path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    grip: '<circle cx="9" cy="6" r=".9"/><circle cx="15" cy="6" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="18" r=".9"/><circle cx="15" cy="18" r=".9"/>',
+    buy: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    sell: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>'
+  };
+  const svg = (n, size = 20, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+  /* ================== 狀態 ================== */
+  const blankAlert = () => ({ on: false, type: 'rate', level: 'sunny', target: '', paused: false, hitDay: null });
+  const fresh = () => {
+    const rates = {}; Object.keys(BASE).forEach(k => rates[k] = BASE[k].rate);
+    const alerts = { buy: {}, sell: {} };
+    Object.keys(BASE).forEach(k => { alerts.buy[k] = blankAlert(); alerts.sell[k] = blankAlert(); });
+    // 買外幣、賣外幣各自一份幣別清單（各最多 5 種），提醒也各自獨立
+    const o = { screen: 'home', back: 'home', mode: 'buy', rt: 'cash', ccy: 'JPY', watchBy: { buy: ['JPY'], sell: ['USD'] }, sortBy: 'mine',
+      rates, history: {}, day: 0, sheet: null, amount: 50000, push: null, alerts, alertTime: 'morning',
+      draft: null, open: null, adv: {}, probe: {}, lastBuy: null, tk: null, tv: '', tctx: 'detail', tedit: false, terr: false, hits: [] };
+    Object.defineProperty(o, 'watch', { get() { return this.watchBy[this.mode || 'buy']; }, set(v) { this.watchBy[this.mode || 'buy'] = v; } });
+    return o;
+  };
+  let S = fresh();
+
+  const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fr = (k, v) => fmt(v, BASE[k].dec);
+  const MODE = () => S.mode || 'buy';
+  const isSell = () => MODE() === 'sell';
+  const isCash = () => S.rt !== 'spot';
+  const offOf = (k, mode, rt) => (mode === 'sell' ? BASE[k].spread : 0) + (rt !== 'spot' ? (mode === 'sell' ? BASE[k].cash : -BASE[k].cash) : 0);
+  const sideOff = k => offOf(k, MODE(), S.rt);                 // 賣外幣用買入價；現鈔再加減現鈔價差
+  const sideRate = (k, raw = S.rates[k]) => +(raw - sideOff(k)).toFixed(BASE[k].dec);
+  const rng = k => { const b = BASE[k], o = sideOff(k), d = b.dec, sp = b.high - b.low;
+    // 60 日區間為示意：30 日區間向兩端延伸
+    return { low: +(b.low - o).toFixed(d), high: +(b.high - o).toFixed(d), avg: +(b.avg - o).toFixed(d),
+      low60: +(b.low - sp * 0.32 - o).toFixed(d), high60: +(b.high + sp * 0.21 - o).toFixed(d) }; };
+  // 30 日區間位置（0＝區間低點）
+  const pos30 = (k, r) => { const g = rng(k); return Math.min(1, Math.max(0, (r - g.low) / (g.high - g.low))); };
+  // 划算程度（0＝最划算）：買外幣越低越划算、賣外幣越高越划算
+  const goodPos = (k, r) => isSell() ? 1 - pos30(k, r) : pos30(k, r);
+  const alertOf = k => S.alerts[MODE()][k];
+  // 目標匯率（提醒用）；customOf＝同時勾選「首頁天氣改依目標判斷」
+  const targetOf = k => { const a = alertOf(k); const t = Number(a.target); return a.on && a.type === 'rate' && t > 0 ? t : null; };
+  const customOf = targetOf;
+  // 與目標的距離文字：未到價「還差」、超過目標「優於」（買外幣＝比目標更低，賣外幣＝比目標更高）
+  const gapText = k => { const t = targetOf(k); if (t == null) return ''; const d = pctToTarget(k, sideRate(k), t);
+    if (Math.abs(d) < 0.05) return '已到目標價'; return d < 0 ? `已到價・與目標 ${sgn(k, sideRate(k), t)}` : `與目標 ${sgn(k, sideRate(k), t)}`; };
+  // 匯率相對目標的漲跌：+ 代表比目標高、− 代表比目標低（買外幣到價為 −，賣外幣到價為 +）
+  const sgn = (k, r, t) => { const v = (r - t) / t * 100; return `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`; };
+  // 天氣：有自訂匯率時，以「你的設定價位」到 30 日最不划算端為範圍
+  // 與目標的差距（%）：正數＝還沒到價
+  const PCT_STEPS = [0.5, 1, 2];
+  const pctToTarget = (k, r, t) => (isSell() ? (t - r) : (r - t)) / t * 100;
+  function lvl(k, r = sideRate(k), useCustom = true) {
+    const t = useCustom ? customOf(k) : null;
+    if (t == null) return levelOf(goodPos(k, r));
+    // 到價＝晴天；未到價時依差距：0.5% 內晴時多雲、0.5–1% 多雲、1–2% 陰天、2% 以上雨天
+    const d = pctToTarget(k, r, t);
+    if (d <= 0) return LEVELS[0];
+    return LEVELS[1 + PCT_STEPS.filter(x => d >= x).length];
+  }
+  const advice = (k, L, useCustom = true) => useCustom && customOf(k) != null ? (L.id === 'sunny' ? ADVICE.custom[MODE()].sunny : ADVICE.custom[MODE()].other) : ADVICE[MODE()][L.id];
+  const weekRaw = k => (S.history[k] || BASE[k].week).concat([S.rates[k]]).slice(-7);
+  // 近 7 日日期：以「今天」（10/27 起，每模擬一天往後推）往回推 6 天，跨月自動換算
+  const weekDays = () => Array.from({ length: 7 }, (_, i) => { if (i === 6) return '今天'; const d = new Date(2026, 9, 27 + S.day - (6 - i)); return `${d.getMonth() + 1}/${d.getDate()}`; });
+  const verb = () => isSell() ? '賣' : '買';
+  const pctLabel = (k, r, t) => Math.abs(pctToTarget(k, r, t)) < 0.05 ? '到價' : sgn(k, r, t);
+  const pctAria = (k, r, t) => { const v = (r - t) / t * 100; return Math.abs(v) < 0.05 ? '已到目標價' : `比目標${v > 0 ? '高' : '低'} ${Math.abs(v).toFixed(1)}%${pctToTarget(k, r, t) <= 0 ? '，已到價' : ''}`; };
+  const rtName = () => isCash() ? '現金' : '即期';
+  const rateName = () => rtName() + (isSell() ? '買入' : '賣出');
+  function triggered(k, r) {
+    const a = alertOf(k); if (!a.on || a.paused) return false;
+    const t = targetOf(k);
+    if (t != null) return isSell() ? r >= t : r <= t;
+    const i = LEVELS.indexOf(lvl(k, r, false)); return a.level === 'sunny' ? i === 0 : i <= 1;
+  }
+  function alertDesc(k) {
+    const a = alertOf(k); if (!a.on) return '';
+    if (a.paused) return '已到價，提醒已暫停';
+    const t = targetOf(k);
+    if (t != null) return `${isSell() ? '高於或等於' : '低於或等於'} ${fr(k, t)} 提醒`;
+    return a.level === 'sunny' ? '轉晴天時提醒' : '晴時多雲以上提醒';
+  }
+
+  /* ================== 畫面 ================== */
+  function appBar(title, back, right = '') {
+    return `<div class="app-bar">${back ? `<button class="icon-btn" type="button" data-go="${back}" aria-label="上一步">${svg('back', 22, 2.4)}</button>` : '<span class="ghost"></span>'}<h2>${title}</h2>${right || '<span class="ghost"></span>'}</div>`;
+  }
+  const modeSeg = () => `<div class="mode-seg" role="radiogroup" aria-label="交易方向">
+      <button type="button" role="radio" data-mode="buy" aria-checked="${MODE() === 'buy'}">${svg('buy', 16, 2.4)}買外幣</button>
+      <button type="button" role="radio" data-mode="sell" aria-checked="${MODE() === 'sell'}">${svg('sell', 16, 2.4)}賣外幣</button></div>`;
+  const rtSeg = () => `<div class="rt-row"><span>看哪一種匯率</span><div class="sort-seg" role="radiogroup" aria-label="匯率種類">
+      <button type="button" role="radio" data-rt="cash" aria-checked="${isCash()}">現鈔</button><button type="button" role="radio" data-rt="spot" aria-checked="${!isCash()}">即期</button></div></div>`;
+  const rangeBar = (k, r) => { const p = pos30(k, r), t = targetOf(k);
+    return `<span class="rbar ${isSell() ? 'rev' : ''}" aria-hidden="true">${t != null ? `<i class="t" style="left:${(pos30(k, t) * 100).toFixed(1)}%"></i>` : ''}<i style="left:${(p * 100).toFixed(1)}%"></i></span>`; };
+
+  function cityRow(c) {
+    const l = lvl(c), cust = customOf(c) != null, a = alertOf(c), gap = gapText(c);
+    const note = a.on && a.paused ? '<span class="bell">已到價・提醒已暫停</span>' : gap ? `<span class="bell">${gap}</span>` : a.on ? '<span class="bell">已開提醒</span>' : '';
+    return `<button class="city" type="button" data-detail="${c}" data-c="${c}" aria-label="${BASE[c].name}，${l.name}，${fr(c, sideRate(c))}${gap ? '，' + gap : ''}。長按可拖曳排序">
+      <span class="ic ${l.cls}">${wx(l.id, 30)}</span>
+      <span class="mid"><strong>${BASE[c].name} ${c}</strong>${note ? `<span>${note}</span>` : ''}${cust ? rangeBar(c, sideRate(c)) : ''}</span>
+      <span class="right"><b>${fr(c, sideRate(c))}</b><span>${l.name}</span></span>
+    </button>`;
+  }
+  function viewHome() {
+    if (S.watch.indexOf(S.ccy) < 0) S.ccy = S.watch[0];
+    const n = S.watch.length;
+    return appBar('匯率天氣報') + `
+      <div class="content">
+        ${modeSeg()}
+        <div class="sec-title"><h3>我的${isSell() ? '賣出' : '買入'}幣別（${n}/${MAX_WATCH}）</h3><button class="sec-act" type="button" data-go="manage" aria-label="管理${isSell() ? '賣出' : '買入'}幣別">${svg('sort', 16, 2.2)}管理</button></div>
+        <div class="city-list">${S.watch.map(cityRow).join('')}</div>
+        <p class="fine home-legend">晴天代表匯率接近近 30 日${isSell() ? '高點' : '低點'}。<button class="txt-link" type="button" data-go="legend">天氣怎麼算？</button></p>
+      </div>
+      <div class="cta-bar"><button class="btn btn-outline" type="button" data-go="alert">${svg('bell', 18)}${isSell() ? '設定賣出提醒' : '設定買入提醒'}</button></div>`;
+  }
+
+  function viewManage() {
+    const others = ORDER_ALL.filter(c => S.watch.indexOf(c) < 0), full = S.watch.length >= MAX_WATCH;
+    return appBar(`管理${isSell() ? '賣出' : '買入'}幣別`, 'home') + `
+      <div class="content">
+        <p class="fine" style="font-size:14px;color:var(--muted)">最多 ${MAX_WATCH} 種，按住左側 ⠿ 上下拖曳調整順序。買外幣與賣外幣的幣別清單、到價提醒各自獨立。</p>
+        <ol class="mg-list" aria-label="我的幣別，可拖曳調整順序">${S.watch.map((c, i) => { const l = lvl(c); return `
+          <li data-c="${c}"><button class="drag" type="button" data-drag="${c}" aria-label="${BASE[c].name}，第 ${i + 1} 位。拖曳或按上下鍵調整順序">${svg('grip', 20, 2.2)}</button>
+            <span class="ic ${l.cls}">${wx(l.id, 22)}</span><span class="t"><strong>${BASE[c].name} ${c}</strong><span>${l.name}・${fr(c, sideRate(c))}</span></span>
+            <span class="rank" aria-hidden="true">${i + 1}</span>
+            <button class="sq del" type="button" data-remove="${c}" aria-label="移除${BASE[c].name}"${S.watch.length <= 1 ? ' disabled' : ''}>${svg('trash', 19, 2)}</button></li>`; }).join('')}
+        </ol>
+        <div class="sec-title"><h3>新增幣別</h3><span>${full ? '已達 5 種上限，請先移除' : `還可新增 ${MAX_WATCH - S.watch.length} 種`}</span></div>
+        <div class="add-grid">${others.map(c => `<button class="add-c" type="button" data-add="${c}"${full ? ' disabled' : ''}>${svg('plus', 16, 2.4)}${BASE[c].name} ${c}</button>`).join('') || '<p class="fine">已加入全部幣別</p>'}</div>
+      </div>`;
+  }
+
+
+  function viewDetail() {
+    const k = S.ccy, b = BASE[k], r = sideRate(k), L = lvl(k), g = rng(k), p = pos30(k, r), t = customOf(k);
+    const days = weekDays(), raws = weekRaw(k);
+    return appBar(`${verb()}${b.name}匯率天氣`, 'home') + `
+      <div class="content">
+        <div class="wx-hero">
+          <div class="wx-hero-top">
+            <span class="big-ic ${L.cls}">${wx(L.id, 56, 1.6)}</span>
+            <span class="txt"><small>今天${b.name}的匯率天氣</small><b>${L.name}</b><span>${tagOf(L, k)}</span></span>
+          </div>
+          <span class="advice">${advice(k, L)}</span>
+        </div>
+        <div class="card">
+          <div class="row"><button class="rt-tog" type="button" data-rt="${isCash() ? 'spot' : 'cash'}" aria-label="目前看${rateName()}，切換為${isCash() ? '即期' : '現金'}匯率">${rateName()}<span class="rt-alt">換看${isCash() ? '即期' : '現鈔'}</span></button><strong style="font-size:20px">${fr(k, r)}</strong></div>
+          <div class="gauge" role="meter" aria-label="目前匯率在近 30 日區間的位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}">
+            <div class="gauge-bar ${isSell() ? 'rev' : ''}">${targetOf(k) != null ? `<span class="tmark" style="left:${(pos30(k, targetOf(k)) * 100).toFixed(1)}%" title="你的目標"></span>` : ''}<span class="mark" style="left:${(p * 100).toFixed(1)}%"></span></div>
+            <div class="gauge-labels"><span>30 日低點（${isSell() ? '雨' : '晴'}）<b>${fr(k, g.low)}</b></span><span>近 30 日區間</span><span style="text-align:right">30 日高點（${isSell() ? '晴' : '雨'}）<b>${fr(k, g.high)}</b></span></div>
+          </div>
+          ${alertOf(k).on ? tgtRow(k) : ''}
+        </div>
+        <div class="sec-title"><h3>近 7 日天氣</h3><span>${targetOf(k) != null ? `每日匯率對比你的目標 ${fr(k, targetOf(k))}` : '依每日收盤匯率'}</span></div>
+        <div class="week">${raws.map((v, i) => { const tg = targetOf(k); const l = lvl(k, sideRate(k, v)); const today = i === raws.length - 1; return `
+          <div class="day ${today ? 'today' : ''}" aria-label="${days[i]} ${l.name}，${fr(k, sideRate(k, v))}${tg != null ? '，' + pctAria(k, sideRate(k, v), tg) : ''}"><span>${days[i]}</span><span class="d-ic ${l.cls}">${wx(l.id, 20, 2)}</span><span>${tg != null ? pctLabel(k, sideRate(k, v), tg) : (l.short.length > 2 ? l.short.slice(0, 2) : l.short)}</span></div>`; }).join('')}
+        </div>
+        <p class="fine home-legend"><button class="txt-link" type="button" data-go="legend" style="margin-left:0">天氣怎麼算？</button></p>
+      </div>
+      <div class="cta-bar ${alertOf(k).on ? '' : 'two'}">${alertOf(k).on ? '' : `<button class="btn btn-outline" type="button" data-tset="${k}" data-ctx="detail">${svg('bell', 18)}到價提醒</button>`}<button class="btn btn-primary" type="button" data-action="open-buy">立即${verb()}${b.name}</button></div>`;
+  }
+  /* 已設提醒：目標狀態顯示在匯率卡內 */
+  function tgtRow(k) {
+    const a = alertOf(k), t = targetOf(k);
+    if (a.paused) return `<div class="tgt-row"><span class="bl">${svg('check', 16, 2.6)}</span><span class="tt"><b>已到價，提醒暫停</b><small>目標 ${isSell() ? '≥' : '≤'} ${fr(k, t)}・已通知</small></span><button class="btn-mini" type="button" data-dresume="${k}">重新開啟</button></div>`;
+    const gap = gapText(k), hit = gap.indexOf('已到') === 0;
+    return `<div class="tgt-row"><span class="bl">${svg('bell', 16, 2.2)}</span><span class="tt"><b>目標 ${isSell() ? '≥' : '≤'} ${fr(k, t)}</b><small>${hit ? gap.replace('已到價・', '已到價，') : gap + '・到價就通知'}</small></span><button class="btn-mini" type="button" data-tset="${k}" data-ctx="detail" aria-label="修改${BASE[k].name}目標匯率">修改</button></div>`;
+  }
+
+  function alertBlock(k) {
+    const a = S.draft[k], open = S.open === k, g = rng(k);
+    const t = Number(a.target), tok = t > 0, bad = S.err === k && !tok;
+    const prev = tok ? lvl(k, t, false) : null;
+    const sum = !a.on ? '未開啟' : a.paused ? '已到價，提醒已暫停' : tok ? `${isSell() ? '≥' : '≤'} ${fr(k, t)}` : '請輸入目標匯率';
+    const l = lvl(k);
+    return `<section class="al ${a.on ? 'on' : ''}">
+      <div class="al-h"><span class="ic ${l.cls}">${wx(l.id, 22)}</span>
+        <span class="t"><strong>${BASE[k].name} ${k}</strong><span>今天：${l.name}・${fr(k, sideRate(k))}</span></span>
+        <button class="switch" type="button" role="switch" data-aon="${k}" aria-checked="${a.on}" aria-label="${BASE[k].name}提醒"></button></div>
+      ${a.on && a.paused ? `<div class="al-hit"><span>${svg('check', 16, 2.6)}第 ${a.hitDay} 天已到價並通知過你，提醒已自動暫停。</span><button class="btn-mini" type="button" data-aresume="${k}">重新開啟</button></div>` : ''}
+      ${a.on && !a.paused ? `<div class="al-set"><span class="t"><small>到價通知</small><b>${isSell() ? '≥' : '≤'} ${fr(k, t)}</b></span><span class="gap" aria-label="${pctAria(k, sideRate(k), t)}">${pctLabel(k, sideRate(k), t) === '到價' ? '已到價' : '與目標 ' + pctLabel(k, sideRate(k), t)}</span><button class="btn-mini" type="button" data-tset="${k}" data-ctx="alert" aria-label="修改${BASE[k].name}到價通知匯率">修改</button></div>` : ''}
+    </section>`;
+  }
+  function viewAlert() {
+    if (!S.draft) S.draft = JSON.parse(JSON.stringify(S.alerts[MODE()]));
+    return appBar(isSell() ? '賣出提醒' : '買入提醒', S.back || 'home') + `
+      <div class="content">
+        <p class="fine" style="font-size:14px;color:var(--muted)">打開幣別時會先請你設定到價通知的匯率（看${rateName()}），到價就推播，點通知可直接${verb()}。</p>
+        ${S.watch.map(alertBlock).join('')}
+        <span class="field-title">什麼時候通知？</span>
+        <div class="opts" role="radiogroup" aria-label="通知時間">
+          <button class="opt" type="button" role="radio" data-time="morning" aria-checked="${S.alertTime === 'morning'}" aria-pressed="${S.alertTime === 'morning'}">每天早上 9:00<small>彙整一次通知</small></button>
+          <button class="opt" type="button" role="radio" data-time="instant" aria-checked="${S.alertTime === 'instant'}" aria-pressed="${S.alertTime === 'instant'}">條件一達到就通知<small>營業時間內即時</small></button>
+        </div>
+        <p class="err" id="al-err" role="alert"></p>
+      </div>
+      <div class="cta-bar"><button class="btn btn-primary" type="button" data-action="save-alert">儲存提醒設定</button></div>`;
+  }
+
+  function viewLegend() {
+    const cur = lvl(S.ccy, sideRate(S.ccy), false), TH = ['到價', '0.5% 內', '0.5–1%', '1–2%', '2% 以上'];
+    const SPAN = isSell() ? ['最高 20%', '20–40%', '40–60%', '60–80%', '最低 20%'] : ['最低 20%', '20–40%', '40–60%', '60–80%', '最高 20%'];
+    return appBar('天氣怎麼算？', S.back || 'home') + `
+      <div class="content">
+        <p class="lg-lead">看目前匯率落在<strong>近 30 日高低區間</strong>的哪裡。<br>${isSell() ? '賣外幣：越接近<strong>高點</strong>越晴朗。' : '買外幣：越接近<strong>低點</strong>越晴朗。'}</p>
+        <ul class="legend-list compact">${LEVELS.map((l, i) => `
+          <li class="${l.id === cur.id ? 'cur' : ''}"><span class="ic ${l.cls}">${wx(l.id, 22)}</span><strong>${l.name}</strong><span class="rg">${i === 0 || i === 4 ? '區間' + SPAN[i] : '區間 ' + SPAN[i]}</span>${l.id === cur.id ? `<span class="now">${BASE[S.ccy].name}今天</span>` : ''}</li>`).join('')}
+        </ul>
+        <div class="card lg-tgt"><h3>${svg('target', 16)}設了到價提醒時</h3>
+          <p class="fine">改看與<strong>你的目標</strong>差多少：</p>
+          <div class="lg-steps">${LEVELS.map((l, i) => `<span><i class="ic ${l.cls}">${wx(l.id, 18)}</i><b>${l.name}</b><small>${TH[i]}</small></span>`).join('')}</div>
+          <p class="fine">「+」比目標高、「−」比目標低。</p></div>
+        <p class="wx-disc">${svg('info', 18, 2.2)}<span><strong>天氣只反映過去的相對位置，不代表未來走勢。</strong></span></p>
+      </div>`;
+  }
+
+  const VIEWS = { home: viewHome, manage: viewManage, detail: viewDetail, alert: viewAlert, legend: viewLegend, lock1: viewLock, lockN: viewLock, hits: viewHits };
+
+  function targetSheet() {
+    const k = S.tk, b = BASE[k], g = rng(k), t = Number(S.tv), ok = t > 0, prev = ok ? lvl(k, t, false) : null, bad = S.terr && !ok;
+    return `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ts-h">
+      <span class="grab"></span>
+      <div style="display:flex;align-items:center;gap:12px"><span class="big-ic lv-sunny" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center">${svg('bell', 26)}</span>
+        <div><span class="fine">${S.tedit ? '修改到價通知的價格' : '先設定價格，才能開啟提醒'}</span><h3 id="ts-h">${b.name}${isSell() ? '賣出' : '買入'}到價提醒</h3></div></div>
+      <div class="ts-now"><span>今天${rateName()}</span><b>${fr(k, sideRate(k))}</b></div>
+      <label class="fine" for="ts-in" style="font-size:13px;color:var(--muted);margin-bottom:-6px">到價通知匯率：${rateName()}${isSell() ? '高於或等於' : '低於或等於'}<span class="req">（必填）</span></label>
+      <div class="probe-row"><input id="ts-in" type="text" inputmode="decimal" autocomplete="off" data-tv="1" value="${S.tv}" aria-required="true"${bad ? ' aria-invalid="true" aria-describedby="ts-err" class="invalid"' : ''} placeholder="例如 ${fr(k, isSell() ? g.high : g.low)}">
+        <span class="probe-out ${prev ? prev.cls : 'lv-cloudy'}" aria-live="polite">${prev ? wx(prev.id, 24) + `<b>${prev.name}</b>` : '<small>輸入後顯示</small>'}</span></div>
+      ${bad ? `<p class="f-err" id="ts-err">請先輸入到價通知匯率，才能開啟提醒</p>` : ''}
+      <div class="qk" role="group" aria-label="快速帶入">${[['30 日高點', g.high], ['30 日低點', g.low], ['60 日高點', g.high60], ['60 日低點', g.low60]].map(([n, v]) => `<button type="button" data-tq="${fr(k, v).replace(/,/g, '')}">${n} ${fr(k, v)}</button>`).join('')}</div>
+      <p class="fine" style="margin:0">到價為晴天，通知一次後自動暫停。</p>
+      <button class="btn btn-primary" type="button" data-action="t-ok">${S.tedit ? '儲存價格' : '確定並開啟提醒'}</button>
+      <button class="btn btn-ghost" type="button" data-action="close">取消</button></div></div>`;
+  }
+  function sheetHTML() {
+    if (!S.sheet) return '';
+    if (S.sheet === 'target') return targetSheet();
+    const k = S.ccy, b = BASE[k], r = sideRate(k), L = lvl(k);
+    if (S.sheet === 'buy') return `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="${verb()}${b.name}">
+      <span class="grab"></span>
+      <div style="display:flex;align-items:center;gap:12px"><span class="big-ic ${L.cls}" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center">${wx(L.id, 28)}</span>
+        <div><span class="fine">今天${b.name}：${L.name}・${tagOf(L, k)}</span><h3>${isSell() ? '賣出' : '買入'}${b.name}</h3></div></div>
+      <div class="opts three" role="group" aria-label="${isSell() ? '賣出' : '買入'}金額">${b.presets.map(p => `<button class="opt" type="button" data-amt="${p}" aria-pressed="${S.amount === p}">${b.sym}${fmt(p)}</button>`).join('')}</div>
+      <div class="summary">
+        <div class="row"><span>參考匯率（${rateName()}）</span><strong>${fr(k, r)}</strong></div>
+        <div class="row"><span>${isSell() ? '預估入帳' : '預估扣款'}</span><strong>NT$${fmt(S.amount * r)}</strong></div>
+        <div class="row"><span>${isSell() ? '轉出帳戶' : '扣款帳戶'}</span><strong>${isSell() ? '外幣綜存' : '台幣活存'} •• [末四碼]</strong></div>
+      </div>
+      <button class="btn btn-primary" type="button" data-action="buy">${svg('face', 22)}以 Face ID 驗證並${isSell() ? '賣出' : '買入'}</button>
+      <button class="btn btn-ghost" type="button" data-action="close">取消</button></div></div>`;
+    if (S.sheet === 'verify') return `<div class="sheet-wrap"><div class="sheet verify" role="status" aria-live="polite"><span class="face">${svg('face', 72, 1.6)}</span><h3>Face ID 驗證中…</h3></div></div>`;
+    if (S.sheet === 'done') return `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="交易成功" style="padding-top:32px">
+      <span class="done-ic">${svg('check', 36, 3)}</span><h3 class="center">已${isSell() ? '賣出' : '買入'} ${b.sym}${fmt(S.amount)}</h3>
+      <span class="fine center" style="font-size:14px">成交匯率 ${fr(k, r)}・${isSell() ? '入帳' : '扣款'} NT$${fmt(S.amount * r)}</span>
+      <button class="btn btn-primary" type="button" data-action="close">完成</button></div></div>`;
+    return '';
+  }
+  const pushHTML = () => S.push ? `<button class="push" type="button" data-action="push" aria-label="推播通知：${S.push.title}"><span class="app-ic">${wx('sunny', 20, 2)}</span><span class="p-txt"><strong>${S.push.title}</strong><span>${S.push.body}</span></span><span class="p-time">現在</span></button>` : '';
+
+  const screenEl = document.getElementById('screen');
+  function current() { return S.sheet && S.sheet !== 'target' ? 'buy' : S.screen; }
+  function render(keep, focusSel) {
+    const ct = screenEl.querySelector('.content'), top = keep && ct ? ct.scrollTop : 0;
+    if (S.screen !== 'detail' && !S.sheet && S.rt !== 'cash') setRt('cash');   // 即期只在詳情頁臨時查看，其他畫面固定看現鈔
+    screenEl.classList.toggle('m-sell', isSell());
+    screenEl.innerHTML = VIEWS[S.screen]() + sheetHTML() + pushHTML() + '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
+    const nc = screenEl.querySelector('.content'); if (nc) nc.scrollTop = top;
+    if (focusSel) { const f = screenEl.querySelector(focusSel); if (f) { f.focus({ preventScroll: true }); if (f.setSelectionRange && f.value != null) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (e) {} } } }
+    const cur = current();
+    const db = document.getElementById('demo-box'); if (db) db.innerHTML = demoHTML();
+    document.getElementById('flow-list').innerHTML = STEPS.map((s, i) => `<li><button class="flow-btn" type="button" data-jump="${s.id}" ${cur === s.id ? 'aria-current="step"' : ''}><span class="no">${i + 1}</span><span><strong>${s.title}</strong>${s.desc}</span></button></li>`).join('');
+  }
+  function demoHTML() {
+    return `<h3>${svg('flask', 16)}原型示範<small>實際上線不會出現</small></h3>
+      <button class="demo-btn" type="button" data-action="next-day">模擬隔天的匯率天氣（第 ${S.day + 1} 天）</button>
+      <button class="demo-btn" type="button" data-action="demo-hit1">模擬單一幣別到價</button>
+      <button class="demo-btn" type="button" data-action="demo-hitN">模擬多幣別同時到價</button>`;
+  }
+  function toast(m) { const t = document.getElementById('toast'); if (!t) return; t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+  let pushTimer = null, verifyTimer = null;
+
+  function nextDay() {
+    const turned = [];
+    Object.keys(BASE).forEach(k => {
+      const before = sideRate(k), b = BASE[k];
+      S.history[k] = weekRaw(k).slice(-6);
+      const p = NEXT_POS[k][S.day % NEXT_POS[k].length];
+      S.rates[k] = +(b.low + (b.high - b.low) * p).toFixed(b.dec);
+      if (S.watch.indexOf(k) > -1 && triggered(k, sideRate(k)) && !triggered(k, before)) turned.push(k);
+    });
+    S.day++;
+    if (turned.length) {
+      const k = turned[0], L = lvl(k), t = targetOf(k);
+      S.hits = turned.map(c => ({ k: c, r: sideRate(c), t: targetOf(c) }));
+      turned.forEach(c => { const a = alertOf(c); a.paused = true; a.hitDay = S.day; });
+      if (turned.length > 1) S.push = { title: `${turned.length} 種幣別到價了`, body: `${hitList()}，已達你設定的價位。點這裡查看。`, ccy: null };
+      else S.push = { title: t != null ? `${BASE[k].name}到價了！` : `${BASE[k].name}轉${L.name === '晴天' ? '晴' : L.name}了！`,
+        body: `${BASE[k].name}${rateName()} ${fr(k, sideRate(k))}${t != null ? `，已${isSell() ? '高於或等於' : '低於或等於'}你設定的 ${fr(k, t)}` : `，${tagOf(L)}`}。點這裡查看。`, ccy: k };
+      clearTimeout(pushTimer); pushTimer = setTimeout(() => { S.push = null; const p = screenEl.querySelector('.push'); if (p) p.remove(); }, 6000);
+    }
+    render(true);
+    if (!turned.length) toast(`第 ${S.day} 天：${BASE[S.ccy].name}${lvl(S.ccy).name}`);
+  }
+  const numOk = v => v !== '' && Number(v) > 0;
+  const hitList = () => S.hits.map(h => `${BASE[h.k].name} ${fr(h.k, h.r)}`).join('、');
+  // 原型示範：讓前 n 種關注幣別「剛好到價」
+  function demoHits(n) {
+    if (n > 1) ORDER_ALL.forEach(k => { if (S.watch.length < n && S.watch.indexOf(k) < 0) S.watch.push(k); });   // 示範用：不足時自動補幣別
+    const ks = S.watch.slice(0, Math.min(n, S.watch.length));
+    S.hits = ks.map(k => { const r = sideRate(k), d = BASE[k].dec, a = alertOf(k), old = Number(a.target), reached = a.on && old > 0 && (isSell() ? r >= old : r <= old);
+      const t = reached ? old : +(isSell() ? r * 0.998 : r * 1.002).toFixed(d);   // 已設且已到價就沿用，否則示範用價位
+      Object.assign(alertOf(k), { on: true, type: 'rate', target: String(t), paused: true, hitDay: S.day }); return { k, r, t }; });
+    S.screen = ks.length > 1 ? 'lockN' : 'lock1'; S.sheet = null; S.push = null; render();
+  }
+  const lockDate = () => { const d = new Date(2026, 9, 27 + S.day); return `${d.getMonth() + 1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]}`; };
+  function viewLock() {
+    const H = S.hits, multi = H.length > 1, h = H[0];
+    const head = `<span class="lk-hd"><span class="lk-app">${wx('sunny', 14, 2.4)}</span><b>匯率天氣報</b><span>現在</span></span>`;
+    const one = multi ? '' : `<button class="lk-n" type="button" data-action="open-hit" data-k="${h.k}" aria-label="通知：${BASE[h.k].name}到價了，點一下立即${verb()}">${head}
+        <strong>${BASE[h.k].name}到價了！</strong>
+        <span>${BASE[h.k].name}${rateName()} ${fr(h.k, h.r)}，已${isSell() ? '高於或等於' : '低於或等於'}你設定的 ${fr(h.k, h.t)}。點一下立即${verb()}。</span></button>`;
+    const grp = multi ? `<button class="lk-n" type="button" data-action="open-hits" aria-label="通知：${H.length} 種幣別到價了，點一下查看">${head}
+        <strong>${H.length} 種幣別到價了</strong>
+        <span>${hitList()}，已達你設定的價位。點一下查看全部。</span></button>
+        <span class="lk-stack" aria-hidden="true"></span><span class="lk-stack s2" aria-hidden="true"></span>` : '';
+    return `<div class="lock">
+      <div class="lk-time">09:00</div><div class="lk-date">${lockDate()}</div>
+      <div class="lk-list">${one}${grp}</div>
+      <p class="lk-hint">${multi ? '同時到價會合併成一則通知，避免連續打擾' : '每種幣別到價只通知一次，之後自動暫停'}</p>
+    </div>`;
+  }
+  function viewHits() {
+    const H = S.hits;
+    return appBar('到價通知', 'home') + `
+      <div class="content">
+        <div class="hit-hd"><span class="big-ic lv-sunny">${wx('sunny', 40, 1.8)}</span><div><h2>${H.length} 種幣別已到價</h2><span class="fine">${lockDate()} 09:00・提醒已自動暫停</span></div></div>
+        <div class="hit-list">${H.map(h => `
+          <div class="hit"><div class="hit-t"><strong>${BASE[h.k].name} ${h.k}</strong><span>目標 ${isSell() ? '≥' : '≤'} ${fr(h.k, h.t)}・已到價</span></div>
+            <div class="hit-r"><b>${fr(h.k, h.r)}</b><small>${rateName()}</small></div>
+            <button class="btn-mini solid" type="button" data-hitbuy="${h.k}">立即${verb()}</button></div>`).join('')}
+        </div>
+        <p class="fine">這些幣別的提醒已暫停，需要時可在提醒設定重新開啟。</p>
+      </div>
+      <div class="cta-bar"><button class="btn btn-outline" type="button" data-go="alert">${svg('bell', 18)}前往提醒設定</button></div>`;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !screenEl.contains(b) && !b.classList.contains('flow-btn') && !b.closest('#demo-box')) return;
+    const d = b.dataset;
+    if (d.mode) { if (S.mode !== d.mode) { S.mode = d.mode; S.draft = null; S.open = null; S.err = null; } if (S.screen !== 'alert') S.screen = 'home'; render(true, `[data-mode="${d.mode}"]`); toast(d.mode === 'sell' ? `賣外幣：看${rtName()}買入，匯率越高越晴朗` : `買外幣：看${rtName()}賣出，匯率越低越晴朗`); return; }
+    if (d.rt) { setRt(d.rt); render(true, `[data-rt]`); toast(d.rt === 'cash' ? '改看現金匯率（外幣現鈔）' : '改看即期匯率（外幣帳戶）'); return; }
+    if (d.go) { if (d.go === 'alert' || d.go === 'legend') { S.back = S.screen === 'alert' || S.screen === 'legend' ? S.back : S.screen; if (d.go === 'alert') { S.draft = null; S.open = null; S.err = null; } } S.screen = d.go; S.sheet = null; render(); return; }
+    if (d.detail) { S.ccy = d.detail; S.screen = 'detail'; render(); return; }
+    if (d.jump) {
+      clearTimeout(verifyTimer);
+      if (!S.mode) S.mode = 'buy';
+      if (d.jump === 'buy') { S.screen = 'detail'; S.amount = BASE[S.ccy].presets[1]; S.sheet = 'buy'; }
+      else if (d.jump === 'lock1') { demoHits(1); return; }
+      else if (d.jump === 'lockN' || (d.jump === 'hits' && S.hits.length < 2)) { demoHits(3); if (d.jump === 'hits') { S.screen = 'hits'; render(); } return; }
+      else { if (d.jump === 'alert' || d.jump === 'legend') S.back = 'home'; if (d.jump === 'alert') { S.draft = null; S.open = null; S.err = null; } S.screen = d.jump; S.sheet = null; }
+      render(); return;
+    }
+    if (d.move) { const i = S.watch.indexOf(d.move), j = i + Number(d.dir); if (j < 0 || j >= S.watch.length) return; S.watch.splice(i, 1); S.watch.splice(j, 0, d.move); S.sortBy = 'mine'; render(true, `[data-move="${d.move}"][data-dir="${d.dir}"]:not([disabled])`) ; if (!screenEl.contains(document.activeElement)) { const f = screenEl.querySelector(`[data-move="${d.move}"]:not([disabled])`); if (f) f.focus(); } toast(`${BASE[d.move].name}移到第 ${j + 1} 位`); return; }
+    if (d.remove) { if (S.watch.length <= 1) return; S.watch = S.watch.filter(c => c !== d.remove); render(true); toast(`已移除${BASE[d.remove].name}`); return; }
+    if (d.add) { if (S.watch.length >= MAX_WATCH) { toast('最多 5 種幣別，請先移除'); return; } S.watch.push(d.add); render(true); toast(`已新增${BASE[d.add].name}，排在第 ${S.watch.length} 位`); return; }
+    if (d.usetarget) { const k = d.usetarget, a = S.alerts[MODE()][k]; a.on = true; a.type = 'rate'; a.target = String(Number(S.probe[k + MODE()])); S.back = 'detail'; S.screen = 'alert'; S.draft = null; S.open = k; render(); toast('已帶入匯率，確認後按「儲存提醒設定」'); return; }
+    if (d.dresume) { const a = S.alerts[MODE()][d.dresume]; a.paused = false; a.hitDay = null; render(true, `[data-tset="${d.dresume}"]`); toast('已重新開啟到價提醒'); return; }
+    if (d.editalert) { S.back = 'detail'; S.screen = 'alert'; S.draft = null; S.open = d.editalert; S.err = null; const a = S.alerts[MODE()][d.editalert]; render(); if (!a.on) { S.draft[d.editalert].on = true; render(true, `[data-target="${d.editalert}"]`); } return; }
+    if (d.aon) { const a = S.draft[d.aon]; if (!a.on) { openTarget(d.aon, 'alert'); return; } a.on = false; render(true, `[data-aon="${d.aon}"]`); return; }
+    if (d.hitbuy) { S.ccy = d.hitbuy; S.amount = BASE[d.hitbuy].presets[1]; S.sheet = 'buy'; render(true); return; }
+    if (d.tset) { openTarget(d.tset, d.ctx || 'detail'); return; }
+    if (d.tq) { S.tv = d.tq; S.terr = false; render(true, '#ts-in'); return; }
+    if (d.aresume) { const a = S.draft[d.aresume]; a.paused = false; a.hitDay = null; render(true, `[data-target="${d.aresume}"]`); toast('已重新開啟，記得按「儲存提醒設定」'); return; }
+    if (d.aopen) { S.open = S.open === d.aopen ? null : d.aopen; render(true, `[data-aopen="${d.aopen}"]`); return; }
+    if (d.atype) { S.draft[d.k].type = d.atype; S.adv[d.k] = true; render(true, d.atype === 'rate' ? `[data-target="${d.k}"]` : `[data-atype="weather"][data-k="${d.k}"]`); return; }
+    if (d.alevel) { S.draft[d.k].level = d.alevel; render(true, `[data-alevel="${d.alevel}"][data-k="${d.k}"]`); return; }
+    if (d.qt) { S.draft[d.qt].target = d.v; render(true, `[data-target="${d.qt}"]`); return; }
+    if (d.time) { S.alertTime = d.time; render(true, `[data-time="${d.time}"]`); return; }
+    if (d.amt) { S.amount = Number(d.amt); render(true); return; }
+    switch (d.action) {
+      case 't-ok': {
+        if (!numOk(S.tv)) { S.terr = true; render(true, '#ts-in'); return; }
+        const k = S.tk, dst = S.tctx === 'alert' ? S.draft[k] : S.alerts[MODE()][k];
+        Object.assign(dst, { on: true, type: 'rate', target: String(Number(S.tv)), paused: false, hitDay: null });
+        S.sheet = null; render(true, S.tctx === 'alert' ? `[data-aon="${k}"]` : `[data-tset="${k}"]`);
+        toast(S.tctx === 'alert' ? `已設定${BASE[k].name}，記得按「儲存提醒設定」` : `已開啟${BASE[k].name}到價提醒`); break;
+      }
+      case 'demo-hit1': demoHits(1); break;
+      case 'demo-hitN': demoHits(3); break;
+      case 'open-hit': { const k = d.k; S.ccy = k; S.screen = 'detail'; S.amount = BASE[k].presets[1]; S.sheet = 'buy'; render(); break; }
+      case 'open-hits': S.screen = 'hits'; S.sheet = null; render(); break;
+      case 'next-day': nextDay(); break;
+      case 'open-buy': S.amount = BASE[S.ccy].presets[1]; S.sheet = 'buy'; render(true); break;
+      case 'buy': S.sheet = 'verify'; render(true); clearTimeout(verifyTimer); verifyTimer = setTimeout(() => { S.sheet = 'done'; render(true); }, 1300); break;
+      case 'close': S.sheet = null; render(true); break;
+      case 'save-alert': {
+        const bad = S.watch.find(k => S.draft[k].on && !numOk(S.draft[k].target));
+        if (bad) { S.err = bad; render(true, `[data-target="${bad}"]`); const er = document.getElementById('al-err'); if (er) er.textContent = `${BASE[bad].name}已開啟提醒，請輸入到價通知匯率`; return; }
+        S.err = null;
+        Object.keys(S.draft).forEach(k => { S.alerts[MODE()][k] = S.draft[k]; });
+        const n = S.watch.filter(k => S.alerts[MODE()][k].on).length;
+        S.draft = null; S.open = null; S.err = null; S.screen = S.back || 'home'; render();
+        toast(n ? `已儲存，${n} 種幣別開啟${isSell() ? '賣出' : '買入'}提醒` : '已儲存，目前未開啟任何提醒'); break;
+      }
+      case 'push': { const k = S.push.ccy; S.push = null; if (!k) { S.screen = 'hits'; S.sheet = null; render(); break; } S.ccy = k; S.screen = 'detail'; S.amount = BASE[k].presets[1]; S.sheet = 'buy'; render(); break; }
+    }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target; if (!screenEl.contains(t)) return;
+    const clean = v => v.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1').slice(0, 10);
+    if (t.dataset.tv) { S.tv = clean(t.value); if (numOk(S.tv)) S.terr = false; render(true, '#ts-in'); return; }
+    if (t.dataset.probe) { S.probe[t.dataset.probe + MODE()] = clean(t.value); render(true, `[data-probe="${t.dataset.probe}"]`); return; }
+    if (t.dataset.target) { S.draft[t.dataset.target].target = clean(t.value); if (S.err === t.dataset.target && numOk(S.draft[S.err].target)) S.err = null; render(true, `[data-target="${t.dataset.target}"]`); return; }
+  });
+
+  /* ---------- 拖曳排序（滑鼠、觸控皆可；鍵盤用上下鍵） ---------- */
+  function moveWatch(c, to) {
+    const i = S.watch.indexOf(c); if (i < 0 || to === i || to < 0 || to >= S.watch.length) return false;
+    S.watch.splice(i, 1); S.watch.splice(to, 0, c); S.sortBy = 'mine'; return true;
+  }
+  function openTarget(k, ctx) {
+    const src = ctx === 'alert' ? S.draft[k] : alertOf(k);
+    S.tk = k; S.tctx = ctx; S.tedit = !!(src.on && Number(src.target) > 0); S.tv = S.tedit ? String(src.target) : ''; S.terr = false; S.sheet = 'target';
+    render(true, '#ts-in');
+  }
+  function setRt(rt) {
+    if (S.rt === rt) return; const from = S.rt; S.rt = rt;
+    ['buy', 'sell'].forEach(m => Object.keys(BASE).forEach(k => { const a = S.alerts[m][k], t = Number(a.target); if (t > 0) a.target = String(+(t + offOf(k, m, from) - offOf(k, m, rt)).toFixed(BASE[k].dec)); }));
+    S.probe = {};
+  }
+  let drag = null, press = null, eatClick = false;
+  function startDrag(li, c, y) {
+    const items = Array.from(li.parentElement.children), i = items.indexOf(li);
+    const rects = items.map(x => x.getBoundingClientRect());
+    const gap = rects.length > 1 ? rects[1].top - rects[0].top : rects[0].height + 8;
+    drag = { c, li, items, i, to: i, y0: y, rects, gap, home: S.screen === 'home' };
+    li.classList.add('dragging');
+  }
+  screenEl.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    const h = e.target.closest('.drag');
+    if (h) { startDrag(h.closest('li'), h.dataset.drag, e.clientY); try { h.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); return; }
+    const card = e.target.closest('.city-list .city');
+    if (card && S.watch.length > 1) {
+      press = { card, x: e.clientX, y: e.clientY, id: e.pointerId, timer: setTimeout(() => {
+        startDrag(card, card.dataset.c, press.y); eatClick = true; try { card.setPointerCapture(press.id); } catch (err) {}
+        if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
+        toast('上下拖曳調整順序'); press = null; }, 450) };
+    }
+  });
+  screenEl.addEventListener('pointermove', e => {
+    if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) { clearTimeout(press.timer); press = null; }
+    if (!drag) return;
+    const dy = e.clientY - drag.y0;
+    drag.li.style.transform = `translateY(${dy}px)`;
+    const mid = drag.rects[drag.i].top + drag.rects[drag.i].height / 2 + dy;
+    let to = 0; drag.rects.forEach((r, j) => { if (j !== drag.i && mid > r.top + r.height / 2) to++; });
+    drag.to = to;
+    drag.items.forEach((x, j) => { if (j === drag.i) return; let s = 0; if (drag.i < to && j > drag.i && j <= to) s = -drag.gap; if (drag.i > to && j >= to && j < drag.i) s = drag.gap; x.style.transform = s ? `translateY(${s}px)` : ''; });
+  });
+  screenEl.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
+  screenEl.addEventListener('contextmenu', e => { if (drag || e.target.closest('.city-list .city')) e.preventDefault(); });
+  screenEl.addEventListener('click', e => { if (eatClick) { eatClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  function endDrag() {
+    if (press) { clearTimeout(press.timer); press = null; }
+    if (!drag) return;
+    const d = drag; drag = null;
+    d.items.forEach(x => { x.style.transform = ''; x.classList.remove('dragging'); });
+    if (moveWatch(d.c, d.to)) { render(true, d.home ? `.city[data-c="${d.c}"]` : `[data-drag="${d.c}"]`); toast(`${BASE[d.c].name}移到第 ${d.to + 1} 位`); }
+    if (d.home) setTimeout(() => { eatClick = false; }, 80);
+  }
+  screenEl.addEventListener('pointerup', endDrag);
+  screenEl.addEventListener('pointercancel', endDrag);
+  screenEl.addEventListener('keydown', e => {
+    const h = e.target.closest && e.target.closest('.drag'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault(); const c = h.dataset.drag, to = S.watch.indexOf(c) + (e.key === 'ArrowUp' ? -1 : 1);
+    if (moveWatch(c, to)) { render(true, `[data-drag="${c}"]`); toast(`${BASE[c].name}移到第 ${to + 1} 位`); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet === 'buy' || S.sheet === 'done' || S.sheet === 'target')) { S.sheet = null; render(true); } });
+  document.getElementById('reset').addEventListener('click', () => { clearTimeout(pushTimer); clearTimeout(verifyTimer); S = fresh(); render(); });
+  render();
+</script>
+
+<script id="inner-nav" data-idea="f1-item-4" data-title="「匯率天氣報」極簡指標">
+(function(){
+  var me=document.currentScript, ID=me.dataset.idea, TITLE=me.dataset.title;
+  var KEY='fx-idea-shop-tokens-v2', TOTAL=1000, STEP=50;
+  var BAG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(n){return Number(n).toLocaleString('en-US');}
+  function load(){
+    try{ var v=JSON.parse(localStorage.getItem(KEY));
+      if(v&&Array.isArray(v.picked)&&v.tokens){ var p=v.picked.filter(function(id){return v.tokens[id]>0;}), t={}; p.forEach(function(id){t[id]=Math.floor(v.tokens[id]);});
+        if(p.reduce(function(s,id){return s+t[id];},0)<=TOTAL) return {picked:p,tokens:t}; } }catch(e){}
+    return {picked:[],tokens:{}};
+  }
+  function save(st){ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} }
+  function used(st){ return st.picked.reduce(function(s,id){return s+(st.tokens[id]||0);},0); }
+  var box, ret=null;
+  function render(){
+    box=document.getElementById('nav-actions'); if(!box) return;
+    var st=load(), on=st.picked.indexOf(ID)>=0, n=st.picked.length;
+    box.innerHTML='<button type="button" class="nv-add'+(on?' on':'')+'" id="nv-add">'+(on?'✓ 已加入評估':'＋ 加入評估')+'</button>'+
+      (n?'<a class="nv-cart" href="index.html#list" aria-label="評估清單，共 '+n+' 項">'+BAG+'<span class="t">評估清單</span><span class="b">'+n+'</span></a>':'');
+    document.getElementById('nv-add').addEventListener('click',openModal);
+  }
+  function close(){ var w=document.getElementById('nv-wrap'); if(w) w.remove(); document.removeEventListener('keydown',onKey,true); if(ret&&document.body.contains(ret)) ret.focus(); }
+  function onKey(e){ if(e.key==='Escape'){ e.stopPropagation(); close(); } }
+  function toast(msg){ var t=document.getElementById('nv-toast'); if(!t){t=document.createElement('div');t.id='nv-toast';t.className='nv-toast';t.setAttribute('role','status');document.body.appendChild(t);} t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2600); }
+  function openModal(){
+    ret=document.activeElement;
+    var st=load(), on=st.picked.indexOf(ID)>=0, cur=st.tokens[ID]||0, max=cur+(TOTAL-used(st));
+    var w=document.createElement('div'); w.className='nv-wrap'; w.id='nv-wrap';
+    if(max<=0){
+      w.innerHTML='<div class="nv-modal" role="dialog" aria-modal="true" aria-labelledby="nv-title"><h2 id="nv-title">代幣已全部分配</h2><p>要投給「'+esc(TITLE)+'」，請先到評估清單調低其他點子的代幣。</p><div class="nv-actions"><a class="nv-ok" href="index.html#list">打開評估清單</a><button class="nv-link" type="button" data-x="close">取消</button></div></div>';
+    } else {
+      var start=on?cur:Math.min(max,100);
+      w.innerHTML='<div class="nv-modal" role="dialog" aria-modal="true" aria-labelledby="nv-title"><h2 id="nv-title">'+(on?'修改投入代幣':'要投入多少代幣？')+'</h2><p>'+esc(TITLE)+'</p>'+
+        '<div class="nv-step"><button type="button" data-x="dec" aria-label="減少 '+STEP+' 代幣">−</button><input type="number" inputmode="numeric" id="nv-val" min="1" max="'+max+'" step="'+STEP+'" value="'+start+'" aria-label="投入代幣數量"><button type="button" data-x="inc" aria-label="增加 '+STEP+' 代幣">＋</button></div>'+
+        '<div class="nv-quick" role="group" aria-label="快速選擇">'+[100,200,300].map(function(v){return '<button type="button" data-set="'+v+'"'+(v>max?' disabled':'')+'>'+v+'</button>';}).join('')+'<button type="button" data-set="'+max+'">全部 '+fmt(max)+'</button></div>'+
+        '<div class="nv-note"><span>可投入上限</span><strong>'+fmt(max)+' 代幣</strong></div><div class="nv-note"><span>投入後剩餘</span><strong id="nv-after"></strong></div><div class="nv-err" id="nv-err"></div>'+
+        '<div class="nv-actions"><button class="nv-ok" type="button" id="nv-ok">'+(on?'確認修改':'加入評估清單')+'</button>'+(on?'<button class="nv-link del" type="button" data-x="remove">從評估清單移除</button>':'')+'<button class="nv-link" type="button" data-x="close">取消</button></div></div>';
+    }
+    document.body.appendChild(w); document.addEventListener('keydown',onKey,true);
+    w.addEventListener('click',function(e){ if(e.target===w){close();return;} var b=e.target.closest('[data-x],[data-set]'); if(!b) return; var inp=document.getElementById('nv-val');
+      if(b.dataset.set){ inp.value=b.dataset.set; check(); return; }
+      var x=b.dataset.x;
+      if(x==='close') close();
+      else if(x==='inc'||x==='dec'){ var v=Math.floor(Number(inp.value)||0)+(x==='inc'?STEP:-STEP); inp.value=Math.max(1,Math.min(max,v)); check(); }
+      else if(x==='remove'){ var s=load(); s.picked=s.picked.filter(function(i){return i!==ID;}); delete s.tokens[ID]; save(s); close(); render(); toast('已從評估清單移除，代幣已退回'); }
+    });
+    var inp=document.getElementById('nv-val');
+    function check(){ var v=Math.floor(Number(inp.value)), ok=v>=1&&v<=max; document.getElementById('nv-err').textContent=ok||inp.value===''?'':(v>max?'最多只能投入 '+fmt(max)+' 代幣':'請輸入 1 以上的整數'); document.getElementById('nv-ok').disabled=!ok; document.getElementById('nv-after').textContent=fmt(Math.max(0,max-(ok?v:0)))+' 代幣'; }
+    if(inp){ inp.addEventListener('input',check); inp.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!document.getElementById('nv-ok').disabled) document.getElementById('nv-ok').click(); }); check();
+      document.getElementById('nv-ok').addEventListener('click',function(){ var s=load(), isNew=s.picked.indexOf(ID)<0, others=used(s)-(s.tokens[ID]||0); var n=Math.max(1,Math.min(TOTAL-others,Math.floor(Number(inp.value)||0))); if(isNew) s.picked.push(ID); s.tokens[ID]=n; save(s); close(); render(); toast((isNew?'已加入評估清單':'已更新')+'，投入 '+fmt(n)+' 代幣・剩餘 '+fmt(TOTAL-used(s))); });
+      inp.focus(); inp.select(); }
+    else { var f=w.querySelector('.nv-ok'); if(f) f.focus(); }
+  }
+  window.addEventListener('storage',function(e){ if(e.key===KEY) render(); });
+  window.addEventListener('pageshow',render);
+  if(document.readyState!=='loading') render(); else document.addEventListener('DOMContentLoaded',render);
+})();
+</script>
+<script id="layout-v3-js">
+(function(){
+  var MIN_SCALE=0.75;
+  function sync(){
+    var tb=document.querySelector('.bot-topbar, body > .topbar');
+    var h=tb?tb.offsetHeight:69; document.documentElement.style.setProperty('--tb-h',h+'px');
+    var wide=window.matchMedia('(min-width: 961px)').matches;
+    var dev=document.querySelector('.lv2-device');
+    if(dev){
+      var nozoom=dev.hasAttribute('data-lv2-nozoom');
+      if(wide||!document.body.classList.contains('mb-on')) dev.style.zoom=''; dev.style.top=''; dev.classList.remove('lv2-sticky');
+      if(wide){
+        var avail=window.innerHeight-h-48, natural=dev.offsetHeight;
+        if(nozoom){ if(natural<=avail+1) dev.classList.add('lv2-sticky'); }
+        else { var s=Math.min(1, avail/natural);
+          if(s>=MIN_SCALE){ if(s<1) dev.style.zoom=s.toFixed(4); dev.classList.add('lv2-sticky'); dev.style.top=((h+24)/s).toFixed(2)+'px'; } }
+      }
+    }
+    var info=document.querySelector('.lv2-info'), flow=document.querySelector('.lv2-flow');
+    if(!info||!flow) return;
+    info.style.paddingBottom='';
+    if(!wide) return;
+    var flowTop=flow.getBoundingClientRect().top+window.scrollY;
+    var need=flowTop-(h+24)+window.innerHeight, pad=0;
+    for(var i=0;i<3;i++){ var d=need-document.documentElement.scrollHeight; if(d<=0) break; pad+=d; info.style.paddingBottom=pad+'px'; }
+  }
+  var raf=0; function later(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(sync); }
+  window.addEventListener('resize', later);
+  window.addEventListener('load', later);
+  document.addEventListener('toggle', later, true);
+  function init(){ sync(); var f=document.querySelector('.lv2-flow'); if(f&&window.ResizeObserver) new ResizeObserver(later).observe(f); }
+  if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+<script id="mobile-bar-js">
+(function(){
+  var mq=window.matchMedia('(max-width: 960px)');
+  var INFO='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>';
+  var L='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  var R='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  var UP='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  var info=document.querySelector('.lv2-info'), flow=document.querySelector('.lv2-flow');
+  var card=info&&info.querySelector('.info-card, .travel-card, .card, .rx-card');
+  var dev=document.querySelector('.lv2-device');
+  function steps(){ return flow?Array.prototype.slice.call(flow.querySelectorAll('.flow-btn, .travel-flow, button.flow')):[]; }
+  function cur(){ var s=steps(); for(var i=0;i<s.length;i++){ if(s[i].getAttribute('aria-current')==='step'||s[i].classList.contains('active')) return i; } return 0; }
+  function stepText(b){ var st=b.querySelector('strong'); return st?st.textContent.trim():b.textContent.trim(); }
+  function stepDesc(b){ var st=b.querySelector('strong'); if(!st) return ''; var t=b.textContent.replace(st.textContent,'').replace(/^\s*\d+\s*/,'').trim(); return t; }
+  var bar=document.createElement('div'); bar.className='mb-bar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','原型操作');
+  var scrim=document.createElement('div'); scrim.className='mb-scrim'; scrim.hidden=true;
+  var sheet=document.createElement('div'); sheet.className='mb-sheet'; sheet.hidden=true; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true');
+  var ret=null;
+  function renderBar(){
+    var s=steps();
+    if(!s.length){ bar.innerHTML='<button type="button" class="mb-info-wide" data-mb="info">'+INFO+'功能說明</button>'; return; }
+    var i=cur();
+    bar.innerHTML='<button type="button" class="mb-ic" data-mb="info" aria-label="功能說明">'+INFO+'</button>'+
+      '<button type="button" class="mb-ic" data-mb="prev" aria-label="上一步"'+(i<=0?' disabled':'')+'>'+L+'</button>'+
+      '<button type="button" class="mb-step" data-mb="steps" aria-label="操作流程，目前第 '+(i+1)+' 步，共 '+s.length+' 步"><span class="no">'+(i+1)+'</span><span class="t">'+stepText(s[i])+'<small>'+(i+1)+' / '+s.length+'</small></span>'+UP+'</button>'+
+      '<button type="button" class="mb-ic" data-mb="next" aria-label="下一步"'+(i>=s.length-1?' disabled':'')+'>'+R+'</button>';
+  }
+  function close(){ sheet.hidden=true; scrim.hidden=true; document.removeEventListener('keydown',onKey,true); if(ret&&document.body.contains(ret)) ret.focus(); }
+  function onKey(e){ if(e.key==='Escape'){ e.stopPropagation(); close(); } }
+  function open(kind){
+    ret=document.activeElement;
+    if(kind==='info'){
+      sheet.setAttribute('aria-label','功能說明');
+      sheet.innerHTML='<div class="mb-hd"><b>功能說明</b><button type="button" class="mb-x" data-mb="close" aria-label="關閉">✕</button></div>';
+      if(card){ var c=card.cloneNode(true); c.removeAttribute('id'); Array.prototype.forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');}); Array.prototype.forEach.call(c.querySelectorAll('details'),function(d){d.open=true;}); sheet.appendChild(c); }
+    } else {
+      var s=steps(), i=cur();
+      sheet.setAttribute('aria-label','操作流程');
+      var reset=flow&&flow.querySelector('#reset, #travel-reset, .reset, .travel-reset');
+      var note=flow&&flow.querySelector('.note, .travel-note');
+      var demo=flow&&flow.querySelectorAll('#demo-box [data-action]');
+      sheet.innerHTML='<div class="mb-hd"><b>操作流程</b><button type="button" class="mb-x" data-mb="close" aria-label="關閉">✕</button></div><div class="mb-steps">'+
+        s.map(function(b,k){ var d=stepDesc(b); return '<button type="button" class="mb-s" data-mb-step="'+k+'"'+(k===i?' aria-current="step"':'')+'><span class="n">'+(k+1)+'</span><span><b>'+stepText(b)+'</b>'+(d?'<small>'+d+'</small>':'')+'</span></button>'; }).join('')+'</div>'+
+        (demo&&demo.length?'<div class="mb-demo"><b>原型示範（實際上線不會出現）</b>'+Array.prototype.map.call(demo,function(x){return '<button type="button" class="mb-reset" data-mb-demo="'+x.dataset.action+'">'+x.textContent.trim()+'</button>';}).join('')+'</div>':'')+
+        (reset?'<button type="button" class="mb-reset" data-mb="reset">'+reset.textContent.trim()+'</button>':'')+
+        (note?'<p class="mb-note">'+note.textContent.trim()+'</p>':'');
+    }
+    sheet.hidden=false; scrim.hidden=false; document.addEventListener('keydown',onKey,true);
+    var f=sheet.querySelector('[aria-current="step"]')||sheet.querySelector('.mb-x'); if(f) f.focus();
+  }
+  function hint(msg){ var t=document.getElementById('mb-hint'); if(!t){ t=document.createElement('div'); t.id='mb-hint'; t.className='mb-hint'; t.setAttribute('role','status'); document.body.appendChild(t);} t.textContent=msg; t.classList.add('show'); clearTimeout(hint._t); hint._t=setTimeout(function(){t.classList.remove('show');},2600); }
+  function go(k){ var s=steps(), before=cur(); if(s[k]) s[k].click(); setTimeout(renderBar,60);
+    setTimeout(function(){ renderBar(); if(cur()===before&&k!==before) hint('這一步需要在原型畫面中操作後才會前進'); },500); }
+  bar.addEventListener('click',function(e){ var b=e.target.closest('[data-mb]'); if(!b||b.disabled) return; var a=b.dataset.mb;
+    if(a==='info'||a==='steps') open(a); else if(a==='prev') go(cur()-1); else if(a==='next') go(cur()+1); });
+  sheet.addEventListener('click',function(e){ var b=e.target.closest('[data-mb],[data-mb-step],[data-mb-demo]'); if(!b) return;
+    if(b.dataset.mbDemo){ var o=flow.querySelector('#demo-box [data-action="'+b.dataset.mbDemo+'"]'); close(); if(o) o.click(); setTimeout(renderBar,60); return; }
+    if(b.dataset.mbStep!==undefined){ go(Number(b.dataset.mbStep)); close(); return; }
+    var a=b.dataset.mb; if(a==='close') close(); else if(a==='reset'){ var r=flow.querySelector('#reset, #travel-reset, .reset, .travel-reset'); if(r) r.click(); close(); setTimeout(renderBar,60); } });
+  scrim.addEventListener('click',close);
+  if(flow&&window.MutationObserver) new MutationObserver(function(){ renderBar(); }).observe(flow,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','class']});
+  function fit(){
+    if(!dev) return;
+    if(!mq.matches){ dev.classList.remove('mb-fit'); dev.style.width=''; return; }
+    var isPhone=dev.classList.contains('phone');
+    if(isPhone) dev.classList.add('mb-fit');
+    dev.style.zoom=''; dev.style.width='';
+    // 鎖定寬度，避免縮放後寬度 100% 重新撐開而改變比例
+    if(!isPhone) dev.style.width=dev.offsetWidth+'px';
+    var tb=document.querySelector('.bot-topbar, body > .topbar'), h=tb?tb.offsetHeight:61;
+    var top=dev.getBoundingClientRect().top+window.scrollY;
+    var availH=window.innerHeight-Math.max(top,h+12)-68-12, availW=document.documentElement.clientWidth-24;
+    var s=Math.min(1, availH/dev.offsetHeight, availW/dev.offsetWidth);
+    if(s<1) dev.style.zoom=s.toFixed(4);
+  }
+  function apply(){
+    document.body.classList.toggle('mb-on', mq.matches);
+    if(!mq.matches) close();
+    renderBar(); fit();
+  }
+  function init(){
+    document.body.appendChild(bar); document.body.appendChild(scrim); document.body.appendChild(sheet);
+    apply();
+    if(mq.addEventListener) mq.addEventListener('change',apply); else mq.addListener(apply);
+    window.addEventListener('resize',function(){ if(mq.matches) fit(); });
+    window.addEventListener('load',function(){ if(mq.matches){ fit(); setTimeout(fit,600); } });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+<!-- 易用性測試面板 -->
+<script id="ux-cfg">
+(function(){
+  window.UXK_CONFIG={proto:'匯率天氣報',app:'#screen',
+    screen:function(){var m=S.mode==='sell'?'賣':'買';var n={home:'我的匯率天氣',manage:'管理幣別',detail:'幣別天氣詳情',alert:'提醒設定',legend:'天氣怎麼算',lock1:'到價通知',lockN:'多幣別到價通知',hits:'到價幣別一覽'}[S.screen]||S.screen;if(S.screen==='detail')n+='（'+S.ccy+'）'+(S.sheet==='buy'?'・換匯':S.sheet==='verify'?'・驗證':S.sheet==='done'?'・完成':'');return m+'｜'+n},
+    reset:function(){document.getElementById('reset').click()},
+    isBack:function(el){return !!el.closest('[aria-label="上一步"],[data-action="close"]')},
+    isReset:function(el){return !!el.closest('#reset')},
+    tasks:[
+      {id:'T1',say:'你下個月要去日本。現在適合換日圓嗎？為什麼？',goal:'在「買外幣」進入日圓天氣詳情，說出「晴天、接近近 30 日低點」',check:function(){return S.mode==='buy'&&S.screen==='detail'&&S.ccy==='JPY'}},
+      {id:'T2',say:'你要換美元現鈔，覺得 32.30 以下才划算。請把美元加入關注，並設定到這個價位時通知你。',goal:'新增美元，開啟買入到價提醒，輸入 32.30 並確定',check:function(){var a=S.alerts.buy.USD;return a.on&&a.type==='rate'&&Math.abs(Number(a.target)-32.3)<1e-9&&S.screen!=='alert'}},
+      {id:'T3',say:'請把首頁的幣別加上澳幣，並把它排到第一位。',goal:'管理幣別新增 AUD，並移到第 1 位',check:function(){return S.watch[0]==='AUD'}},
+      {id:'T4',say:'你手上有一些美元想換回新臺幣，現在是好時機嗎？',goal:'切換到「賣外幣」，進入美元天氣詳情，說出天氣',check:function(){return S.mode==='sell'&&S.screen==='detail'&&S.ccy==='USD'}},
+      {id:'T5',say:'請找出「晴天」代表什麼意思。',goal:'開啟「天氣怎麼算」，說出買外幣時位於 30 日區間最低的 20%',check:function(){return S.screen==='legend'}}
+    ]};
+})();
+</script>
+<style id="ux-kit-style">
+.uxk-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#1f2430;color:#fff;font:700 14px/1 "Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif;box-shadow:0 8px 24px rgba(20,26,38,.28);cursor:pointer}
+.uxk-fab .dot{width:9px;height:9px;border-radius:50%;background:#9aa3b2}
+.uxk-fab.rec .dot{background:#ff4d6d;animation:uxkb 1s infinite}
+@keyframes uxkb{50%{opacity:.25}}
+.uxk{position:fixed;top:12px;right:12px;bottom:12px;width:min(380px,calc(100vw - 24px));z-index:9001;background:#fff;color:#1f2430;border-radius:16px;box-shadow:0 20px 50px rgba(20,26,38,.28);display:flex;flex-direction:column;font:14px/1.55 "Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif;overflow:hidden}
+.uxk[hidden]{display:none}
+.uxk *{box-sizing:border-box}
+.uxk-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #e6e8ec}
+.uxk-h h2{margin:0;font-size:16px;flex:1}
+.uxk-x{width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:20px;color:#6b7280;cursor:pointer}
+.uxk-x:hover{background:#f2f3f5}
+.uxk-b{flex:1;overflow-y:auto;padding:14px 16px;display:grid;gap:14px;align-content:start}
+.uxk-f{padding:12px 16px;border-top:1px solid #e6e8ec;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.uxk label.l{font-size:12px;font-weight:700;color:#6b7280;display:block;margin-bottom:4px}
+.uxk input[type=text],.uxk textarea{width:100%;border:1px solid #d3d7de;border-radius:8px;padding:8px 10px;font:inherit;color:inherit;background:#fff}
+.uxk textarea{min-height:64px;resize:vertical}
+.uxk input:focus,.uxk textarea:focus{outline:none;border-color:#a00039;box-shadow:0 0 0 3px rgba(160,0,57,.14)}
+.uxk-tasks{display:grid;gap:6px}
+.uxk-t{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;text-align:left;border:1.5px solid #e1e4e9;border-radius:10px;background:#fff;padding:9px 10px;cursor:pointer;font:inherit;color:inherit}
+.uxk-t b{font-size:12px;background:#f2f3f5;border-radius:6px;padding:1px 6px}
+.uxk-t span{font-size:13px}
+.uxk-t i{font-style:normal;font-size:11px;font-weight:700;color:#2f7a4c;white-space:nowrap}
+.uxk-t[aria-pressed=true]{border-color:#a00039;background:#fdf1f5}
+.uxk-card{border:1px solid #e6e8ec;border-radius:12px;padding:12px;background:#fafbfc;display:grid;gap:8px}
+.uxk-card .say{font-size:15px;font-weight:700}
+.uxk-card .goal{font-size:12px;color:#6b7280}
+.uxk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-variant-numeric:tabular-nums}
+.uxk-stats div{background:#fff;border:1px solid #e6e8ec;border-radius:8px;padding:6px 8px}
+.uxk-stats dt{font-size:11px;color:#6b7280}.uxk-stats dd{margin:0;font-size:17px;font-weight:800}
+.uxk-path{font-size:12px;color:#4a5160;word-break:break-all}
+.uxk-auto{font-size:12.5px;font-weight:700;color:#9aa3b2}
+.uxk-auto.ok{color:#2f7a4c}
+.uxk-btn{min-height:38px;padding:0 14px;border:1px solid #d3d7de;border-radius:9px;background:#fff;font:700 13.5px/1 inherit;font-family:inherit;color:#1f2430;cursor:pointer}
+.uxk-btn:hover{border-color:#1f2430}
+.uxk-btn.pri{background:#a00039;border-color:#a00039;color:#fff}
+.uxk-btn.pri:hover{background:#82002e}
+.uxk-btn:disabled{opacity:.45;cursor:not-allowed}
+.uxk-row{display:flex;gap:6px;flex-wrap:wrap}
+.uxk-seq{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.uxk-seq button{min-height:36px;border:1px solid #d3d7de;border-radius:8px;background:#fff;font:800 14px/1 inherit;font-family:inherit;cursor:pointer}
+.uxk-seq button[aria-pressed=true]{background:#1f2430;color:#fff;border-color:#1f2430}
+.uxk-seqlab{display:flex;justify-content:space-between;font-size:11px;color:#6b7280}
+.uxk-res button[aria-pressed=true]{background:#1f2430;color:#fff;border-color:#1f2430}
+.uxk-note{font-size:12px;color:#6b7280;margin:0}
+.uxk-count{font-size:12.5px;color:#4a5160;margin-right:auto}
+.uxk-danger{color:#b42318!important;border-color:#f1c4c0!important}
+.uxk :focus-visible{outline:3px solid rgba(160,0,57,.35);outline-offset:2px}
+@media print{.uxk,.uxk-fab{display:none}}
+</style>
+<script id="ux-kit-js">
+(function(){
+  var C=window.UXK_CONFIG; if(!C) return;
+  var KEY='uxk-records', TKEY='uxk-tasks:'+C.proto, PKEY='uxk-pid';
+  function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var custom=ld(TKEY,{});
+  function tasks(){return C.tasks.map(function(t){var c=custom[t.id]||{};return {id:t.id,say:c.say||t.say,goal:c.goal||t.goal,check:t.check,reset:t.reset}})}
+  var st={open:false,cur:0,run:null,edit:false,clearAsk:false};
+  // run: {t0,clicks,backs,resets,path:[],auto:false,ended:false,result:'',seq:0,note:'',secs:0}
+  var fab=document.createElement('button');fab.type='button';fab.className='uxk-fab';fab.setAttribute('aria-expanded','false');fab.innerHTML='<span class="dot"></span>易用性測試';
+  var pn=document.createElement('section');pn.className='uxk';pn.hidden=true;pn.setAttribute('aria-label','易用性測試面板');
+  document.body.appendChild(fab);document.body.appendChild(pn);
+  fab.addEventListener('click',function(){st.open=!st.open;pn.hidden=!st.open;fab.setAttribute('aria-expanded',String(st.open));draw()});
+  function scr(){try{return C.screen()}catch(e){return ''}}
+  function secs(){return st.run?Math.round(((st.run.ended?st.run.tEnd:Date.now())-st.run.t0)/100)/10:0}
+  function start(){
+    var tk=tasks()[st.cur];if(C.reset&&tk.reset!==false){try{C.reset()}catch(e){}}
+    C.flags={};
+    st.run={t0:Date.now(),clicks:0,backs:0,resets:0,path:[scr()],auto:false,ended:false,result:'',seq:0,note:''};
+    fab.classList.add('rec');draw();
+  }
+  function end(){if(!st.run||st.run.ended)return;st.run.ended=true;st.run.tEnd=Date.now();fab.classList.remove('rec');draw()}
+  function save(){
+    var r=st.run,t=tasks()[st.cur],pid=(pn.querySelector('#uxk-pid')||{}).value||ld(PKEY,'');
+    var recs=ld(KEY,[]);
+    recs.push({time:new Date().toLocaleString('zh-TW',{hour12:false}),proto:C.proto,pid:pid,task:t.id,say:t.say,result:r.result,auto:r.auto?'是':'否',secs:Math.round((r.tEnd-r.t0)/1000),clicks:r.clicks,backs:r.backs,resets:r.resets,path:r.path.join(' > '),seq:r.seq||'',note:r.note});
+    sv(KEY,recs);st.run=null;if(st.cur<tasks().length-1)st.cur++;draw();
+  }
+  function csv(){
+    var recs=ld(KEY,[]),H=['時間','原型','受測者','任務','任務內容','結果','自動判定達成','秒數','點擊數','返回次數','重設次數','畫面路徑','難易度(1-7)','備註'];
+    var K=['time','proto','pid','task','say','result','auto','secs','clicks','backs','resets','path','seq','note'];
+    var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    var out='﻿'+H.join(',')+'\n'+recs.map(function(r){return K.map(function(k){return q(r[k])}).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'}));
+    a.download='易用性測試紀錄_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  }
+  function draw(){
+    if(pn.hidden)return;
+    var T=tasks(),t=T[st.cur],r=st.run,recs=ld(KEY,[]),mine=recs.filter(function(x){return x.proto===C.proto});
+    var done={};mine.forEach(function(x){if(x.pid===ld(PKEY,''))done[x.task]=1});
+    var h='<div class="uxk-h"><h2>易用性測試｜'+esc(C.proto)+'</h2><button type="button" class="uxk-x" data-a="close" aria-label="收起面板">×</button></div><div class="uxk-b">';
+    if(st.edit){
+      h+='<p class="uxk-note">修改後只存在這台電腦的瀏覽器。完成條件的自動判定不會因文字修改而改變。</p>'+T.map(function(x){return '<div><label class="l" for="uxk-say-'+x.id+'">'+x.id+' 任務內容</label><textarea id="uxk-say-'+x.id+'" data-say="'+x.id+'">'+esc(x.say)+'</textarea><label class="l" for="uxk-goal-'+x.id+'" style="margin-top:6px">完成條件</label><input type="text" id="uxk-goal-'+x.id+'" data-goal="'+x.id+'" value="'+esc(x.goal)+'"></div>'}).join('');
+      h+='</div><div class="uxk-f"><button type="button" class="uxk-btn" data-a="restore">還原預設</button><span class="uxk-count"></span><button type="button" class="uxk-btn" data-a="editcancel">取消</button><button type="button" class="uxk-btn pri" data-a="editsave">儲存任務</button></div>';
+      pn.innerHTML=h;return;
+    }
+    h+='<div><label class="l" for="uxk-pid">受測者代號</label><input type="text" id="uxk-pid" value="'+esc(ld(PKEY,''))+'" placeholder="例如 P01"'+(r?' disabled':'')+'></div>';
+    h+='<div><label class="l">任務</label><div class="uxk-tasks">'+T.map(function(x,i){return '<button type="button" class="uxk-t" data-task="'+i+'" aria-pressed="'+(i===st.cur)+'"'+(r?' disabled':'')+'><b>'+x.id+'</b><span>'+esc(x.say)+'</span>'+(done[x.id]?'<i>✓ 已測</i>':'<i></i>')+'</button>'}).join('')+'</div></div>';
+    h+='<div class="uxk-card"><div class="say">'+esc(t.say)+'</div><div class="goal">完成條件：'+esc(t.goal)+'</div>';
+    if(!r){h+='<div class="uxk-row"><button type="button" class="uxk-btn pri" data-a="start">開始任務並計時</button></div><p class="uxk-note">'+(t.reset===false?'此任務接續上一題的畫面，不會重設原型。':'開始時會自動重設原型。')+'請先念出任務內容給受測者聽。</p>'}
+    else{
+      h+='<dl class="uxk-stats"><div><dt>秒數</dt><dd id="uxk-secs">'+secs().toFixed(1)+'</dd></div><div><dt>點擊</dt><dd id="uxk-clicks">'+r.clicks+'</dd></div><div><dt>返回／重設</dt><dd id="uxk-backs">'+r.backs+'／'+r.resets+'</dd></div></dl>';
+      h+='<div class="uxk-path" id="uxk-path">畫面：'+esc(r.path.join(' › '))+'</div><div class="uxk-auto'+(r.auto?' ok':'')+'" id="uxk-auto">'+(r.auto?'✓ 已自動判定達成完成條件':'尚未達成完成條件（需口述的任務由主持人判斷）')+'</div>';
+      if(!r.ended){h+='<div class="uxk-row uxk-res"><button type="button" class="uxk-btn pri" data-end="完成">完成</button><button type="button" class="uxk-btn" data-end="協助後完成">需要協助</button><button type="button" class="uxk-btn" data-end="放棄">放棄</button></div>'}
+      else{
+        h+='<div class="uxk-row uxk-res">'+['完成','協助後完成','放棄'].map(function(x){return '<button type="button" class="uxk-btn" data-res="'+x+'" aria-pressed="'+(r.result===x)+'">'+x+'</button>'}).join('')+'</div>';
+        h+='<div><label class="l">這個任務容易嗎？（1 非常困難 – 7 非常容易）</label><div class="uxk-seq" role="group" aria-label="難易度">'+[1,2,3,4,5,6,7].map(function(n){return '<button type="button" data-seq="'+n+'" aria-pressed="'+(r.seq===n)+'">'+n+'</button>'}).join('')+'</div><div class="uxk-seqlab"><span>非常困難</span><span>非常容易</span></div></div>';
+        h+='<div><label class="l" for="uxk-note">觀察備註</label><textarea id="uxk-note" placeholder="卡關的地方、受測者說的話…">'+esc(r.note)+'</textarea></div>';
+        h+='<div class="uxk-row"><button type="button" class="uxk-btn pri" data-a="save"'+(r.seq?'':' disabled')+'>儲存紀錄'+(st.cur<T.length-1?'，下一題':'')+'</button><button type="button" class="uxk-btn" data-a="discard">不儲存</button></div>';
+      }
+    }
+    h+='</div></div><div class="uxk-f"><span class="uxk-count">已存 '+recs.length+' 筆（本頁 '+mine.length+'）</span><button type="button" class="uxk-btn" data-a="edit"'+(r?' disabled':'')+'>編輯任務</button><button type="button" class="uxk-btn" data-a="csv"'+(recs.length?'':' disabled')+'>匯出 CSV</button>'+
+      (st.clearAsk?'<button type="button" class="uxk-btn uxk-danger" data-a="clearyes">確定清除全部</button><button type="button" class="uxk-btn" data-a="clearno">取消</button>':'<button type="button" class="uxk-btn uxk-danger" data-a="clear"'+(recs.length?'':' disabled')+'>清除</button>')+'</div>';
+    pn.innerHTML=h;
+  }
+  pn.addEventListener('input',function(e){
+    if(e.target.id==='uxk-pid')sv(PKEY,e.target.value.trim());
+    if(e.target.id==='uxk-note'&&st.run)st.run.note=e.target.value;
+  });
+  pn.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.disabled)return;var a=b.dataset.a;
+    if(a==='close'){st.open=false;pn.hidden=true;fab.setAttribute('aria-expanded','false');fab.focus();return}
+    if(b.dataset.task){st.cur=Number(b.dataset.task);draw();return}
+    if(a==='start'){start();return}
+    if(b.dataset.end){st.run.result=b.dataset.end;end();return}
+    if(b.dataset.res){st.run.result=b.dataset.res;draw();return}
+    if(b.dataset.seq){st.run.seq=Number(b.dataset.seq);draw();return}
+    if(a==='save'){save();return}
+    if(a==='discard'){st.run=null;fab.classList.remove('rec');draw();return}
+    if(a==='csv'){csv();return}
+    if(a==='clear'){st.clearAsk=true;draw();return}
+    if(a==='clearno'){st.clearAsk=false;draw();return}
+    if(a==='clearyes'){sv(KEY,[]);st.clearAsk=false;draw();return}
+    if(a==='edit'){st.edit=true;draw();return}
+    if(a==='editcancel'){st.edit=false;draw();return}
+    if(a==='restore'){custom={};sv(TKEY,{});st.edit=false;draw();return}
+    if(a==='editsave'){var c={};pn.querySelectorAll('[data-say]').forEach(function(x){var id=x.dataset.say,g=pn.querySelector('[data-goal="'+id+'"]').value.trim(),d=C.tasks.find(function(t){return t.id===id});var o={};if(x.value.trim()&&x.value.trim()!==d.say)o.say=x.value.trim();if(g&&g!==d.goal)o.goal=g;if(o.say||o.goal)c[id]=o});custom=c;sv(TKEY,c);st.edit=false;draw();return}
+  });
+  // 記錄原型操作（含同源 iframe 內的點擊）
+  function onClick(e){
+    var r=st.run;if(!r||r.ended)return;var el=e.target;if(!el||!el.closest)el=el&&el.parentElement;if(!el)return;
+    if(C.isReset&&C.isReset(el)){r.resets++;return}
+    if(el.ownerDocument===document){
+      if(pn.contains(el)||fab.contains(el))return;
+      var root=document.querySelector(C.app);if(!root||!root.contains(el))return;
+    }
+    r.clicks++;
+    if(C.isBack&&C.isBack(el))r.backs++;
+  }
+  function hook(doc){if(!doc||doc.__uxk)return;doc.__uxk=1;doc.addEventListener('click',onClick,true)}
+  hook(document);
+  function hookFrames(){document.querySelectorAll('iframe').forEach(function(f){try{hook(f.contentDocument)}catch(e){}})}
+  hookFrames();
+  setInterval(function(){
+    hookFrames();
+    var r=st.run;if(!r||r.ended)return;
+    var s=scr();if(s&&r.path[r.path.length-1]!==s)r.path.push(s);
+    var t=tasks()[st.cur];if(!r.auto&&t.check){try{if(t.check())r.auto=true}catch(e){}}
+    var q=function(id){return pn.querySelector(id)};
+    if(q('#uxk-secs')){q('#uxk-secs').textContent=secs().toFixed(1);q('#uxk-clicks').textContent=r.clicks;q('#uxk-backs').textContent=r.backs+'／'+r.resets;q('#uxk-path').textContent='畫面：'+r.path.join(' › ');var au=q('#uxk-auto');au.className='uxk-auto'+(r.auto?' ok':'');au.textContent=r.auto?'✓ 已自動判定達成完成條件':'尚未達成完成條件（需口述的任務由主持人判斷）'}
+  },300);
+})();
+</script>
+</body>
+</html>

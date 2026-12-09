@@ -727,7 +727,7 @@ html.pw-locked body{visibility:hidden}
   const PROTOTYPES = {
     'f1-item-1': '旅遊備鈔-佛系旅遊基金.html',
     'f1-item-2': '旅遊備鈔-相對低點預先授權.html',
-    'f1-item-4': '旅遊備鈔-匯率天氣報.html',
+    'f1-item-4': '旅遊備鈔-匯率天氣報_自訂匯率.html',
     'f1-item-7': '旅遊備鈔-BUBIGO快速買賣.html',
     'f1-item-15': '旅遊備鈔-主題式虛擬行李箱帳戶.html',
     'f1-item-18': '旅遊備鈔-階梯式通關獎勵機制.html',
@@ -792,10 +792,10 @@ html.pw-locked body{visibility:hidden}
   const ITEMS = [
     { id: 'f1-item-1', j: 'f1', cat: '暫緩開發', title: '「佛系旅遊基金」智能定投', summary: '輸入預計出發月份與目標金額，系統運算均價，低於均價自動小額扣款買入。', features: ['設定出發月份與目標金額', '低於均價時自動小額買入'], benefit: '不用盯盤也能分批買在相對低點', diff: 3, platforms: ['APP', '網銀'], with: '' },
     { id: 'f1-item-2', j: 'f1', cat: '暫緩開發', title: '相對低點「預先授權」機制', summary: '提前設定「若跌破某匯率自動買入」，系統後台觸發即自動成交，免盯盤。', features: ['自訂觸發匯率與買入金額', '達標後台自動成交並通知'], benefit: '把「等低點」交給系統，不再錯過時機', diff: 3, platforms: ['APP', '網銀'], with: '' },
-    { id: 'f1-item-4', j: 'f1', cat: '第二階段', title: '「匯率天氣報」極簡指標', summary: '以晴雨氣象圖直觀呈現，方便使用者快速掌握匯率趨勢。', features: ['以晴、多雲、雨等 5 種天氣呈現', '一眼比較多種外幣，轉晴時推播提醒'], benefit: '降低換匯判斷門檻，新手也敢下手', diff: 2, platforms: ['APP', '網銀', '官網'], with: '' },
+    { id: 'f1-item-4', j: 'f1', cat: '第二階段', title: '「匯率天氣報」極簡指標', summary: '以晴雨氣象圖直觀呈現，方便使用者快速掌握匯率趨勢。', features: ['以晴、多雲、雨等 5 種天氣呈現匯率位置', '自訂到價匯率，到價即推播提醒'], benefit: '降低換匯判斷門檻，新手也敢下手', diff: 2, platforms: ['APP'], with: '' },
     { id: 'f1-item-7', j: 'f1', cat: '第二階段', title: 'BUBI GO 快速買賣', summary: '匯率大跌發送推播時，長按通知並透過 Face ID 快速登入APP，3 秒內完成結匯交易。', features: ['匯率大跌即時推播', '長按通知以 Face ID 快速登入APP'], benefit: '縮短從看到好匯率到成交的距離，不再錯過好匯率時機', diff: 4, platforms: ['APP'], with: '' },
     { id: 'f1-item-8', j: 'f1', cat: '第二階段', title: '專屬外幣桌面 Widget', summary: '極簡手機桌面小工具，顯示當前匯率與自訂快捷鍵，點擊快速下單，驗證後進入 App 確認交易。', features: ['桌面常駐匯率、走勢與接近低點提示', '自訂快捷金額，Face ID 後接續 App 下單'], benefit: '從桌面快速開啟 App，縮短查價到下單的操作', diff: 3, platforms: ['APP'], with: '' },
-    { id: 'f1-item-15', j: 'f1', cat: '第二階段', title: '主題式虛擬行李箱帳戶', summary: '包裝成「特定旅程行李箱」，買進時呈現投入動畫，增添專屬感與行前儀式感。', features: ['依旅程建立專屬外幣帳戶', '買進時呈現投入動畫'], benefit: '增加行前儀式感，提高持續存外幣意願', diff: 2, platforms: ['APP'], with: '' },
+    { id: 'f1-item-15', j: 'f1', cat: '第二階段', title: '主題式虛擬行李箱帳戶', summary: '包裝成「特定旅程行李箱」，買進時呈現投入動畫，增添專屬感與行前儀式感。', features: ['依旅程建立專屬外幣帳戶', '買進時呈現投入動畫'], benefit: '增加行前儀式感，提高持續存外幣意願', diff: 2, platforms: ['APP', '網銀'], with: '' },
     { id: 'f1-item-18', j: 'f1', cat: '暫緩開發', title: '階梯式通關獎勵機制', summary: '當線上買進累積達里程碑，解鎖實體特權（如貴賓室時數），疊加期待。', features: ['累積買進達里程碑解鎖權益', '提供貴賓室時數等實體特權'], benefit: '以獎勵疊加期待，帶動線上換匯量', diff: 3, platforms: ['APP'], with: '' },
     { id: 'f4-item-1', j: 'f4', cat: '暫緩開發', title: 'App 預約快取條碼', summary: '在路上先選好幣別與面額，產生限時 QR Code，抵達機台直接掃碼。', features: ['在路上預選幣別與面額', '抵達機台掃碼即取鈔'], benefit: '機台前只剩核身，縮短等候時間', diff: 4, platforms: ['APP', 'ATM'], with: '' },
     { id: 'f5-item-5', j: 'f5', cat: '暫緩開發', title: '「碎銀投資」微型無痛理財', summary: '存回的零錢自動免手續費轉投入特定美股零股，包裝成投資驚喜。', features: ['存回零錢免手續費轉投資', '包裝成投資驚喜'], benefit: '把零碎外幣導入理財，深化往來', diff: 4, platforms: ['APP'], with: '' },
