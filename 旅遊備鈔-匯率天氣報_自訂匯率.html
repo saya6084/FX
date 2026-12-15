@@ -399,7 +399,9 @@ html.pw-locked body{visibility:hidden}
   .city .right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
   .city .right b { font-size: 21px; font-weight: 900; letter-spacing: .2px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.15; }
   .city .right span { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .city .bell { font-size: 11px; font-weight: 700; color: var(--accent); }
+  .city .bell { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .city .wxl { font-size: 13px; color: var(--muted); }
+  .city .wxl .bell { display: inline; }
 
   .gauge { display: flex; flex-direction: column; gap: 6px; }
   .gauge-bar { position: relative; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #fbe7b5 0%, #f1f5f9 50%, #cbd5e1 100%); }
@@ -918,8 +920,8 @@ html.pw-locked body{visibility:hidden}
     const note = a.on && a.paused ? '<span class="bell">已到價・提醒已暫停</span>' : gap ? `<span class="bell">${gap}</span>` : a.on ? '<span class="bell">已開提醒</span>' : '';
     return `<button class="city" type="button" data-detail="${c}" data-c="${c}" aria-label="${BASE[c].name}，${l.name}，${fr(c, sideRate(c))}${gap ? '，' + gap : ''}。長按可拖曳排序">
       <span class="ic ${l.cls}">${wx(l.id, 30)}</span>
-      <span class="mid"><strong>${BASE[c].name} ${c}</strong>${note ? `<span>${note}</span>` : ''}${targetOf(c) != null ? rangeBar(c, sideRate(c)) : ''}</span>
-      <span class="right"><b>${fr(c, sideRate(c))}</b><span>${l.name}</span></span>
+      <span class="mid"><strong>${BASE[c].name} ${c}</strong><span class="wxl">${l.name}${note ? `・${note}` : ''}</span>${targetOf(c) != null ? rangeBar(c, sideRate(c)) : ''}</span>
+      <span class="right"><b>${fr(c, sideRate(c))}</b></span>
     </button>`;
   }
   function viewHome() {
