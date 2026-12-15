@@ -137,6 +137,110 @@ html.pw-locked body{visibility:hidden}
   .btn-outline { border: 1.5px solid var(--accent); background: #fff; color: var(--accent); }
   .btn-outline:hover { background: var(--accent-soft); }
   .cta-bar.two { flex-direction: row; }
+  .xf { --ci:#a00039; --ci-deep:#82002e; --ci-tint:#fdf1f5; --ci-line:#f3c9d7; --gold-tint:#fbf4e6; --ink:#1f2430; --ink-2:#4a5160; --ink-3:#737a87; --line:#e4e6ea; --paper:#fff; --ok:#2f7a4c; --ok-tint:#e7f3eb; --err:#b42318;
+    flex: 1; min-height: 0; display: flex; flex-direction: column; background: #f3f4f6; color: var(--ink); }
+  .xf .bar { padding-top: 46px !important; }
+  .xf.sell { --ci:#8a6417; --ci-deep:#6b4c0e; --ci-tint:#fbf3df; --ci-line:#ecd9a8; }
+  .xf.sell .bar { background: linear-gradient(120deg, #6b4c0e, #b08326); }
+  .xf .xest { margin: 4px 0 0; font-size: 14px; color: #333; line-height: 1.6; }
+  .xf .xest b { font-size: 18px; color: var(--ci); }
+  .xf .xest b { margin: 0 2px; }
+  .xf .xest small { display: block; font-size: 12px; color: #777; }
+  .xf .xnote { margin: 0; font-size: 12.5px; color: #777; line-height: 1.6; background: #fff; border: 1px dashed #d6d6d6; border-radius: 10px; padding: 8px 10px; }
+.xf .bar{flex:none;background:linear-gradient(120deg,#9d0b3b,#d22d55);color:#fff;padding:18px 18px 0}
+  .xf .bar-row{display:grid;grid-template-columns:36px 1fr 36px;align-items:center}
+  .xf .bar h2{margin:0;text-align:center;font-size:17px;font-weight:800}
+  .xf .icon-btn{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+  .xf .icon-btn:hover{background:rgba(255,255,255,.14)}
+  .xf .steps{display:flex;justify-content:center;gap:14px;padding:10px 0 12px;margin:0;list-style:none;font-size:12px;color:#f6d5df}
+  .xf .steps li{display:flex;align-items:center;gap:5px}
+  .xf .steps li b{width:17px;height:17px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:10.5px}
+  .xf .steps li.on{color:#fff;font-weight:800}
+  .xf .steps li.on b{background:#fff;color:var(--ci);border-color:#fff}
+  .xf .steps li.done{color:#fff}
+  .xf .steps li.done b{background:rgba(255,255,255,.25);border-color:transparent}
+  .xf .body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 14px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+  .xf .body>*{min-width:0}
+  .xf .foot{flex:none;background:var(--paper);border-top:1px solid var(--line);padding:12px 14px 18px;display:grid;gap:8px}
+  .xf .box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .xf .cta{min-height:50px;border:0;border-radius:12px;background:var(--ci);color:#fff;font-size:16px;font-weight:800;cursor:pointer;width:100%}
+  .xf .cta:hover{background:var(--ci-deep)}
+  .xf .cta:disabled{background:#c8ccd3;cursor:not-allowed}
+  .xf .ghost{min-height:40px;border:0;background:transparent;color:var(--ink-3);font-weight:700;cursor:pointer}
+  .xf .sum{margin:0;display:grid}
+  .xf .sum>div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+  .xf .sum>div:last-child{border:0}
+  .xf .sum dt{color:var(--ink-3);font-size:13.5px}
+  .xf .sum dd{margin:0;min-width:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .xf .sum dd small{display:block;font-weight:500;font-size:11.5px;color:var(--ink-3)}
+  .xf .sum .noedit{width:28px}
+  .xf .sum>div{grid-template-columns:1fr auto;gap:2px 10px}
+  .xf .sum dt{grid-column:1/-1}
+  .xf .sum dd{text-align:left;white-space:normal}
+  .xf .int-hero{display:grid;gap:2px;text-align:center;background:linear-gradient(135deg,var(--ci-tint),var(--gold-tint));border:1px solid var(--ci-line);border-radius:14px;padding:14px}
+  .xf .int-hero span{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .xf .int-hero strong{font-size:30px;font-weight:900;color:var(--ci);font-variant-numeric:tabular-nums;line-height:1.2}
+  .xf .int-hero small{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .xf .done-hero{text-align:center;padding:10px 0 4px}
+  .xf .done-hero .ck{width:58px;height:58px;border-radius:50%;background:var(--ok-tint);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px;font-size:28px;font-weight:900}
+  .xf .done-hero h3{margin:0;font-size:22px}
+  .xf .done-hero p{margin:4px 0 0;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .xf .btn2{min-height:46px;border:1.5px solid var(--ci);border-radius:12px;background:var(--paper);color:var(--ci);font-weight:800;cursor:pointer;width:100%}
+  .xf .btn2[aria-pressed="true"]{background:var(--ok-tint);border-color:var(--ok);color:var(--ok)}
+  .xf .cta.two{display:grid;gap:1px;line-height:1.25}
+  .xf .cta.two small{font-size:11.5px;font-weight:600;opacity:.92}
+  .xf .nsec{display:grid;gap:10px}
+  .xf .nsh{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 0;font:inherit;font-size:18px;color:var(--ink);cursor:pointer;text-align:left}
+  .xf .nico{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#9ca3af;color:#fff;font-size:18px;font-weight:700;line-height:1}
+  .xf .nsl{margin:0;padding-left:22px;display:grid;gap:4px;font-size:14px;line-height:1.6;color:var(--ink);list-style:none}
+  .xf .nsl li{position:relative;overflow-wrap:anywhere}
+  .xf .nsl li:before{content:"";position:absolute;left:-20px;top:.55em;width:9px;height:9px;border-radius:50%;background:#1f2328}
+  .xf .nsl b{font-weight:800}
+  .xf .ap{background:#f2f2f2;gap:6px;padding-top:16px}
+  .xf .af{display:grid;gap:8px;margin-bottom:10px}
+  .xf .af>label{font-size:15px;font-weight:700;color:#333}
+  .xf .asel{position:relative;color:var(--ci)}
+  .xf .asel select{appearance:none;-webkit-appearance:none;width:100%;height:46px;border:1px solid #d6d6d6;border-radius:10px;background:#fff;padding:0 40px 0 14px;font:inherit;font-size:16px;color:#222}
+  .xf .asel svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .xf .abal{margin:0;font-size:14px;color:#777;display:flex;align-items:center;gap:6px}
+  .xf .ai{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ci);color:#fff;font-size:11px;font-weight:900;font-style:normal}
+  .xf .ainp{display:flex;height:46px;border:1px solid #d6d6d6;border-radius:10px;background:#fff;overflow:hidden}
+  .xf .ainp input{flex:1;min-width:0;border:0;padding:0 14px;font:inherit;font-size:16px;color:#222;outline:none}
+  .xf .ainp span{flex:none;width:54px;display:grid;place-items:center;background:#f0f0f0;border-left:1px solid #d6d6d6;color:#555}
+  .xf .ainp:focus-within{border-color:var(--ci)}
+  .xf .ainp.bad{border-color:var(--err)}
+  .xf .aerr{margin:0;font-size:13px;color:var(--err);font-weight:700;grid-column:1/-1}
+  .xf .abtns{display:flex;gap:8px;flex-wrap:wrap}
+  .xf .agb{border:0;border-radius:8px;background:#7c919e;color:#fff;font:inherit;font-size:14.5px;font-weight:700;padding:9px 14px;cursor:pointer}
+  .xf .agb:hover{background:#6e8390}
+  .xf .afoot{background:#fff}
+  .xf .afoot.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .xf .adark,.xf .agray{min-height:48px;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;width:100%}
+  .xf .adark{background:#3d3d3d;color:#fff}
+  .xf .adark:hover{background:#2b2b2b}
+  .xf .agray{background:#e6e6e6;color:#222}
+  .xf .atab{background:#fff;border:1px solid #ddd}
+  .xf .arow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:11px 12px;border-bottom:1px solid #ddd;font-size:14px;align-items:start}
+  .xf .arow:last-child{border-bottom:0}
+  .xf .ak{color:#777;font-weight:700;white-space:nowrap}
+  .xf .av{text-align:right;color:#222;line-height:1.5}
+  .xf .alnk{color:#222;text-decoration:underline}
+  .xf .aflab{font-size:15px;font-weight:700;color:#333}
+  .xf .aro{height:46px;display:flex;align-items:center;border:1px solid #e3e3e3;border-radius:10px;background:#f4f4f4;padding:0 14px;font-size:16px;color:#222}
+  .xf .arohint{margin:-2px 0 0;font-size:12.5px;color:#777;line-height:1.5}
+  .xf .acd{display:flex;align-items:center;justify-content:center;gap:8px;padding:24px 14px;font-size:16px;color:#333;line-height:1.5;text-align:left}
+  .xf .acd svg{flex:none;color:#555}
+  .xf .acd b{font-size:30px;font-weight:500;color:var(--ci);font-variant-numeric:tabular-nums;margin:0 4px;vertical-align:-3px;display:inline-block;min-width:1.2em;text-align:center}
+  .xf .acdm{width:100%;max-width:320px;background:#fff;border-radius:16px;padding:22px 20px 18px;text-align:center}
+  .xf .acdm h3{margin:0 0 8px;font-size:18px;color:#222}
+  .xf .acdm p{margin:0 0 16px;font-size:14.5px;color:#555;line-height:1.6}
+  .xf .acdm .adark{width:100%;min-height:46px;border:0;border-radius:10px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+  .xf .apick-scrim{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:24px}
+  .xf .box.bad{border-color:var(--err);box-shadow:0 0 0 3px rgba(180,35,24,.1)}
+  .xf .cta[aria-disabled="true"]{background:#c8ccd3;cursor:pointer}
+  .xf .cta[aria-disabled="true"]:hover{background:#bcc1c9}
+  .xf .bar{padding-top:40px}
+
   .lg-lead { margin: 0; font-size: 15px; line-height: 1.7; color: var(--text); }
   .legend-list.compact li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
   .legend-list.compact li .ic { width: 36px; height: 36px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; }
@@ -614,7 +718,9 @@ html.pw-locked body{visibility:hidden}
     { id: 'home', title: '我的匯率天氣', desc: '切換買／賣外幣，長按卡片可拖曳排序' },
     { id: 'manage', title: '管理幣別', desc: '新增、移除，拖曳調整順序' },
     { id: 'detail', title: '幣別天氣詳情', desc: '近 30 日區間與 7 日天氣' },
-    { id: 'buy', title: '直接換匯', desc: '從天氣頁快速買入或賣出' },
+    { id: 'xfill', title: '換匯：填寫資料', desc: '帳戶、幣別與金額' },
+    { id: 'xconf', title: '換匯：確認送出', desc: '確認明細，60 秒內送出' },
+    { id: 'xdone', title: '換匯完成', desc: '查看交易結果' },
     { id: 'alert', title: '提醒設定', desc: '打開幣別前先設定到價價格' },
     { id: 'lock1', title: '到價通知', desc: '單一幣別到價，鎖定畫面推播' },
     { id: 'lockN', title: '多幣別同時到價', desc: '合併成一則通知' },
@@ -852,7 +958,7 @@ html.pw-locked body{visibility:hidden}
       </div>`;
   }
 
-  const VIEWS = { home: viewHome, manage: viewManage, detail: viewDetail, alert: viewAlert, legend: viewLegend, lock1: viewLock, lockN: viewLock, hits: viewHits };
+  const VIEWS = { home: viewHome, manage: viewManage, detail: viewDetail, alert: viewAlert, legend: viewLegend, lock1: viewLock, lockN: viewLock, hits: viewHits, xfill: viewXFill, xconf: viewXConf, xdone: viewXDone };
 
   function targetSheet() {
     const k = S.tk, b = BASE[k], g = rng(k), t = Number(S.tv), ok = t > 0, prev = ok ? lvl(k, t, false) : null, bad = S.terr && !ok;
@@ -873,34 +979,17 @@ html.pw-locked body{visibility:hidden}
   function sheetHTML() {
     if (!S.sheet) return '';
     if (S.sheet === 'target') return targetSheet();
-    const k = S.ccy, b = BASE[k], r = sideRate(k), L = lvl(k);
-    if (S.sheet === 'buy') return `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="${verb()}${b.name}">
-      <span class="grab"></span>
-      <div style="display:flex;align-items:center;gap:12px"><span class="big-ic ${L.cls}" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center">${wx(L.id, 28)}</span>
-        <div><span class="fine">今天${b.name}：${L.name}・${tagOf(L, k)}</span><h3>${isSell() ? '賣出' : '買入'}${b.name}</h3></div></div>
-      <div class="opts three" role="group" aria-label="${isSell() ? '賣出' : '買入'}金額">${b.presets.map(p => `<button class="opt" type="button" data-amt="${p}" aria-pressed="${S.amount === p}">${b.sym}${fmt(p)}</button>`).join('')}</div>
-      <div class="summary">
-        <div class="row"><span>參考匯率（${rateName()}）</span><strong>${fr(k, r)}</strong></div>
-        <div class="row"><span>${isSell() ? '預估入帳' : '預估扣款'}</span><strong>NT$${fmt(S.amount * r)}</strong></div>
-        <div class="row"><span>${isSell() ? '轉出帳戶' : '扣款帳戶'}</span><strong>${isSell() ? '外幣綜存' : '台幣活存'} •• [末四碼]</strong></div>
-      </div>
-      <button class="btn btn-primary" type="button" data-action="buy">${svg('face', 22)}以 Face ID 驗證並${isSell() ? '賣出' : '買入'}</button>
-      <button class="btn btn-ghost" type="button" data-action="close">取消</button></div></div>`;
-    if (S.sheet === 'verify') return `<div class="sheet-wrap"><div class="sheet verify" role="status" aria-live="polite"><span class="face">${svg('face', 72, 1.6)}</span><h3>Face ID 驗證中…</h3></div></div>`;
-    if (S.sheet === 'done') return `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="交易成功" style="padding-top:32px">
-      <span class="done-ic">${svg('check', 36, 3)}</span><h3 class="center">已${isSell() ? '賣出' : '買入'} ${b.sym}${fmt(S.amount)}</h3>
-      <span class="fine center" style="font-size:14px">成交匯率 ${fr(k, r)}・${isSell() ? '入帳' : '扣款'} NT$${fmt(S.amount * r)}</span>
-      <button class="btn btn-primary" type="button" data-action="close">完成</button></div></div>`;
     return '';
   }
   const pushHTML = () => S.push ? `<button class="push" type="button" data-action="push" aria-label="推播通知：${S.push.title}"><span class="app-ic">${wx('sunny', 20, 2)}</span><span class="p-txt"><strong>${S.push.title}</strong><span>${S.push.body}</span></span><span class="p-time">現在</span></button>` : '';
 
   const screenEl = document.getElementById('screen');
-  function current() { return S.sheet && S.sheet !== 'target' ? 'buy' : S.screen; }
+  function current() { return S.screen; }
   function render(keep, focusSel) {
     const ct = screenEl.querySelector('.content'), top = keep && ct ? ct.scrollTop : 0;
     if (S.screen !== 'detail' && !S.sheet && S.rt !== 'cash') setRt('cash');   // 即期只在詳情頁臨時查看，其他畫面固定看現鈔
     screenEl.classList.toggle('m-sell', isSell());
+    setTimeout(xcdSync, 0);
     screenEl.innerHTML = VIEWS[S.screen]() + sheetHTML() + pushHTML() + '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
     const nc = screenEl.querySelector('.content'); if (nc) nc.scrollTop = top;
     if (focusSel) { const f = screenEl.querySelector(focusSel); if (f) { f.focus({ preventScroll: true }); if (f.setSelectionRange && f.value != null) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (e) {} } } }
@@ -951,6 +1040,99 @@ html.pw-locked body{visibility:hidden}
     S.screen = ks.length > 1 ? 'lockN' : 'lock1'; S.sheet = null; S.push = null; render();
   }
   const lockDate = () => { const d = new Date(2026, 9, 27 + S.day); return `${d.getMonth() + 1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]}`; };
+  const XNOTES = ['請注意：未持有中華民國國民身分證、臺灣地區相關居留證或外僑居留證者，依規定不得進行網路銀行(含行動銀行)各項外匯交易。',
+    '依主管機關規定：每人每日新臺幣結購人民幣存入外匯存款限額係與其他在臨櫃及網路交易之外匯存款提領外幣兌換為人民幣存款（異幣換匯）及以新臺幣結購人民幣辦理匯出匯款合併計算，且不得逾人民幣二萬元。(非營業時間『16:30至23:00』內交易併計入『次一營業日』限額。)(含行動銀行)',
+    '行動銀行僅提供每日累積未達等值新臺幣50萬元之結匯交易。',
+    '本交易額度與「新臺幣存款結購外匯存款(買外幣)」併計，限「本行營業日」首次一般匯率掛牌後之營業時間(至本行系統時間15點30分) 及非營業時間『16:30至23:00』內交易，如因遇颱風或其他事由以致台北市停止上班時，將暫停當日累計(含單筆)達新臺幣50萬元（含）以上之結匯交易。(非營業時間『16:30至23:00』結匯服務之每筆或累積結匯交易金額限制為未達等值新臺幣50萬元，且結匯金額併計入『次一營業日』之央行申報累積結匯金額。)',
+    '營業時間掛牌匯率依照本行營業時間牌告匯率，非營業時間掛牌匯率依照本行非營業時間牌告匯率。',
+    '限本人之帳戶間互轉。',
+    '匯率優惠詳『臺灣銀行電子銀行業務各項費用收費標準一覽表暨年度相關優惠方案』',
+    '本行財富管理貴賓匯率另有優惠，詳本行全球資訊網–臺銀財富管理–最新優惠方案(https://www.bot.com.tw/tw/personal-banking/wealth-management/VIP-customer-service/latest-offers)',
+    '<b>當交易匯率出現異常或波動過大時，本行(含行動銀行)有權暫時停止網路交易</b>，如有急需，請洽分行辦理。',
+    '本行(含行動銀行)所提供網路外匯交易於<b>非營業時間(16:30至23:00)對各幣別設有淨部位買賣限額，當日交易量達此限額時，本行(含行動銀行)有權暫時停止網路交易</b>，後續上網之客戶將無法進行(含行動銀行)網路外匯結匯。若客戶後續仍有外匯交易或較大金額交易需求，歡迎於營業日中辦理。',
+    '『臺灣銀行數位存款帳戶優惠方案』',
+    '如因不可抗力事由或其他原因(包括但不限於斷電、斷線、電信壅塞、網路傳輸干擾、電腦系統故障或第三人破壞等)，致無法於網路銀行(含行動銀行)完成交易者，請至臨櫃辦理(外匯活期存款轉定期存款、外匯定存中途解約請至原存款行辦理、結購結售可至各分行辦理)。',
+    '本行實行併計同一客戶同一日於臨櫃（全行）及網路銀行（含e企合成網、行動銀行）辦理外匯結匯交易金額，當客戶於網路銀行(含行動銀行)辦理結匯交易時，如併計臨櫃未申報之結匯交易金額達等值新臺幣50萬元(結購與結售之結匯金額分別計算)，將禁止網路銀行(含行動銀行)結匯交易，待客戶至臨櫃完成申報臨櫃結匯交易後，可續於網路銀行(含行動銀行)辦理結匯交易。',
+    '轉存定期存款最低存額資料。',
+    '於非營業時間辦理之台、外幣活期存款轉定期存款以下一營業日為帳務日(開單日)，交易發生為起息日(利率基準日)，並以交易時之本行中心利率為定存利率。可在網路銀行的「外匯帳戶服務/定期存款明細查詢」，點選「定存帳號」查詢存單明細資料。',
+    '定期性存款到期續存時，由本行依存戶開戶時之指示以原定期存款金額或本利和金額，按原存款期間，依原存款到期日牌告利率，採固定利率逕轉存定期存款自動展期續存。'].slice(0, 4);
+
+  const XACCTS = [{ no: '004-123456789012', bal: 1280000 }, { no: '004-987654321098', bal: 86500 }];
+  const XFX = '004-6688-1024-55';
+  const XFXBAL = { JPY: 380000, USD: 2600, EUR: 900, AUD: 1200, GBP: 300, HKD: 5000, CNY: 3000, THB: 20000 };
+  const CHEVD = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
+  const xmask = n => { const d = n.replace(/\D/g, ''); return d.slice(0, 3) + '-****' + d.slice(-4); };
+  // 換匯存入外匯綜合存款帳戶，適用即期匯率＋優惠
+  const xspot = k => +(S.rates[k] - offOf(k, MODE(), 'spot')).toFixed(BASE[k].dec);
+  const xpref = k => +(xspot(k) + (isSell() ? 1 : -1) * BASE[k].spread * 0.15).toFixed(BASE[k].dec);
+  const xtwd = () => Math.round(S.x.amt * xpref(S.x.k));
+  function xerr() {
+    const a = S.x.amt, k = S.x.k;
+    if (!(a > 0)) return `請輸入${isSell() ? '賣出' : '買入'}外幣金額`;
+    if (isSell() && a > XFXBAL[k]) return `超過外匯綜合存款${BASE[k].name}餘額 ${fmt(XFXBAL[k])}`;
+    if (!isSell() && xtwd() > XACCTS[S.x.acct].bal) return '超過新臺幣轉出帳戶餘額';
+    if (xtwd() >= 500000) return '行動銀行僅提供每日累積未達等值新臺幣 50 萬元之結匯交易';
+    return '';
+  }
+  function startFx(k) {
+    S.ccy = k; S.x = { k, amt: BASE[k].presets[1], acct: 0, err: false, nsecC: true, cd: 60, cdOut: false, no: '', back: S.screen === 'hits' ? 'hits' : 'detail' };
+    S.screen = 'xfill'; S.sheet = null; S.push = null; render();
+  }
+  function xbar(title, step) {
+    const st = ['填寫資料', '確認送出'];
+    const steps = step ? `<ol class="steps">${st.map((t, i) => `<li class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}"${i + 1 === step ? ' aria-current="step"' : ''}><b>${i + 1 < step ? '✓' : i + 1}</b>${t}</li>`).join('')}</ol>` : '<div style="height:12px"></div>';
+    const back = step === 1 ? S.x.back : step === 2 ? 'xfill' : null;
+    return `<div class="bar"><div class="bar-row">${back ? `<button type="button" class="icon-btn" data-xgo="${back}" aria-label="上一步">‹</button>` : '<span></span>'}<h2>${title}</h2><span></span></div>${steps}</div>`;
+  }
+  function viewXFill() {
+    const x = S.x, k = x.k, b = BASE[k], e = xerr(), bad = x.err && e, sell = isSell();
+    const twdSel = `<div class="asel"><select id="xAcct" data-xacct>${XACCTS.map((a, i) => `<option value="${i}"${x.acct === i ? ' selected' : ''}>${xmask(a.no)}</option>`).join('')}</select>${CHEVD}</div>`;
+    const fxSel = `<div class="asel"><select id="xFx"><option>${xmask(XFX)}</option></select>${CHEVD}</div>`;
+    return `<div class="xf${sell ? ' sell' : ''}">` + xbar(`${sell ? '賣出' : '買入'}${b.name}`, 1) + `
+      <div class="body ap">
+        ${sell ? `<div class="af"><label for="xFx">外匯綜合存款帳戶</label>${fxSel}<p class="abal">${b.name}餘額： ${fmt(XFXBAL[k])}</p></div>
+        <div class="af"><label for="xAcct">新臺幣存入帳戶</label>${twdSel}</div>` : `<div class="af"><label for="xAcct">新臺幣轉出帳戶</label>${twdSel}<p class="abal">帳戶餘額： ${fmt(XACCTS[x.acct].bal)} <span class="ai" aria-hidden="true">i</span></p></div>
+        <div class="af"><label for="xFx">外匯綜合存款帳戶</label>${fxSel}</div>`}
+        <div class="af"><span class="aflab" id="xCcyL">${sell ? '賣出' : '買入'}幣別</span><div class="aro" role="textbox" aria-readonly="true" aria-labelledby="xCcyL" aria-describedby="xCcyH">${k}-${b.name}</div>
+          <p class="arohint" id="xCcyH">依匯率天氣報所選幣別帶入；如需變更，請返回上一步重新選擇。</p></div>
+        <div class="af"><label for="xAmt">${sell ? '賣出' : '買入'}外幣金額</label><div class="ainp${bad ? ' bad' : ''}"><input id="xAmt" inputmode="numeric" autocomplete="off" data-xamt="1" value="${x.amt || ''}"${bad ? ' aria-invalid="true" aria-describedby="xAmtE"' : ''}><span>${k}</span></div>
+          ${bad ? `<p class="aerr" id="xAmtE" role="alert">${e}</p>` : ''}
+          <div class="abtns">${b.presets.map(v => `<button type="button" class="agb" data-xq="${v}">${b.sym}${fmt(v)}</button>`).join('')}</div>
+          <p class="xest">約${sell ? '可得' : '需'}新臺幣 <b>${fmt(xtwd())}</b> 元<small>依目前優惠匯率 ${fr(k, xpref(k))} 試算，實際以交易時匯率為準</small></p></div>
+        <p class="xnote">換匯款項${sell ? '由' : '存入'}外匯綜合存款帳戶${sell ? '轉出' : ''}，適用即期匯率；需要外幣現鈔請至臨櫃提領。</p>
+        <section class="nsec"><button type="button" class="nsh" data-xnsec aria-expanded="${!x.nsecC}" aria-controls="xnsl"><span class="nico" aria-hidden="true">${x.nsecC ? '+' : '−'}</span>注意事項</button>${x.nsecC ? '' : `<ul class="nsl" id="xnsl">${XNOTES.map(n => `<li>${n}</li>`).join('')}</ul>`}</section>
+      </div>
+      <div class="foot afoot"><button type="button" class="adark" data-action="x-next">下一步</button></div></div>`;
+  }
+  function viewXConf() {
+    const x = S.x, k = x.k, b = BASE[k], sell = isSell(), tr = (a, v) => `<div class="arow"><span class="ak">${a}：</span><span class="av">${v}</span></div>`;
+    const rows = sell ? [['外匯綜合存款帳戶', xmask(XFX)], ['新臺幣存入帳戶', xmask(XACCTS[x.acct].no)], ['賣出外幣金額', `${b.name} ${fmt(x.amt)}`], ['優惠匯率', `${fr(k, xpref(k))} (即期買入匯率：${fr(k, xspot(k))})`], ['新臺幣存入金額', `新臺幣 ${fmt(xtwd())} 元`]]
+      : [['新臺幣轉出帳戶', xmask(XACCTS[x.acct].no)], ['外匯綜合存款帳戶', xmask(XFX)], ['新臺幣轉出金額', `新臺幣 ${fmt(xtwd())} 元`], ['優惠匯率', `${fr(k, xpref(k))} (即期賣出匯率：${fr(k, xspot(k))})`], ['買入外幣金額', `${b.name} ${fmt(x.amt)}`]];
+    return `<div class="xf${sell ? ' sell' : ''}">` + xbar(`${sell ? '賣出' : '買入'}${b.name}`, 2) + `
+      <div class="body ap"><div class="atab">${rows.map(r => tr(r[0], r[1])).join('')}
+        <div class="acd" role="timer" aria-live="off"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>請於 <b id="xcdN">${x.cd}</b> 秒之內完成交易，否則交易將取消！</span></div>
+      </div></div>
+      ${x.cdOut ? `<div class="apick-scrim"><div class="acdm" role="alertdialog" aria-modal="true" aria-labelledby="xcdT" aria-describedby="xcdD"><h3 id="xcdT">交易已逾時</h3><p id="xcdD">您未於 60 秒內完成交易，本次交易已取消，請重新確認資料後再送出。</p><button type="button" class="adark" data-action="x-cdok">確定</button></div></div>` : ''}
+      <div class="foot afoot two"><button type="button" class="agray" data-xgo="xfill">取消</button><button type="button" class="adark" data-action="x-submit">確認送出</button></div></div>`;
+  }
+  function viewXDone() {
+    const x = S.x, k = x.k, b = BASE[k], sell = isSell(), q = (a, v) => `<div><dt>${a}</dt><dd>${v}</dd></div>`;
+    return `<div class="xf${sell ? ' sell' : ''}">` + xbar('交易完成', 0) + `
+      <div class="body">
+        <div class="done-hero"><div class="ck" aria-hidden="true">✓</div><h3>換匯成功</h3><p>交易序號 ${x.no}</p></div>
+        <div class="int-hero"><span>已${sell ? '賣出' : '買入'}${b.name}</span><strong>${k} ${fmt(x.amt)}</strong><small>${sell ? '存入' : '扣款'}新臺幣 ${fmt(xtwd())} 元</small></div>
+        <div class="box"><dl class="sum">${q(sell ? '新臺幣存入金額' : '新臺幣扣款金額', 'TWD ' + fmt(xtwd()))}${q('成交匯率', fr(k, xpref(k)))}${q(sell ? '賣出外幣金額' : '買入外幣金額', k + ' ' + fmt(x.amt))}${q(sell ? '新臺幣存入帳戶' : '新臺幣轉出帳戶', xmask(XACCTS[x.acct].no))}${q('外匯綜合存款帳戶', xmask(XFX))}${q('交易時間', lockDate() + ' 09:02')}</dl></div>
+      </div>
+      <div class="foot"><button type="button" class="cta" data-xgo="detail">回到${b.name}匯率天氣</button><button type="button" class="ghost" data-xgo="home">回到首頁</button></div></div>`;
+  }
+  let xcdT = null;
+  function xcdSync() {
+    if (S.screen === 'xconf' && !S.x.cdOut) {
+      if (!xcdT) xcdT = setInterval(() => { if (S.screen !== 'xconf') { clearInterval(xcdT); xcdT = null; return; }
+        S.x.cd--; const n = document.getElementById('xcdN'); if (n) n.textContent = S.x.cd;
+        if (S.x.cd <= 0) { clearInterval(xcdT); xcdT = null; S.x.cdOut = true; render(true, '[data-action="x-cdok"]'); } }, 1000);
+    } else if (xcdT) { clearInterval(xcdT); xcdT = null; }
+  }
   function viewLock() {
     const H = S.hits, multi = H.length > 1, h = H[0];
     const head = `<span class="lk-hd"><span class="lk-app">${wx('sunny', 14, 2.4)}</span><b>匯率天氣報</b><span>現在</span></span>`;
@@ -992,7 +1174,10 @@ html.pw-locked body{visibility:hidden}
     if (d.jump) {
       clearTimeout(verifyTimer);
       if (!S.mode) S.mode = 'buy';
-      if (d.jump === 'buy') { S.screen = 'detail'; S.amount = BASE[S.ccy].presets[1]; S.sheet = 'buy'; }
+      if (d.jump === 'xfill' || d.jump === 'xconf' || d.jump === 'xdone') { const k = S.watch.indexOf(S.ccy) > -1 ? S.ccy : S.watch[0]; S.screen = 'detail'; startFx(k);
+        if (d.jump !== 'xfill') { S.x.cd = 60; S.x.cdOut = false; S.screen = 'xconf'; }
+        if (d.jump === 'xdone') { S.x.no = 'FXTD-' + Date.now().toString().slice(-9); S.screen = 'xdone'; }
+        render(); return; }
       else if (d.jump === 'lock1') { demoHits(1); return; }
       else if (d.jump === 'lockN' || (d.jump === 'hits' && S.hits.length < 2)) { demoHits(3); if (d.jump === 'hits') { S.screen = 'hits'; render(); } return; }
       else { if (d.jump === 'alert' || d.jump === 'legend') S.back = 'home'; if (d.jump === 'alert') { S.draft = null; S.open = null; S.err = null; } S.screen = d.jump; S.sheet = null; }
@@ -1005,7 +1190,10 @@ html.pw-locked body{visibility:hidden}
     if (d.dresume) { const a = S.alerts[MODE()][d.dresume]; a.paused = false; a.hitDay = null; render(true, `[data-tset="${d.dresume}"]`); toast('已重新開啟到價提醒'); return; }
     if (d.editalert) { S.back = 'detail'; S.screen = 'alert'; S.draft = null; S.open = d.editalert; S.err = null; const a = S.alerts[MODE()][d.editalert]; render(); if (!a.on) { S.draft[d.editalert].on = true; render(true, `[data-target="${d.editalert}"]`); } return; }
     if (d.aon) { const a = S.draft[d.aon]; if (!a.on) { openTarget(d.aon, 'alert'); return; } a.on = false; render(true, `[data-aon="${d.aon}"]`); return; }
-    if (d.hitbuy) { S.ccy = d.hitbuy; S.amount = BASE[d.hitbuy].presets[1]; S.sheet = 'buy'; render(true); return; }
+    if (d.hitbuy) { startFx(d.hitbuy); return; }
+    if (d.xgo) { if (d.xgo === 'detail') { S.screen = 'detail'; } else S.screen = d.xgo; if (d.xgo === 'xfill') S.x.cdOut = false; render(); return; }
+    if (d.xq) { S.x.amt = Number(d.xq); render(true, `[data-xq="${d.xq}"]`); return; }
+    if (b.hasAttribute('data-xnsec')) { S.x.nsecC = !S.x.nsecC; render(true, '[data-xnsec]'); return; }
     if (d.tset) { openTarget(d.tset, d.ctx || 'detail'); return; }
     if (d.tq) { S.tv = d.tq; S.terr = false; render(true, '#ts-in'); return; }
     if (d.aresume) { const a = S.draft[d.aresume]; a.paused = false; a.hitDay = null; render(true, `[data-target="${d.aresume}"]`); toast('已重新開啟，記得按「儲存提醒設定」'); return; }
@@ -1025,11 +1213,13 @@ html.pw-locked body{visibility:hidden}
       }
       case 'demo-hit1': demoHits(1); break;
       case 'demo-hitN': demoHits(3); break;
-      case 'open-hit': { const k = d.k; S.ccy = k; S.screen = 'detail'; S.amount = BASE[k].presets[1]; S.sheet = 'buy'; render(); break; }
+      case 'open-hit': startFx(d.k); break;
+      case 'x-next': if (xerr()) { S.x.err = true; render(true, '#xAmt'); break; } S.x.err = false; S.x.cd = 60; S.x.cdOut = false; S.screen = 'xconf'; render(); break;
+      case 'x-submit': S.x.no = 'FXTD-2026' + String(Date.now()).slice(-8); S.lastBuy = { k: S.x.k, amt: S.x.amt }; S.screen = 'xdone'; render(); toast(`已${isSell() ? '賣出' : '買入'}${BASE[S.x.k].name}`); break;
+      case 'x-cdok': S.x.cdOut = false; S.screen = 'xfill'; render(); break;
       case 'open-hits': S.screen = 'hits'; S.sheet = null; render(); break;
       case 'next-day': nextDay(); break;
-      case 'open-buy': S.amount = BASE[S.ccy].presets[1]; S.sheet = 'buy'; render(true); break;
-      case 'buy': S.sheet = 'verify'; render(true); clearTimeout(verifyTimer); verifyTimer = setTimeout(() => { S.sheet = 'done'; render(true); }, 1300); break;
+      case 'open-buy': startFx(S.ccy); break;
       case 'close': S.sheet = null; render(true); break;
       case 'save-alert': {
         const bad = S.watch.find(k => S.draft[k].on && !numOk(S.draft[k].target));
@@ -1040,12 +1230,14 @@ html.pw-locked body{visibility:hidden}
         S.draft = null; S.open = null; S.err = null; S.screen = S.back || 'home'; render();
         toast(n ? `已儲存，${n} 種幣別開啟${isSell() ? '賣出' : '買入'}提醒` : '已儲存，目前未開啟任何提醒'); break;
       }
-      case 'push': { const k = S.push.ccy; S.push = null; if (!k) { S.screen = 'hits'; S.sheet = null; render(); break; } S.ccy = k; S.screen = 'detail'; S.amount = BASE[k].presets[1]; S.sheet = 'buy'; render(); break; }
+      case 'push': { const k = S.push.ccy; S.push = null; if (!k) { S.screen = 'hits'; S.sheet = null; render(); break; } startFx(k); break; }
     }
   });
+  document.addEventListener('change', e => { const t = e.target; if (screenEl.contains(t) && t.dataset.xacct != null) { S.x.acct = Number(t.value); render(true, '#xAcct'); } });
   document.addEventListener('input', e => {
     const t = e.target; if (!screenEl.contains(t)) return;
     const clean = v => v.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1').slice(0, 10);
+    if (t.dataset.xamt) { S.x.amt = Number(t.value.replace(/[^\d]/g, '').slice(0, 9)) || 0; if (!xerr()) S.x.err = false; render(true, '#xAmt'); return; }
     if (t.dataset.tv) { S.tv = clean(t.value); if (numOk(S.tv)) S.terr = false; render(true, '#ts-in'); return; }
     if (t.dataset.probe) { S.probe[t.dataset.probe + MODE()] = clean(t.value); render(true, `[data-probe="${t.dataset.probe}"]`); return; }
     if (t.dataset.target) { S.draft[t.dataset.target].target = clean(t.value); if (S.err === t.dataset.target && numOk(S.draft[S.err].target)) S.err = null; render(true, `[data-target="${t.dataset.target}"]`); return; }
@@ -1114,7 +1306,7 @@ html.pw-locked body{visibility:hidden}
     e.preventDefault(); const c = h.dataset.drag, to = S.watch.indexOf(c) + (e.key === 'ArrowUp' ? -1 : 1);
     if (moveWatch(c, to)) { render(true, `[data-drag="${c}"]`); toast(`${BASE[c].name}移到第 ${to + 1} 位`); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet === 'buy' || S.sheet === 'done' || S.sheet === 'target')) { S.sheet = null; render(true); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet === 'target') { S.sheet = null; render(true); } });
   document.getElementById('reset').addEventListener('click', () => { clearTimeout(pushTimer); clearTimeout(verifyTimer); S = fresh(); render(); });
   render();
 </script>
@@ -1307,7 +1499,7 @@ html.pw-locked body{visibility:hidden}
 <script id="ux-cfg">
 (function(){
   window.UXK_CONFIG={proto:'匯率天氣報',app:'#screen',
-    screen:function(){var m=S.mode==='sell'?'賣':'買';var n={home:'我的匯率天氣',manage:'管理幣別',detail:'幣別天氣詳情',alert:'提醒設定',legend:'天氣怎麼算',lock1:'到價通知',lockN:'多幣別到價通知',hits:'到價幣別一覽'}[S.screen]||S.screen;if(S.screen==='detail')n+='（'+S.ccy+'）'+(S.sheet==='buy'?'・換匯':S.sheet==='verify'?'・驗證':S.sheet==='done'?'・完成':'');return m+'｜'+n},
+    screen:function(){var m=S.mode==='sell'?'賣':'買';var n={home:'我的匯率天氣',manage:'管理幣別',detail:'幣別天氣詳情',alert:'提醒設定',legend:'天氣怎麼算',lock1:'到價通知',lockN:'多幣別到價通知',hits:'到價幣別一覽',xfill:'換匯：填寫資料',xconf:'換匯：確認送出',xdone:'換匯完成'}[S.screen]||S.screen;if(S.screen==='detail')n+='（'+S.ccy+'）'+(S.sheet==='buy'?'・換匯':S.sheet==='verify'?'・驗證':S.sheet==='done'?'・完成':'');return m+'｜'+n},
     reset:function(){document.getElementById('reset').click()},
     isBack:function(el){return !!el.closest('[aria-label="上一步"],[data-action="close"]')},
     isReset:function(el){return !!el.closest('#reset')},
