@@ -973,7 +973,7 @@ html.pw-locked body{visibility:hidden}
           </div>
           ${alertOf(k).on ? tgtRow(k) : ''}
         </div>
-        <div class="sec-title"><h3>天氣走勢</h3><span>依每日 09:30 牌價</span></div>
+        <div class="sec-title"><h3>天氣走勢</h3><button class="sec-act" type="button" data-go="legend">天氣怎麼算？</button></div>
         <div class="card trend">
           <div class="per-seg" role="radiogroup" aria-label="走勢期間">${[7, 30, 90].map(n => `<button type="button" role="radio" data-per="${n}" aria-checked="${per() === n}">${n} 日</button>`).join('')}</div>
           ${trendSVG(k, per())}
@@ -983,7 +983,6 @@ html.pw-locked body{visibility:hidden}
           ${raws.length > 7 ? `<div class="wk-hint"><span>← 左右滑動看更早的天氣</span><span>共 ${raws.length} 個營業日</span></div>` : ''}
         </div>
         <p class="wx-disc">${svg('info', 18, 2.2)}<span><strong>天氣只反映過去的相對位置，不代表未來走勢。</strong></span></p>
-        <p class="fine home-legend"><button class="txt-link" type="button" data-go="legend" style="margin-left:0">天氣怎麼算？</button></p>
       </div>
       <div class="cta-bar ${alertOf(k).on ? '' : 'two'}">${alertOf(k).on ? '' : `<button class="btn btn-outline" type="button" data-tset="${k}" data-ctx="detail">${svg('bell', 18)}到價提醒</button>`}<button class="btn btn-primary" type="button" data-action="open-buy">立即${verb()}${b.name}</button></div>`;
   }
