@@ -847,7 +847,11 @@ html.pw-locked body{visibility:hidden}
   const goodPos = (k, r) => isSell() ? 1 - pos30(k, r) : pos30(k, r);
   const alertOf = k => S.alerts[MODE()][k];
   // 目標匯率（提醒用）；customOf＝同時勾選「首頁天氣改依目標判斷」
-  const targetOf = k => { const a = alertOf(k); const t = Number(a.target); return a.on && a.type === 'rate' && t > 0 ? t : null; };
+  // 每個幣別的到價提醒各自記住儲存時看的匯率種類（現金／即期）；目標價依該種類保存
+  const rtOf = (k, a = alertOf(k)) => a && a.on && a.rt === 'spot' ? 'spot' : 'cash';
+  const withRt = (rt, fn) => { const p = S.rt; S.rt = rt; try { return fn(); } finally { S.rt = p; } };
+  const convT = (k, t, from, m = MODE()) => +(t + offOf(k, m, from || 'cash') - offOf(k, m, S.rt)).toFixed(BASE[k].dec);   // 換算成目前看的匯率種類
+  const targetOf = k => { const a = alertOf(k); const t = Number(a.target); return a.on && a.type === 'rate' && t > 0 ? convT(k, t, a.rt) : null; };
   const customOf = () => null;   // 到價提醒不改變天氣
   // 與目標的距離：以「目前價格」為基準，還差多少 % 才到目標（≤0＝已到價）
   const pctToTarget = (k, r, t) => (isSell() ? (t - r) : (r - t)) / r * 100;
@@ -924,7 +928,8 @@ html.pw-locked body{visibility:hidden}
   const rangeBar = (k, r) => { const p = pos30(k, r), t = targetOf(k);
     return `<span class="rbar ${isSell() ? 'rev' : ''}" aria-hidden="true">${t != null ? `<i class="t" style="left:${(pos30(k, t) * 100).toFixed(1)}%"></i>` : ''}<i style="left:${(p * 100).toFixed(1)}%"></i></span>`; };
 
-  function cityRow(c) {
+  function cityRow(c) { return withRt(rtOf(c), () => cityRow0(c)); }
+  function cityRow0(c) {
     const l = lvl(c), cust = customOf(c) != null, a = alertOf(c), gap = gapText(c);
     const note = a.on && a.paused ? '<span class="bell">已到價・提醒已暫停</span>' : gap ? `<span class="bell">${gap}</span>` : a.on ? '<span class="bell">已開提醒</span>' : '';
     return `<button class="city" type="button" data-detail="${c}" data-c="${c}" aria-label="${BASE[c].name}，${l.name}，${rateName()} ${fr(c, sideRate(c))}${gap ? '，' + gap : ''}。長按可拖曳排序">
@@ -1007,7 +1012,8 @@ html.pw-locked body{visibility:hidden}
     return `<div class="tgt-row"><span class="bl">${svg('bell', 16, 2.2)}</span><span class="tt"><b>目標 ${isSell() ? '≥' : '≤'} ${fr(k, t)}</b><small>${hit ? '已到價，到價會通知你' : `目前 ${fr(k, sideRate(k))}，${gap}`}</small></span><button class="btn-mini" type="button" data-tset="${k}" data-ctx="detail" aria-label="修改${BASE[k].name}目標匯率">修改</button></div>`;
   }
 
-  function alertBlock(k) {
+  function alertBlock(k) { return withRt(rtOf(k, S.draft[k]), () => alertBlock0(k)); }
+  function alertBlock0(k) {
     const a = S.draft[k], open = S.open === k, g = rng(k);
     const t = Number(a.target), tok = t > 0, bad = S.err === k && !tok;
     const prev = tok ? lvl(k, t, false) : null;
@@ -1015,7 +1021,7 @@ html.pw-locked body{visibility:hidden}
     const l = lvl(k);
     return `<section class="al ${a.on ? 'on' : ''}">
       <div class="al-h"><span class="ic ${l.cls}">${wx(l.id, 22)}</span>
-        <span class="t"><strong>${BASE[k].name} ${k}</strong><span>今天：${l.name}・${fr(k, sideRate(k))}</span></span>
+        <span class="t"><strong>${BASE[k].name} ${k}</strong><span>今天：${l.name}・${rtName()} ${fr(k, sideRate(k))}</span></span>
         <button class="switch" type="button" role="switch" data-aon="${k}" aria-checked="${a.on}" aria-label="${BASE[k].name}提醒"></button></div>
       ${a.on && a.paused ? `<div class="al-hit"><span>${svg('check', 16, 2.6)}第 ${a.hitDay} 天已到價並通知過你，提醒已自動暫停。</span><button class="btn-mini" type="button" data-aresume="${k}">重新開啟</button></div>` : ''}
       ${a.on && !a.paused ? `<div class="al-set"><span class="t"><small>到價通知</small><b>${isSell() ? '≥' : '≤'} ${fr(k, t)}</b></span><span class="gap">${pctLabel(k, sideRate(k), t)}</span><button class="btn-mini" type="button" data-tset="${k}" data-ctx="alert" aria-label="修改${BASE[k].name}到價通知匯率">修改</button></div>` : ''}
@@ -1025,7 +1031,7 @@ html.pw-locked body{visibility:hidden}
     if (!S.draft) S.draft = JSON.parse(JSON.stringify(S.alerts[MODE()]));
     return appBar(isSell() ? '賣出提醒' : '買入提醒', S.back || 'home') + `
       <div class="content">
-        <p class="fine" style="font-size:14px;color:var(--muted)">打開幣別時會先請你設定到價通知的匯率（看${rateName()}），到價就推播，點通知可直接${verb()}。</p>
+        <p class="fine" style="font-size:14px;color:var(--muted)">打開幣別時會先請你設定到價通知的匯率（現金或即期，依設定時所選），到價就推播，點通知可直接${verb()}。</p>
         ${S.watch.map(alertBlock).join('')}
         <span class="field-title">什麼時候通知？</span>
         <div class="opts" role="radiogroup" aria-label="通知時間" style="grid-template-columns:1fr">
@@ -1106,7 +1112,8 @@ html.pw-locked body{visibility:hidden}
   function current() { return S.screen; }
   function render(keep, focusSel) {
     const ct = screenEl.querySelector('.content'), top = keep && ct ? ct.scrollTop : 0;
-    if (S.screen !== 'detail' && !S.sheet && S.rt !== 'cash') setRt('cash');
+    if (S.screen === 'detail' && S.rtFor !== S.ccy) { S.rt = rtOf(S.ccy); S.rtFor = S.ccy; }   // 進詳情頁先看該幣別提醒的匯率種類
+    if (S.screen !== 'detail' && !S.sheet) { S.rt = 'cash'; S.rtFor = null; }
     if (S.screen !== 'detail' && !S.sheet) S.per = 7;   // 走勢期間只在詳情頁臨時切換   // 即期只在詳情頁臨時查看，其他畫面固定看現鈔
     screenEl.classList.toggle('m-sell', isSell());
     setTimeout(xcdSync, 0);
@@ -1129,7 +1136,7 @@ html.pw-locked body{visibility:hidden}
 
   function nextDay() {
     const turned = [];
-    Object.keys(BASE).forEach(k => {
+    Object.keys(BASE).forEach(k => withRt(rtOf(k), () => {
       const before = sideRate(k), b = BASE[k];
       const p = NEXT_POS[k][S.day % NEXT_POS[k].length], t = todayRec(k), ss = recs(k).slice(-22).map(r => r[4]);
       const lo = Math.min(...ss), hi = Math.max(...ss), f = (lo + (hi - lo) * p) / t[4], nd = todayDate(1);
@@ -1137,15 +1144,15 @@ html.pw-locked body{visibility:hidden}
       const nr = [id].concat(t.slice(1).map(v => +(v * f).toFixed(b.dec + 1)));
       S.sim[k] = (S.sim[k] || []).concat([nr]); S.rates[k] = nr[4];
       if (S.watch.indexOf(k) > -1 && triggered(k, sideRate(k)) && !triggered(k, before)) turned.push(k);
-    });
+    }));
     S.day++;
     if (turned.length) {
       const k = turned[0], L = lvl(k), t = targetOf(k);
-      S.hits = turned.map(c => ({ k: c, r: sideRate(c), t: targetOf(c) }));
+      S.hits = turned.map(c => withRt(rtOf(c), () => ({ k: c, r: sideRate(c), t: targetOf(c), rn: rateName() })));
       turned.forEach(c => { const a = alertOf(c); a.paused = true; a.hitDay = S.day; });
       if (turned.length > 1) S.push = { title: `${turned.length} 種幣別到價了`, body: `${hitList()}，已達你設定的價位。點這裡查看。`, ccy: null };
       else S.push = { title: t != null ? `${BASE[k].name}到價了！` : `${BASE[k].name}轉${L.name === '晴天' ? '晴' : L.name}了！`,
-        body: `${BASE[k].name}${rateName()} ${fr(k, sideRate(k))}${t != null ? `，已${isSell() ? '高於或等於' : '低於或等於'}你設定的 ${fr(k, t)}` : `，${tagOf(L)}`}。點這裡查看。`, ccy: k };
+        body: `${BASE[k].name}${S.hits[0].rn} ${fr(k, S.hits[0].r)}${t != null ? `，已${isSell() ? '高於或等於' : '低於或等於'}你設定的 ${fr(k, S.hits[0].t)}` : `，${tagOf(L)}`}。點這裡查看。`, ccy: k };
       clearTimeout(pushTimer); pushTimer = setTimeout(() => { S.push = null; const p = screenEl.querySelector('.push'); if (p) p.remove(); }, 6000);
     }
     render(true);
@@ -1157,9 +1164,9 @@ html.pw-locked body{visibility:hidden}
   function demoHits(n) {
     if (n > 1) ORDER_ALL.forEach(k => { if (S.watch.length < n && S.watch.indexOf(k) < 0) S.watch.push(k); });   // 示範用：不足時自動補幣別
     const ks = S.watch.slice(0, Math.min(n, S.watch.length));
-    S.hits = ks.map(k => { const r = sideRate(k), d = BASE[k].dec, a = alertOf(k), old = Number(a.target), reached = a.on && old > 0 && (isSell() ? r >= old : r <= old);
+    S.hits = ks.map(k => withRt(rtOf(k), () => { const r = sideRate(k), d = BASE[k].dec, a = alertOf(k), old = Number(a.target), reached = a.on && old > 0 && (isSell() ? r >= old : r <= old);
       const t = reached ? old : +(isSell() ? r * 0.998 : r * 1.002).toFixed(d);   // 已設且已到價就沿用，否則示範用價位
-      Object.assign(alertOf(k), { on: true, type: 'rate', target: String(t), paused: true, hitDay: S.day }); return { k, r, t }; });
+      Object.assign(alertOf(k), { on: true, type: 'rate', target: String(t), rt: S.rt, paused: true, hitDay: S.day }); return { k, r, t, rn: rateName() }; }));
     S.screen = ks.length > 1 ? 'lockN' : 'lock1'; S.sheet = null; S.push = null; render();
   }
   const lockDate = () => { const d = todayDate(); return `${d.getMonth() + 1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]}`; };
@@ -1261,7 +1268,7 @@ html.pw-locked body{visibility:hidden}
     const head = `<span class="lk-hd"><span class="lk-app">${wx('sunny', 14, 2.4)}</span><b>匯率天氣報</b><span>現在</span></span>`;
     const one = multi ? '' : `<button class="lk-n" type="button" data-action="open-hit" data-k="${h.k}" aria-label="通知：${BASE[h.k].name}到價了，點一下立即${verb()}">${head}
         <strong>${BASE[h.k].name}到價了！</strong>
-        <span>${BASE[h.k].name}${rateName()} ${fr(h.k, h.r)}，已${isSell() ? '高於或等於' : '低於或等於'}你設定的 ${fr(h.k, h.t)}。點一下立即${verb()}。</span></button>`;
+        <span>${BASE[h.k].name}${h.rn} ${fr(h.k, h.r)}，已${isSell() ? '高於或等於' : '低於或等於'}你設定的 ${fr(h.k, h.t)}。點一下立即${verb()}。</span></button>`;
     const grp = multi ? `<button class="lk-n" type="button" data-action="open-hits" aria-label="通知：${H.length} 種幣別到價了，點一下查看">${head}
         <strong>${H.length} 種幣別到價了</strong>
         <span>${hitList()}，已達你設定的價位。點一下查看全部。</span></button>
@@ -1279,7 +1286,7 @@ html.pw-locked body{visibility:hidden}
         <div class="hit-hd"><span class="big-ic lv-sunny">${wx('sunny', 40, 1.8)}</span><div><h2>${H.length} 種幣別已到價</h2><span class="fine">${lockDate()} 09:30・提醒已自動暫停</span></div></div>
         <div class="hit-list">${H.map(h => `
           <div class="hit"><div class="hit-t"><strong>${BASE[h.k].name} ${h.k}</strong><span>目標 ${isSell() ? '≥' : '≤'} ${fr(h.k, h.t)}・已到價</span></div>
-            <div class="hit-r"><b>${fr(h.k, h.r)}</b><small>${rateName()}</small></div>
+            <div class="hit-r"><b>${fr(h.k, h.r)}</b><small>${h.rn}</small></div>
             <button class="btn-mini solid" type="button" data-hitbuy="${h.k}">立即${verb()}</button></div>`).join('')}
         </div>
         <p class="fine">這些幣別的提醒已暫停，需要時可在提醒設定重新開啟。</p>
@@ -1315,7 +1322,7 @@ html.pw-locked body{visibility:hidden}
     if (d.move) { const i = S.watch.indexOf(d.move), j = i + Number(d.dir); if (j < 0 || j >= S.watch.length) return; S.watch.splice(i, 1); S.watch.splice(j, 0, d.move); S.sortBy = 'mine'; render(true, `[data-move="${d.move}"][data-dir="${d.dir}"]:not([disabled])`) ; if (!screenEl.contains(document.activeElement)) { const f = screenEl.querySelector(`[data-move="${d.move}"]:not([disabled])`); if (f) f.focus(); } toast(`${BASE[d.move].name}移到第 ${j + 1} 位`); return; }
     if (d.remove) { if (S.watch.length <= 1) return; S.watch = S.watch.filter(c => c !== d.remove); render(true); toast(`已移除${BASE[d.remove].name}`); return; }
     if (d.add) { if (S.watch.length >= MAX_WATCH) { toast('最多 5 種幣別，請先移除'); return; } S.watch.push(d.add); render(true); toast(`已新增${BASE[d.add].name}，排在第 ${S.watch.length} 位`); return; }
-    if (d.usetarget) { const k = d.usetarget, a = S.alerts[MODE()][k]; a.on = true; a.type = 'rate'; a.target = String(Number(S.probe[k + MODE()])); S.back = 'detail'; S.screen = 'alert'; S.draft = null; S.open = k; render(); toast('已帶入匯率，確認後按「儲存提醒設定」'); return; }
+    if (d.usetarget) { const k = d.usetarget, a = S.alerts[MODE()][k]; a.on = true; a.type = 'rate'; a.rt = S.rt; a.target = String(Number(S.probe[k + MODE()])); S.back = 'detail'; S.screen = 'alert'; S.draft = null; S.open = k; render(); toast('已帶入匯率，確認後按「儲存提醒設定」'); return; }
     if (d.dresume) { const a = S.alerts[MODE()][d.dresume]; a.paused = false; a.hitDay = null; render(true, `[data-tset="${d.dresume}"]`); toast('已重新開啟到價提醒'); return; }
     if (d.editalert) { S.back = 'detail'; S.screen = 'alert'; S.draft = null; S.open = d.editalert; S.err = null; const a = S.alerts[MODE()][d.editalert]; render(); if (!a.on) { S.draft[d.editalert].on = true; render(true, `[data-target="${d.editalert}"]`); } return; }
     if (d.aon) { const a = S.draft[d.aon]; if (!a.on) { openTarget(d.aon, 'alert'); return; } a.on = false; render(true, `[data-aon="${d.aon}"]`); return; }
@@ -1336,7 +1343,7 @@ html.pw-locked body{visibility:hidden}
       case 't-ok': {
         if (!numOk(S.tv)) { S.terr = true; render(true, '#ts-in'); return; }
         const k = S.tk, dst = S.tctx === 'alert' ? S.draft[k] : S.alerts[MODE()][k];
-        Object.assign(dst, { on: true, type: 'rate', target: String(Number(S.tv)), paused: false, hitDay: null });
+        Object.assign(dst, { on: true, type: 'rate', target: String(Number(S.tv)), rt: S.rt, paused: false, hitDay: null });
         S.sheet = null; render(true, S.tctx === 'alert' ? `[data-aon="${k}"]` : `[data-tset="${k}"]`);
         toast(S.tctx === 'alert' ? `已設定${BASE[k].name}，記得按「儲存提醒設定」` : `已開啟${BASE[k].name}到價提醒`); break;
       }
@@ -1382,13 +1389,12 @@ html.pw-locked body{visibility:hidden}
   }
   function openTarget(k, ctx) {
     const src = ctx === 'alert' ? S.draft[k] : alertOf(k);
-    S.tk = k; S.tctx = ctx; S.tedit = !!(src.on && Number(src.target) > 0); S.tv = S.tedit ? String(src.target) : ''; S.terr = false; S.sheet = 'target';
+    if (ctx === 'alert') S.rt = src.on && src.rt === 'spot' ? 'spot' : 'cash';
+    S.tk = k; S.tctx = ctx; S.tedit = !!(src.on && Number(src.target) > 0); S.tv = S.tedit ? String(convT(k, Number(src.target), src.rt)) : ''; S.terr = false; S.sheet = 'target';
     render(true, '#ts-in');
   }
   function setRt(rt) {
-    if (S.rt === rt) return; const from = S.rt; S.rt = rt;
-    ['buy', 'sell'].forEach(m => Object.keys(BASE).forEach(k => { const a = S.alerts[m][k], t = Number(a.target); if (t > 0) a.target = String(+(t + offOf(k, m, from) - offOf(k, m, rt)).toFixed(BASE[k].dec)); }));
-    S.probe = {};
+    if (S.rt === rt) return; S.rt = rt; S.probe = {};
   }
   let drag = null, press = null, eatClick = false;
   function startDrag(li, c, y) {
