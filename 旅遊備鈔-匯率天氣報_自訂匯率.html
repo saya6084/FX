@@ -940,7 +940,7 @@ html.pw-locked body{visibility:hidden}
       <div class="content">
         <div class="list-head">
           <div class="sec-title"><h3>我的${isSell() ? '賣出' : '買入'}幣別（${n}/${MAX_WATCH}）</h3><button class="sec-act" type="button" data-go="manage" aria-label="管理${isSell() ? '賣出' : '買入'}幣別">管理</button></div>
-          <p class="quote-time"><span id="qt-txt">${quoteTime()} 牌價</span><button class="qt-ref" type="button" data-refresh="1" aria-label="更新匯率">${svg('refresh', 16, 2.2)}</button></p>
+          <p class="quote-time"><span id="qt-txt">${S.qtNow || quoteTime()} 牌價</span><button class="qt-ref" type="button" data-refresh="1" aria-label="更新匯率">${svg('refresh', 16, 2.2)}</button></p>
         </div>
         <div class="city-list">${S.watch.map(cityRow).join('')}</div>
         <p class="fine home-legend">晴天代表匯率接近 90 日${isSell() ? '高點' : '低點'}。<button class="txt-link" type="button" data-go="legend">天氣怎麼算？</button></p>
@@ -997,7 +997,7 @@ html.pw-locked body{visibility:hidden}
         </div>
         <p class="wx-disc">${svg('info', 18, 2.2)}<span><strong>天氣只反映過去的相對位置，不代表未來走勢。</strong></span></p>
       </div>
-      <div class="cta-bar ${alertOf(k).on ? '' : 'two'}">${alertOf(k).on ? '' : `<button class="btn btn-outline" type="button" data-tset="${k}" data-ctx="detail">${svg('bell', 18)}到價提醒</button>`}<button class="btn btn-primary" type="button" data-action="open-buy">立即${verb()}${b.name}</button></div>`;
+      <div class="cta-bar ${alertOf(k).on ? '' : 'two'}">${alertOf(k).on ? '' : `<button class="btn btn-outline" type="button" data-tset="${k}" data-ctx="detail">${svg('bell', 18)}到價提醒</button>`}<button class="btn btn-primary" type="button" data-action="open-buy">立即${verb()}${b.name}${isSell() ? '' : '(Easy 購)'}</button></div>`;
   }
   /* 已設提醒：目標狀態顯示在匯率卡內 */
   function tgtRow(k) {
@@ -1028,9 +1028,8 @@ html.pw-locked body{visibility:hidden}
         <p class="fine" style="font-size:14px;color:var(--muted)">打開幣別時會先請你設定到價通知的匯率（看${rateName()}），到價就推播，點通知可直接${verb()}。</p>
         ${S.watch.map(alertBlock).join('')}
         <span class="field-title">什麼時候通知？</span>
-        <div class="opts" role="radiogroup" aria-label="通知時間">
-          <button class="opt" type="button" role="radio" data-time="morning" aria-checked="${S.alertTime === 'morning'}" aria-pressed="${S.alertTime === 'morning'}">每天早上 9:00<small>彙整一次通知</small></button>
-          <button class="opt" type="button" role="radio" data-time="instant" aria-checked="${S.alertTime === 'instant'}" aria-pressed="${S.alertTime === 'instant'}">條件一達到就通知<small>營業時間內即時</small></button>
+        <div class="opts" role="radiogroup" aria-label="通知時間" style="grid-template-columns:1fr">
+          <button class="opt" type="button" role="radio" data-time="morning" aria-checked="${S.alertTime === 'morning'}" aria-pressed="${S.alertTime === 'morning'}">每天早上 9:30<small>彙整一次通知</small></button>
         </div>
         <p class="err" id="al-err" role="alert"></p>
       </div>
@@ -1268,7 +1267,7 @@ html.pw-locked body{visibility:hidden}
         <span>${hitList()}，已達你設定的價位。點一下查看全部。</span></button>
         <span class="lk-stack" aria-hidden="true"></span><span class="lk-stack s2" aria-hidden="true"></span>` : '';
     return `<div class="lock">
-      <div class="lk-time">09:00</div><div class="lk-date">${lockDate()}</div>
+      <div class="lk-time">09:30</div><div class="lk-date">${lockDate()}</div>
       <div class="lk-list">${one}${grp}</div>
       <p class="lk-hint">${multi ? '同時到價會合併成一則通知，避免連續打擾' : '每種幣別到價只通知一次，之後自動暫停'}</p>
     </div>`;
@@ -1277,7 +1276,7 @@ html.pw-locked body{visibility:hidden}
     const H = S.hits;
     return appBar('到價通知', 'home') + `
       <div class="content">
-        <div class="hit-hd"><span class="big-ic lv-sunny">${wx('sunny', 40, 1.8)}</span><div><h2>${H.length} 種幣別已到價</h2><span class="fine">${lockDate()} 09:00・提醒已自動暫停</span></div></div>
+        <div class="hit-hd"><span class="big-ic lv-sunny">${wx('sunny', 40, 1.8)}</span><div><h2>${H.length} 種幣別已到價</h2><span class="fine">${lockDate()} 09:30・提醒已自動暫停</span></div></div>
         <div class="hit-list">${H.map(h => `
           <div class="hit"><div class="hit-t"><strong>${BASE[h.k].name} ${h.k}</strong><span>目標 ${isSell() ? '≥' : '≤'} ${fr(h.k, h.t)}・已到價</span></div>
             <div class="hit-r"><b>${fr(h.k, h.r)}</b><small>${rateName()}</small></div>
@@ -1294,7 +1293,9 @@ html.pw-locked body{visibility:hidden}
     if (d.mode) { if (S.mode !== d.mode) { S.mode = d.mode; S.draft = null; S.open = null; S.err = null; } if (S.screen !== 'alert') S.screen = 'home'; render(true, `[data-mode="${d.mode}"]`); toast(d.mode === 'sell' ? `賣外幣：看${rtName()}買入，匯率越高越晴朗` : `買外幣：看${rtName()}賣出，匯率越低越晴朗`); return; }
     if (d.refresh) {   // 原型：牌價每日 09:30 更新一次，按下後重新讀取並告知時間
       if (b.classList.contains('spin')) return; b.classList.add('spin'); b.setAttribute('aria-busy', 'true');
-      setTimeout(() => { render(true, '.qt-ref'); toast(`已更新，目前為 ${quoteTime()} 牌價`); }, 700); return; }
+      setTimeout(() => { const n = new Date(), p = v => String(v).padStart(2, '0');
+        S.qtNow = `${n.getMonth() + 1}/${n.getDate()} ${p(n.getHours())}:${p(n.getMinutes())}`;   // 更新為按下時的時間
+        render(true, '.qt-ref'); toast(`已更新為 ${S.qtNow} 牌價`); }, 700); return; }
     if (d.per) { S.per = +d.per; render(true, `[data-per][aria-checked="true"]`); return; }
     if (d.rt) { setRt(d.rt); render(true, `[data-rt][aria-checked="true"]`); toast(d.rt === 'cash' ? '改看現金匯率（外幣現鈔）' : '改看即期匯率（外幣帳戶）'); return; }
     if (d.go) { if (d.go === 'alert' || d.go === 'legend') { S.back = S.screen === 'alert' || S.screen === 'legend' ? S.back : S.screen; if (d.go === 'alert') { S.draft = null; S.open = null; S.err = null; } } S.screen = d.go; S.sheet = null; render(); return; }
