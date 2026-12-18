@@ -154,7 +154,14 @@ html.pw-locked body{visibility:hidden}
   .qf-c { min-height: 42px; border: 1px solid #d6dbe1; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; cursor: pointer; }
   .qf-c:hover { border-color: var(--accent); }
   .qf-c.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .quote-time { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  .list-head { display: flex; flex-direction: column; gap: 2px; }
+  .quote-time { margin: 0; display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); }
+  .qt-ref { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -8px 0; border: none; border-radius: 50%; background: none; color: var(--accent); cursor: pointer; }
+  .qt-ref:hover { background: var(--accent-soft); }
+  .qt-ref:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .qt-ref.spin svg { animation: qtspin .7s linear infinite; }
+  @keyframes qtspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .qt-ref.spin svg { animation: none; } }
   .lg-formula { margin: 0; background: #f5f6f8; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; color: var(--ink); }
   .xf { --ci:#a00039; --ci-deep:#82002e; --ci-tint:#fdf1f5; --ci-line:#f3c9d7; --gold-tint:#fbf4e6; --ink:#1f2430; --ink-2:#4a5160; --ink-3:#737a87; --line:#e4e6ea; --paper:#fff; --ok:#2f7a4c; --ok-tint:#e7f3eb; --err:#b42318;
     flex: 1; min-height: 0; display: flex; flex-direction: column; background: #f3f4f6; color: var(--ink); }
@@ -400,6 +407,8 @@ html.pw-locked body{visibility:hidden}
   .city .right span { font-size: 13px; font-weight: 700; color: var(--muted); }
   .city .bell { font-size: 12px; font-weight: 700; color: var(--accent); }
   .city .wxl { font-size: 13px; color: var(--muted); }
+  .city .right .rt-tag { font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 30%, #fff); background: color-mix(in srgb, var(--accent) 7%, #fff); color: var(--accent); }
+  .city .right .rt-tag.spot { border-color: #cbd5e1; background: #f1f5f9; color: #334155; }
   .city .wxl .bell { display: inline; }
 
   .gauge { display: flex; flex-direction: column; gap: 6px; }
@@ -416,7 +425,6 @@ html.pw-locked body{visibility:hidden}
   .rt-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .txt-link { border: none; background: none; padding: 0; margin-left: 4px; font: inherit; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .home-legend { font-size: 13px; color: var(--muted); margin: 0; }
-  .home-rt { font-size: 13px; color: var(--muted); margin: -8px 0 0; }
   .mini { background: #f8fafc; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
   .mini span { font-size: 11px; color: var(--muted); }
   .mini strong { font-size: 15px; font-weight: 900; }
@@ -786,6 +794,7 @@ html.pw-locked body{visibility:hidden}
     down: '<path d="m6 9 6 6 6-6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14.8-4.2L4 8M4 4v4h4M4 13a8 8 0 0 0 14.8 4.2L20 16M20 20v-4h-4"/>',
     sort: '<path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/>',
     trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
     star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
@@ -918,10 +927,10 @@ html.pw-locked body{visibility:hidden}
   function cityRow(c) {
     const l = lvl(c), cust = customOf(c) != null, a = alertOf(c), gap = gapText(c);
     const note = a.on && a.paused ? '<span class="bell">已到價・提醒已暫停</span>' : gap ? `<span class="bell">${gap}</span>` : a.on ? '<span class="bell">已開提醒</span>' : '';
-    return `<button class="city" type="button" data-detail="${c}" data-c="${c}" aria-label="${BASE[c].name}，${l.name}，${fr(c, sideRate(c))}${gap ? '，' + gap : ''}。長按可拖曳排序">
+    return `<button class="city" type="button" data-detail="${c}" data-c="${c}" aria-label="${BASE[c].name}，${l.name}，${rateName()} ${fr(c, sideRate(c))}${gap ? '，' + gap : ''}。長按可拖曳排序">
       <span class="ic ${l.cls}">${wx(l.id, 30)}</span>
       <span class="mid"><strong>${BASE[c].name} ${c}</strong><span class="wxl">${l.name}${note ? `・${note}` : ''}</span>${targetOf(c) != null ? rangeBar(c, sideRate(c)) : ''}</span>
-      <span class="right"><b>${fr(c, sideRate(c))}</b></span>
+      <span class="right"><span class="rt-tag${isCash() ? '' : ' spot'}">${isCash() ? '現金' : '即期'}</span><b>${fr(c, sideRate(c))}</b></span>
     </button>`;
   }
   function viewHome() {
@@ -929,10 +938,12 @@ html.pw-locked body{visibility:hidden}
     const n = S.watch.length;
     return appBar('匯率天氣報') + modeSeg() + `
       <div class="content">
-        <div class="sec-title"><h3>我的${isSell() ? '賣出' : '買入'}幣別（${n}/${MAX_WATCH}）</h3><button class="sec-act" type="button" data-go="manage" aria-label="管理${isSell() ? '賣出' : '買入'}幣別">管理</button></div>
+        <div class="list-head">
+          <div class="sec-title"><h3>我的${isSell() ? '賣出' : '買入'}幣別（${n}/${MAX_WATCH}）</h3><button class="sec-act" type="button" data-go="manage" aria-label="管理${isSell() ? '賣出' : '買入'}幣別">管理</button></div>
+          <p class="quote-time"><span id="qt-txt">${quoteTime()} 牌價</span><button class="qt-ref" type="button" data-refresh="1" aria-label="更新匯率">${svg('refresh', 16, 2.2)}</button></p>
+        </div>
         <div class="city-list">${S.watch.map(cityRow).join('')}</div>
         <p class="fine home-legend">晴天代表匯率接近 90 日${isSell() ? '高點' : '低點'}。<button class="txt-link" type="button" data-go="legend">天氣怎麼算？</button></p>
-        <p class="fine home-rt">${quoteTime()} 牌價</p>
       </div>
       <div class="cta-bar"><button class="btn btn-outline" type="button" data-go="alert">${svg('bell', 18)}${isSell() ? '設定賣出提醒' : '設定買入提醒'}</button></div>`;
   }
@@ -1281,6 +1292,9 @@ html.pw-locked body{visibility:hidden}
     const b = e.target.closest('button'); if (!b || !screenEl.contains(b) && !b.classList.contains('flow-btn') && !b.closest('#demo-box')) return;
     const d = b.dataset;
     if (d.mode) { if (S.mode !== d.mode) { S.mode = d.mode; S.draft = null; S.open = null; S.err = null; } if (S.screen !== 'alert') S.screen = 'home'; render(true, `[data-mode="${d.mode}"]`); toast(d.mode === 'sell' ? `賣外幣：看${rtName()}買入，匯率越高越晴朗` : `買外幣：看${rtName()}賣出，匯率越低越晴朗`); return; }
+    if (d.refresh) {   // 原型：牌價每日 09:30 更新一次，按下後重新讀取並告知時間
+      if (b.classList.contains('spin')) return; b.classList.add('spin'); b.setAttribute('aria-busy', 'true');
+      setTimeout(() => { render(true, '.qt-ref'); toast(`已更新，目前為 ${quoteTime()} 牌價`); }, 700); return; }
     if (d.per) { S.per = +d.per; render(true, `[data-per][aria-checked="true"]`); return; }
     if (d.rt) { setRt(d.rt); render(true, `[data-rt][aria-checked="true"]`); toast(d.rt === 'cash' ? '改看現金匯率（外幣現鈔）' : '改看即期匯率（外幣帳戶）'); return; }
     if (d.go) { if (d.go === 'alert' || d.go === 'legend') { S.back = S.screen === 'alert' || S.screen === 'legend' ? S.back : S.screen; if (d.go === 'alert') { S.draft = null; S.open = null; S.err = null; } } S.screen = d.go; S.sheet = null; render(); return; }
