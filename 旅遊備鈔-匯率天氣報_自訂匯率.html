@@ -150,7 +150,6 @@ html.pw-locked body{visibility:hidden}
   .qf { display: grid; grid-template-columns: 56px repeat(2, minmax(0, 1fr)); gap: 6px; align-items: center; }
   .qf-cap { font-size: 13px; font-weight: 800; color: var(--ink); }
   .qf-h { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
-  .qf-h small { font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 4px; }
   .qf-p { font-size: 13px; color: var(--muted); font-weight: 700; }
   .qf-c { min-height: 42px; border: 1px solid #d6dbe1; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; cursor: pointer; }
   .qf-c:hover { border-color: var(--accent); }
@@ -417,6 +416,7 @@ html.pw-locked body{visibility:hidden}
   .rt-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .txt-link { border: none; background: none; padding: 0; margin-left: 4px; font: inherit; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .home-legend { font-size: 13px; color: var(--muted); margin: 0; }
+  .home-rt { font-size: 13px; color: var(--muted); margin: -8px 0 0; }
   .mini { background: #f8fafc; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
   .mini span { font-size: 11px; color: var(--muted); }
   .mini strong { font-size: 15px; font-weight: 900; }
@@ -699,18 +699,18 @@ html.pw-locked body{visibility:hidden}
   // 中性描述：只說明匯率位置，不給買賣建議
   const ADVICE = {
     buy: {
-      sunny: '目前匯率<strong>接近近 90 日低點</strong>，位於區間最低的 20%。',
-      fair: '目前匯率<strong>低於近 90 日均價</strong>，位於區間偏低的 20%–40%。',
-      cloudy: '目前匯率<strong>接近近 90 日均價</strong>，位於區間中段。',
-      overcast: '目前匯率<strong>高於近 90 日均價</strong>，位於區間偏高的 60%–80%。',
-      rain: '目前匯率<strong>接近近 90 日高點</strong>，位於區間最高的 20%。'
+      sunny: '目前匯率<strong>接近 90 日低點</strong>，位於區間最低的 20%。',
+      fair: '目前匯率<strong>低於 90 日均價</strong>，位於區間偏低的 20%–40%。',
+      cloudy: '目前匯率<strong>接近 90 日均價</strong>，位於區間中段。',
+      overcast: '目前匯率<strong>高於 90 日均價</strong>，位於區間偏高的 60%–80%。',
+      rain: '目前匯率<strong>接近 90 日高點</strong>，位於區間最高的 20%。'
     },
     sell: {
-      sunny: '目前匯率<strong>接近近 90 日高點</strong>，位於區間最高的 20%。',
-      fair: '目前匯率<strong>高於近 90 日均價</strong>，位於區間偏高的 20%–40%。',
-      cloudy: '目前匯率<strong>接近近 90 日均價</strong>，位於區間中段。',
-      overcast: '目前匯率<strong>低於近 90 日均價</strong>，位於區間偏低的 60%–80%。',
-      rain: '目前匯率<strong>接近近 90 日低點</strong>，位於區間最低的 20%。'
+      sunny: '目前匯率<strong>接近 90 日高點</strong>，位於區間最高的 20%。',
+      fair: '目前匯率<strong>高於 90 日均價</strong>，位於區間偏高的 20%–40%。',
+      cloudy: '目前匯率<strong>接近 90 日均價</strong>，位於區間中段。',
+      overcast: '目前匯率<strong>低於 90 日均價</strong>，位於區間偏低的 60%–80%。',
+      rain: '目前匯率<strong>接近 90 日低點</strong>，位於區間最低的 20%。'
     },
     custom: {
       buy: { sunny: '目前匯率<strong>已達到你設定的價位</strong>。', other: '目前匯率<strong>尚未達到你設定的價位</strong>，天氣依與目標的差距計算。' },
@@ -929,10 +929,10 @@ html.pw-locked body{visibility:hidden}
     const n = S.watch.length;
     return appBar('匯率天氣報') + modeSeg() + `
       <div class="content">
-        <p class="quote-time">${quoteTime()} 牌價・${rtName()}${isSell() ? '買入' : '賣出'}匯率</p>
         <div class="sec-title"><h3>我的${isSell() ? '賣出' : '買入'}幣別（${n}/${MAX_WATCH}）</h3><button class="sec-act" type="button" data-go="manage" aria-label="管理${isSell() ? '賣出' : '買入'}幣別">管理</button></div>
         <div class="city-list">${S.watch.map(cityRow).join('')}</div>
-        <p class="fine home-legend">晴天代表匯率接近近 90 日${isSell() ? '高點' : '低點'}。<button class="txt-link" type="button" data-go="legend">天氣怎麼算？</button></p>
+        <p class="fine home-legend">晴天代表匯率接近 90 日${isSell() ? '高點' : '低點'}。<button class="txt-link" type="button" data-go="legend">天氣怎麼算？</button></p>
+        <p class="fine home-rt">${quoteTime()} 牌價</p>
       </div>
       <div class="cta-bar"><button class="btn btn-outline" type="button" data-go="alert">${svg('bell', 18)}${isSell() ? '設定賣出提醒' : '設定買入提醒'}</button></div>`;
   }
@@ -1047,14 +1047,14 @@ html.pw-locked body{visibility:hidden}
 
   const tsOut = prev => prev ? wx(prev.id, 24) + `<b>${prev.name}</b>` : '<small>輸入後顯示</small>';
   const tsMsg = (k, t, ok) => `${ok ? `${pctToTarget(k, sideRate(k), t) <= 0 ? '目前價格已達這個價位' : `目前價格距離這個價位還差 ${pctToTarget(k, sideRate(k), t).toFixed(2)}%`}。` : ''}到價通知一次後自動暫停；天氣仍依近 90 日區間判斷。`;
-  // 快速帶入：期間 × 高低點對照表（買外幣低點在左、賣外幣高點在左）
+  // 快速帶入：期間 × 高低點對照表（低點在左、高點在右）
   function qfTable(k, g) {
-    const good = isSell() ? ['high', '高點'] : ['low', '低點'], other = isSell() ? ['low', '低點'] : ['high', '高點'];
+    const good = ['low', '低點'], other = ['high', '高點'];   // 買賣都固定 低點｜高點，不做點選引導
     const val = (per, side) => g[side + (per === 90 ? '' : per)];
     const cell = (per, side, name) => { const v = fr(k, val(per, side)).replace(/,/g, ''), on = Number(S.tv) === Number(v);
       return `<button type="button" class="qf-c${on ? ' sel' : ''}" data-tq="${v}" aria-pressed="${on}" aria-label="${per} 日${name} ${v}">${fr(k, val(per, side))}</button>`; };
     return `<div class="qf" role="group" aria-label="快速帶入">
-      <span class="qf-cap">快速帶入</span><span class="qf-h">${good[1]}<small>較划算</small></span><span class="qf-h">${other[1]}</span>
+      <span class="qf-cap">快速帶入</span><span class="qf-h">${good[1]}</span><span class="qf-h">${other[1]}</span>
       ${[30, 60, 90].map(per => `<span class="qf-p">${per} 日</span>${cell(per, good[0], good[1])}${cell(per, other[0], other[1])}`).join('')}
     </div>`;
   }
@@ -1621,7 +1621,7 @@ html.pw-locked body{visibility:hidden}
     isBack:function(el){return !!el.closest('[aria-label="上一步"],[data-action="close"]')},
     isReset:function(el){return !!el.closest('#reset')},
     tasks:[
-      {id:'T1',say:'你下個月要去日本。現在適合換日圓嗎？為什麼？',goal:'在「買外幣」進入日圓天氣詳情，說出「晴天、接近近 90 日低點」',check:function(){return S.mode==='buy'&&S.screen==='detail'&&S.ccy==='JPY'}},
+      {id:'T1',say:'你下個月要去日本。現在適合換日圓嗎？為什麼？',goal:'在「買外幣」進入日圓天氣詳情，說出「晴天、接近 90 日低點」',check:function(){return S.mode==='buy'&&S.screen==='detail'&&S.ccy==='JPY'}},
       {id:'T2',say:'你要換美元現鈔，覺得 32.30 以下才划算。請把美元加入關注，並設定到這個價位時通知你。',goal:'新增美元，開啟買入到價提醒，輸入 32.30 並確定',check:function(){var a=S.alerts.buy.USD;return a.on&&a.type==='rate'&&Math.abs(Number(a.target)-32.3)<1e-9&&S.screen!=='alert'}},
       {id:'T3',say:'請把首頁的幣別加上澳幣，並把它排到第一位。',goal:'管理幣別新增 AUD，並移到第 1 位',check:function(){return S.watch[0]==='AUD'}},
       {id:'T4',say:'你手上有一些美元想換回新臺幣，現在是好時機嗎？',goal:'切換到「賣外幣」，進入美元天氣詳情，說出天氣',check:function(){return S.mode==='sell'&&S.screen==='detail'&&S.ccy==='USD'}},
