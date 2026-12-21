@@ -1,0 +1,2753 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<style id="pw-gate-style">
+html.pw-locked body{visibility:hidden}
+#pw-gate{visibility:visible;position:fixed;inset:0;z-index:2147483000;background:#f6f6f7;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif;color:#0f172a}
+#pw-gate form{width:min(420px,100%);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:40px 36px 40px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+#pw-gate h1{margin:0 0 32px;text-align:center;font-size:26px;font-weight:900;line-height:1.4;color:#9a0036;letter-spacing:.02em}
+#pw-gate .pw-field{position:relative}
+#pw-gate input{display:block;height:50px;border:1px solid #cbd5e1;border-radius:12px;padding:0 54px 0 16px;font:inherit;font-size:16px;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;outline:none;transition:border-color .15s}
+#pw-gate input::placeholder{color:#64748b}
+#pw-gate input:focus{border-color:#9a0036}
+#pw-gate .pw-eye{position:absolute;right:6px;top:5px;width:40px;height:40px;border:none;border-radius:10px;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#pw-gate .pw-eye:hover{color:#0f172a;background:#f1f5f9}
+#pw-gate .pw-eye:focus-visible{outline:2px solid #9a0036;outline-offset:1px}
+#pw-gate .pw-err{min-height:26px;padding-top:6px;font-size:14px;font-weight:700;color:#b42318}
+#pw-gate .pw-submit{height:50px;border:none;border-radius:12px;background:#9a0036;color:#fff;font:inherit;font-size:17px;font-weight:700;letter-spacing:.1em;cursor:pointer;margin-top:4px}
+#pw-gate .pw-submit:hover{background:#7f002d}
+#pw-gate .pw-submit:focus-visible{outline:3px solid #9a0036;outline-offset:2px}
+@media (max-width:440px){#pw-gate form{padding:32px 22px}#pw-gate h1{font-size:23px;margin-bottom:26px}}
+</style>
+<script id="pw-gate-script">
+(function(){
+  var KEY='fx-idea-shop-pass', HASH='ccb3e5c24e8e841cb63c9c7fc29d5287cf87e0440821b1027d0ae6e1d4bf3869';
+  var EYE='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', EYEOFF='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-1.67 2.68M6.61 6.61A18.4 18.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="m2 2 20 20"/></svg>';
+  var ok=false; try{ok=sessionStorage.getItem(KEY)===HASH}catch(e){}
+  if(ok) return;
+  document.documentElement.classList.add('pw-locked');
+  function sha(s){ if(!(window.crypto&&crypto.subtle)) return Promise.reject(); return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}) }
+  function build(){
+    var g=document.createElement('div'); g.id='pw-gate';
+    g.innerHTML='<form novalidate><h1>外匯體驗點子商城</h1><label for="pw-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">密碼</label><div class="pw-field"><input id="pw-input" type="password" autocomplete="current-password" placeholder="請輸入密碼"><button type="button" class="pw-eye" id="pw-eye" aria-label="顯示密碼" aria-pressed="false">'+EYEOFF+'</button></div><div class="pw-err" id="pw-err" role="alert"></div><button type="submit" class="pw-submit">登入</button></form>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'), inp=g.querySelector('#pw-input'), err=g.querySelector('#pw-err'), eye=g.querySelector('#pw-eye');
+    eye.addEventListener('click',function(){ var show=inp.type==='password'; inp.type=show?'text':'password'; eye.setAttribute('aria-pressed',String(show)); eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼'); eye.innerHTML=show?EYE:EYEOFF; inp.focus(); });
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); err.textContent='';
+      sha(inp.value).then(function(h){
+        if(h===HASH){ try{sessionStorage.setItem(KEY,HASH)}catch(e){} g.remove(); document.documentElement.classList.remove('pw-locked'); }
+        else { err.textContent='密碼錯誤，請再試一次。'; inp.focus(); inp.select(); }
+      },function(){ err.textContent='此瀏覽器無法驗證密碼，請改用其他瀏覽器。'; });
+    });
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>平均成交匯率｜互動原型</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edeef2;color:#322c33;font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC",system-ui,sans-serif;line-height:1.6;padding:22px 0 35px}.caption{text-align:center;color:#765361;font-size:12px;margin:0 0 18px}.phone{width:414px;max-width:100%;margin:auto;border:7px solid #28262b;border-radius:40px;overflow:hidden;background:#f5f5f7;box-shadow:0 20px 55px #24213223}.status{display:flex;justify-content:space-between;padding:12px 22px 6px;background:white;font-size:12px;font-weight:600}.brand{display:flex;justify-content:space-between;align-items:center;background:white;padding:12px 18px;border-bottom:1px solid #eee}.brand strong{color:#891c43;font-size:17px}.brand small{display:block;font-size:9px;letter-spacing:.5px}.badge{font-size:10px;background:#f6edf1;padding:4px 8px;border-radius:12px;color:#865568}.titlebar{display:flex;align-items:center;justify-content:center;position:relative;padding:15px 12px;background:#891c43;color:white}.titlebar h1{font-size:21px;margin:0}.back{position:absolute;left:12px;background:transparent!important;color:white!important;border:0!important;padding:5px!important}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #c58a28;outline-offset:3px}.body{padding:17px 15px 25px}.summary{background:linear-gradient(120deg,#721435,#9d3159);color:white;border-radius:16px;padding:19px;box-shadow:0 4px 10px #891c4315}.summary small{color:#f3d7e2;font-size:11px}.total{font-size:30px;letter-spacing:.3px;margin:6px 0}.total span{font-size:13px;margin-right:5px}.summaryline{display:flex;justify-content:space-between;border-top:1px solid #ffffff35;padding-top:11px;font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}.sectionhead h2{font-size:16px;margin:0}.sectionhead span{font-size:11px;color:#8a7b85}.currency{display:block;width:100%;background:white;border:1px solid #e6e1e5;border-radius:13px;text-align:left;padding:16px;margin-bottom:12px;color:inherit}.currency:hover{border-color:#b16d88;box-shadow:0 3px 9px #55223c0c}.currency-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#f5e8ed;color:#891c43;font-size:16px;font-weight:bold}.currency-head strong{font-size:16px}.currency-head small{display:block;font-size:11px;color:#897b86}.chevron{margin-left:auto;color:#a57488;font-size:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric small{display:block;font-size:11px;color:#837582}.metric b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.metric.full{grid-column:1/-1;border-top:1px solid #f0e9ed;padding-top:10px;display:flex;justify-content:space-between;align-items:center}.metric.full b{font-size:17px;color:#7b2547}.unit{font-size:10px;color:#978895;margin-top:9px}.note{color:#857884;font-size:11px;line-height:1.8;margin-top:15px}.bottom{text-align:center;background:#fff;border-top:1px solid #e7e1e5;font-size:12px;color:#891c43;padding:14px}.home{width:120px;height:5px;background:#302931;margin:10px auto;border-radius:8px}.detail-summary{background:white;border:1px solid #e5dde3;border-radius:13px;padding:17px}.detail-summary .currency-head{margin-bottom:16px}.filters{display:flex;gap:7px;margin:14px 0;flex-wrap:wrap}.filters button{background:white;border:1px solid #e1cdd6;border-radius:18px;padding:6px 13px;font-size:12px;color:#80516a}.filters button.active{background:#891c43;border-color:#891c43;color:white}.ledger{background:white;border-radius:13px;border:1px solid #e5dde3;overflow:hidden}.entry{padding:15px;border-bottom:1px solid #efe8ed}.entry:last-child{border:0}.entrytop{display:flex;justify-content:space-between;gap:10px}.entrytop time{font-size:13px;font-weight:600}.amount{font-size:19px;font-weight:bold;font-variant-numeric:tabular-nums}.positive{color:#27745c}.negative{color:#84394e}.entrymeta{display:flex;justify-content:space-between;font-size:12px;color:#827782;margin-top:5px}.entrydesc{font-size:11px;color:#978a95;margin-top:5px}.opening{font-size:11px;color:#7c6d79;padding:13px 4px}.empty{padding:20px;text-align:center;color:#827482}.explain{border:1px solid #e4d8df;border-radius:10px;background:white;padding:12px;margin-top:14px;font-size:11px;color:#786572}.explain summary{cursor:pointer;font-weight:bold;color:#7e3152}[hidden]{display:none!important}@media(max-width:480px){body{padding:0}.caption{display:none}.phone{width:100%;border:0;border-radius:0;box-shadow:none;min-height:100vh}}@media print{.caption,.filters,.back{display:none}.phone{border:0;width:100%;box-shadow:none}.currency{break-inside:avoid}}
+.balance-list{background:white;border:1px solid #e5dde3;border-radius:12px;overflow-x:auto}.balance-list table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.balance-list th,.balance-list td{padding:15px 6px;border-bottom:1px solid #eee6eb;text-align:right;font-variant-numeric:tabular-nums}.balance-list thead th{font-size:11px;font-weight:600;color:#786773;background:#fff;padding-top:13px;padding-bottom:13px}.balance-list th:first-child{text-align:left;padding-left:12px}.balance-list td:last-child,.balance-list th:last-child{padding-right:12px}.balance-list tbody tr:last-child>*{border-bottom:0}.balance-list tbody tr:hover{background:#fcf6f9}.currency-link{display:block;border:0;background:transparent;text-align:left;color:#891c43;padding:0;font-size:12px;min-height:42px}.currency-link strong{display:block;font-size:13px}.currency-link span{display:block;color:#83727e;font-size:11px;font-weight:normal}.table-unit{font-size:10px;color:#877580;line-height:1.7;margin:9px 3px 0}.ledger{margin-top:14px}@media(max-width:360px){.balance-list th,.balance-list td{padding-left:4px;padding-right:4px;font-size:11px}.balance-list thead th{font-size:10px}}
+[data-balance-row]{cursor:pointer;touch-action:manipulation}[data-balance-row]:focus-within{background:#fcf6f9}[data-balance-row]:active{background:#f5e8ef}</style><style id="travel-template-layout">
+html,body{margin:0!important;padding:0!important;background:#f6f6f7!important;color:#0f172a;overflow:visible!important;min-height:100vh}:root{background:#f6f6f7}.travel-topbar{background:white;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:10}.travel-toprow{max-width:1440px;margin:auto;padding:16px 64px;display:flex;align-items:center;gap:16px;min-height:68px}.travel-crumb{font-size:14px;color:#475569}.travel-crumb strong{color:#0f172a}.travel-brand{margin-left:auto;font-size:14px;font-weight:900;display:flex;align-items:center;gap:10px}.travel-brand b{width:32px;height:32px;display:grid;place-items:center;background:#9a0036;color:white;border-radius:8px}.travel-stage{max-width:1440px;margin:auto;padding:32px 64px 56px;display:flex;flex-wrap:wrap;gap:48px;justify-content:center;align-items:flex-start}.phone{box-sizing:border-box!important;width:390px!important;height:844px!important;min-width:390px!important;max-width:none!important;min-height:0!important;max-height:none!important;flex:none!important;border:0!important;border-radius:48px!important;background:#0f172a!important;padding:12px!important;outline:0!important;box-shadow:0 24px 60px #0f172a38!important;position:static!important;margin:0!important;transform:none!important;display:block!important;overflow:hidden!important}.travel-screen{width:100%;height:100%;position:relative;border-radius:38px;overflow:hidden;background:#f6f6f7;display:flex;flex-direction:column}.travel-appbar{flex:none;height:92px;padding:44px 12px 0;background:white;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:4px}.travel-appbar h2{margin:0;flex:1;text-align:center;font-size:17px;font-weight:900;color:#0f172a}.travel-app-icon{display:grid;place-items:center;width:44px;height:44px;font-size:28px;color:#0f172a}.travel-screen>main.body{flex:1!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;scrollbar-gutter:auto;padding:0!important}.travel-screen>main.body::-webkit-scrollbar{width:4px}.travel-screen>main.body::-webkit-scrollbar-thumb{background:#d8c2cc;border-radius:8px}.app-bottom{flex:none;background:#fff!important;border-top:1px solid #e2e8f0;padding:12px 20px 18px!important;height:auto!important;color:#64748b;font-size:11px}.home-indicator{display:none!important}.travel-screen .mock{padding:20px 16px 24px!important;background:#f6f6f7}.travel-screen .fx-left,.travel-screen .fx-right{border:1px solid #e2e8f0;border-radius:16px;padding:14px!important;background:white}.travel-screen .trade-first label{font-size:13px;color:#475569}.travel-screen select,.travel-screen input{border-color:#cbd5e1!important;border-radius:12px!important;font-size:16px!important;min-height:48px!important}.travel-screen button{border-color:#cbd5e1;border-radius:10px;color:#9a0036}.travel-screen button.active{background:#9a0036;color:white}.travel-screen .rate,.travel-screen .fx-conversion strong{color:#9a0036}.travel-info{flex:1 1 380px;max-width:520px;display:flex;flex-direction:column;gap:20px}.travel-card{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}.travel-tags{display:flex;gap:7px;align-items:center}.travel-tags span{font-size:12px;font-weight:bold;background:#eef0f3;border-radius:999px;padding:4px 10px}.travel-tags b{font-size:12px;color:#9a0036;border:1px solid #9a0036;border-radius:6px;padding:1px 8px}.travel-card h1{margin:0;font-size:28px;line-height:1.35;color:#0f172a;font-weight:900}.travel-card h2{margin:0;font-size:17px;color:#0f172a}.travel-card p{font-size:15px;line-height:1.75;color:#475569;margin:0}.travel-label{font-size:13px;color:#64748b;font-weight:bold}.travel-card ul{list-style:none;margin:0;padding:0}.travel-card li{font-size:14px;line-height:1.6;color:#334155;margin:5px 0}.travel-card li:before{content:'✓';color:#64748b;margin-right:8px}.travel-benefit{font-size:14px;line-height:1.6;color:#5c4205;background:#fdf6e3;border:1px solid #f3e3b8;border-radius:12px;padding:10px 12px}.travel-flow{min-height:62px;display:flex;align-items:center;text-align:left;gap:12px;background:white;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px;color:#334155}.travel-flow>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1f5f9;font-size:13px;font-weight:900;flex:none}.travel-flow strong{display:block;font-size:15px;color:#0f172a}.travel-flow small{display:block;font-size:12px;color:#64748b}.travel-flow[aria-current=step]{border-color:#9a0036;box-shadow:inset 0 0 0 1px #9a0036}.travel-flow[aria-current=step]>span{background:#9a0036;color:white}.travel-reset{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:10px;background:white;color:#334155}.travel-card .travel-note{font-size:12px;line-height:1.7;color:#64748b}.footer{display:none!important}@media(max-width:960px){.travel-toprow,.travel-stage{padding-left:24px;padding-right:24px}.travel-brand{display:none}}@media(max-width:440px){.travel-stage{padding:16px;gap:24px}.phone{width:100%!important;min-width:0!important;height:760px!important;padding:6px!important;border-radius:36px!important}.travel-screen{border-radius:30px}.travel-crumb{font-size:13px}.travel-info{flex-basis:100%}.travel-toprow{padding:14px 16px}.travel-card{padding:20px}}
+</style><style id="template-text-refinements">.travel-rating{display:flex;align-items:center;gap:8px;font-size:13px;color:#475569}.travel-stars{font-size:17px;letter-spacing:1px}.travel-stars .on{color:#b45309}.travel-stars .off{color:#d6d3d1}body{font-family:'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,-apple-system,Segoe UI,sans-serif!important}.travel-card h1{font-size:28px;font-weight:900;line-height:1.35}.travel-card h2{font-size:17px;font-weight:900}.travel-card p{font-size:15px;line-height:1.75;font-weight:400}.travel-flow strong{font-size:15px;font-weight:700}.travel-card li{font-size:14px;line-height:1.6}.travel-reset{font-size:14px;font-weight:700}.travel-flow{min-height:52px}
+.travel-screen>.status,.travel-screen>.brand,.travel-screen>.bottom,.travel-screen>.home{display:none!important}.travel-screen>.titlebar{flex:none!important;height:92px!important;min-height:92px;box-sizing:border-box;padding:44px 52px 0!important;background:white;color:#0f172a;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center}.titlebar h1{font-size:17px;font-weight:900;line-height:1.4;margin:0}.titlebar .back{top:44px;left:8px;width:44px;height:44px;padding:0!important;display:grid;place-items:center;color:#0f172a!important;font-size:0}.titlebar .back:before{content:'‹';font-size:28px}.travel-screen>main.body{flex:1!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:20px 16px 24px!important}.summary{background:#9a0036;border-radius:20px}.total{font-size:28px}.sectionhead h2{font-size:15px;font-weight:900}.sectionhead span{font-size:10px}.balance-list{border-color:#e2e8f0;border-radius:14px}.balance-list table{font-size:11px}.balance-list th,.balance-list td{padding:14px 5px}.balance-list th:first-child{padding-left:9px}.balance-list td:last-child,.balance-list th:last-child{padding-right:9px}.balance-list thead th{font-size:10px;font-weight:700;color:#475569}.currency-link{color:#9a0036}.currency-link strong{font-size:12px;font-weight:900}.currency-link span{font-size:10px}.balance-list td{font-weight:500}.detail-summary{border-color:#e2e8f0;border-radius:16px;padding:16px}.detail-summary .metric b{font-size:17px}.entrytop time{font-size:13px;font-weight:700}.amount{font-size:18px;font-weight:900}.entrymeta{font-size:12px}.note{font-size:11px;color:#64748b}.ledger{border-color:#e2e8f0;border-radius:16px}.travel-screen .body:after{content:'';display:block;width:110px;height:4px;background:#0f172a;border-radius:4px;margin:24px auto 0}
+</style><style id="bot-topbar-style">
+.bot-topbar{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50;font-family:'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,-apple-system,'Segoe UI',sans-serif}
+.bot-topbar-row{max-width:1440px;margin:0 auto;padding:12px 64px;display:flex;align-items:center;gap:16px;box-sizing:border-box}
+.bot-back{min-height:44px;padding:0 14px 0 10px;border:1px solid #cbd5e1;border-radius:999px;color:#0f172a;text-decoration:none;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;line-height:1.5}
+.bot-back:hover{border-color:#0f172a}
+.bot-back:focus-visible{outline:3px solid #9a0036;outline-offset:2px}
+.bot-crumb{font-size:14px;color:#475569;line-height:1.5}
+.bot-crumb strong{color:#0f172a}
+.bot-brand{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:900;color:#0f172a;line-height:1.5}
+.bot-brand-mark{width:32px;height:32px;border-radius:8px;background:#9a0036;color:#fff;display:flex;align-items:center;justify-content:center}
+@media (max-width:960px){.bot-topbar-row{padding-left:24px;padding-right:24px}.bot-brand{display:none}}
+@media (max-width:440px){.bot-crumb{display:none}}
+</style>
+<style id="inner-nav-style">
+.topbar .brand, .bot-topbar .bot-brand { margin-left: 4px !important; text-decoration: none; color: #0f172a; font-size: 16px; font-weight: 900; white-space: nowrap; }
+.topbar .brand:hover, .bot-topbar .bot-brand:hover { color: #9a0036; }
+.topbar .brand:focus-visible, .bot-topbar .bot-brand:focus-visible { outline: 3px solid #9a0036; outline-offset: 3px; border-radius: 6px; }
+@media (min-width: 561px) { .topbar .brand, .bot-topbar .bot-brand { display: flex !important; } }
+@media (max-width: 560px) { .topbar .brand, .bot-topbar .bot-brand { display: none !important; } }
+.topbar .back, .bot-topbar .bot-back { flex: none; white-space: nowrap; }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; }
+.nv-add, .nv-cart { min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; text-decoration: none; box-sizing: border-box; }
+.nv-add { border: 1.5px solid #9a0036; background: #9a0036; color: #fff; }
+.nv-add:hover { background: #7f002d; border-color: #7f002d; }
+.nv-add.on { background: #f7e9ee; color: #9a0036; }
+.nv-add.on:hover { background: #f0d5df; }
+.nv-cart { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
+.nv-cart:hover { border-color: #0f172a; }
+.nv-cart .b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #9a0036; color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+.nv-add:focus-visible, .nv-cart:focus-visible { outline: 3px solid #9a0036; outline-offset: 2px; }
+@media (max-width: 560px) { .nv-cart .t { display: none; } .nv-cart { padding: 0 10px; } .nv-add { padding: 0 12px; } }
+.nv-wrap { position: fixed; inset: 0; z-index: 2147482000; background: rgba(15,23,42,.5); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; }
+.nv-modal { width: min(420px, 100%); background: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(15,23,42,.25); color: #0f172a; box-sizing: border-box; }
+.nv-modal h2 { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.4; }
+.nv-modal p { margin: 0; font-size: 15px; color: #475569; line-height: 1.7; }
+.nv-step { display: flex; align-items: center; gap: 10px; }
+.nv-step button { width: 48px; height: 48px; flex: none; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; font-size: 22px; cursor: pointer; color: #0f172a; }
+.nv-step input { flex: 1; min-width: 0; height: 48px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; font: inherit; font-size: 22px; font-weight: 900; color: #0f172a; box-sizing: border-box; }
+.nv-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.nv-quick button { min-height: 36px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; }
+.nv-quick button:disabled { opacity: .4; cursor: default; }
+.nv-note { display: flex; justify-content: space-between; font-size: 14px; color: #475569; }
+.nv-note strong { color: #0f172a; }
+.nv-err { font-size: 13px; font-weight: 700; color: #b42318; min-height: 18px; }
+.nv-actions { display: flex; flex-direction: column; gap: 8px; }
+.nv-ok { min-height: 52px; border: none; border-radius: 12px; background: #9a0036; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.nv-ok:disabled { background: #cbd5e1; cursor: not-allowed; }
+.nv-link { border: none; background: none; min-height: 40px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: #64748b; }
+.nv-link.del { color: #9a0036; }
+.nv-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 2147482001; font-family: 'Microsoft JhengHei','微軟正黑體',system-ui,sans-serif; max-width: calc(100vw - 32px); }
+.nv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="layout-v3">
+.more { border-top: 1px solid var(--line, #e2e8f0); padding-top: 12px; }
+.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--accent, #9a0036); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
+.more[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.more > summary:focus-visible { outline: 3px solid var(--accent, #9a0036); outline-offset: 2px; border-radius: 6px; }
+.more .more-body { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.more .more-body > ul { margin: 0; }
+:root { --tb-h: 69px; }
+@media (min-width: 961px) {
+  .lv2-stage { padding-bottom: 24px !important; }
+  .lv2-sticky { position: sticky; top: calc(var(--tb-h) + 24px); align-self: flex-start; }
+  .lv2-info { align-self: stretch; }
+  .lv2-flow { position: sticky; top: calc(var(--tb-h) + 24px); z-index: 2; }
+}
+</style>
+<style id="mobile-bar-style">
+.mb-bar, .mb-sheet, .mb-scrim { display: none; }
+@media (max-width: 960px) {
+  body.mb-on { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body.mb-on .lv2-info { display: none !important; }
+  body.mb-on .lv2-stage { display: flex !important; flex-direction: column; align-items: center; padding: 12px 12px 12px !important; gap: 12px !important; }
+  body.mb-on .lv2-device.mb-fit { width: 390px !important; height: 844px !important; padding: 12px !important; border-radius: 48px !important; flex: none; }
+  body.mb-on .lv2-device.mb-fit .screen { border-radius: 38px !important; }
+  .mb-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; min-height: 68px; box-sizing: border-box; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px; align-items: center; background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 -6px 18px rgba(15,23,42,.06); font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; }
+  .mb-bar button { font-family: inherit; cursor: pointer; }
+  .mb-ic { width: 46px; height: 46px; flex: none; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0f172a; display: flex; align-items: center; justify-content: center; }
+  .mb-ic:disabled { opacity: .35; cursor: default; }
+  .mb-step { flex: 1; min-width: 0; height: 46px; border: 1.5px solid #9a0036; border-radius: 12px; background: #f7e9ee; color: #9a0036; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14px; font-weight: 800; }
+  .mb-step .no { width: 24px; height: 24px; flex: none; border-radius: 50%; background: #9a0036; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .mb-step .t { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb-step small { font-weight: 700; opacity: .75; margin-left: 4px; }
+  .mb-step svg { flex: none; }
+  .mb-info-wide { flex: 1; height: 46px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0f172a; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mb-ic:focus-visible, .mb-step:focus-visible, .mb-info-wide:focus-visible { outline: 3px solid #9a0036; outline-offset: 2px; }
+  .mb-scrim { display: block; position: fixed; inset: 0; z-index: 2147481000; background: rgba(15,23,42,.42); }
+  .mb-sheet { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147481001; height: min(520px, 82vh); box-sizing: border-box; flex-direction: column; gap: 12px; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 22px 16px calc(18px + env(safe-area-inset-bottom)); font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,sans-serif; color: #0f172a; box-shadow: 0 -12px 32px rgba(15,23,42,.16); }
+  .mb-sheet[hidden], .mb-scrim[hidden] { display: none; }
+  .mb-sheet::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #cbd5e1; }
+  .mb-hd { display: flex; align-items: center; justify-content: space-between; }
+  .mb-hd b { font-size: 17px; font-weight: 900; }
+  .mb-x { width: 36px; height: 36px; border: none; border-radius: 50%; background: #f1f5f9; color: #64748b; font-size: 15px; cursor: pointer; }
+  .mb-sheet .info-card, .mb-sheet .travel-card, .mb-sheet .card, .mb-sheet .rx-card { border: none !important; padding: 0 !important; box-shadow: none !important; background: none !important; }
+  .mb-sheet .more { border-top: none; padding-top: 0; }
+  .mb-sheet h1 { font-size: 21px !important; line-height: 1.4 !important; margin: 0 !important; }
+  .mb-sheet .more > summary { display: none; }
+  .mb-steps { display: flex; flex-direction: column; gap: 6px; }
+  .mb-s { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; font-family: inherit; text-align: left; cursor: pointer; color: #0f172a; }
+  .mb-s .n { width: 28px; height: 28px; flex: none; border-radius: 50%; background: #f1f5f9; color: #64748b; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .mb-s b { display: block; font-size: 15px; }
+  .mb-s small { display: block; font-size: 12.5px; color: #64748b; line-height: 1.5; }
+  .mb-s[aria-current="step"] { border-color: #9a0036; box-shadow: inset 0 0 0 1px #9a0036; }
+  .mb-s[aria-current="step"] .n { background: #9a0036; color: #fff; }
+  .mb-reset { align-self: flex-start; min-height: 40px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .mb-note { margin: 0; font-size: 12.5px; color: #64748b; line-height: 1.7; }
+  .mb-hint { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 2147481002; max-width: calc(100vw - 32px); font-family: 'Microsoft JhengHei','微軟正黑體',system-ui,sans-serif; }
+  .mb-hint.show { opacity: 1; transform: translate(-50%, 0); }
+}
+</style>
+<style id="avg-rate-b234-style">
+.travel-screen {
+  position: relative;
+  background: #f5f5f5;
+  font-family: 'Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',system-ui,-apple-system,sans-serif;
+  color: #1f2328;
+}
+.travel-screen .body:after { display: none !important; content: none !important; }
+.fx-view {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.fx-view[hidden] { display: none !important; }
+
+/* Status bar */
+.ios-status {
+  flex: none;
+  height: 44px;
+  padding: 12px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-sizing: border-box;
+  user-select: none;
+}
+.ios-status.light { color: #fff; }
+.ios-status.dark { color: #111; }
+.ios-status .ios-icons { display: flex; align-items: center; gap: 5px; }
+.ios-status .bat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 13px;
+  padding: 0 4px;
+  border-radius: 3.5px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+.ios-status.light .bat { background: #fff; color: #9a0036; }
+.ios-status.dark .bat { background: #111; color: #fff; }
+
+/* Home indicator */
+.ios-home-bar {
+  flex: none;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+.ios-home-bar span {
+  width: 126px;
+  height: 4.5px;
+  border-radius: 4px;
+  background: #18181b;
+}
+
+/* ========== Screen 1: BOT Side Menu ========== */
+#view-menu { background: #6c1130; }
+.bot-menu-shell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.bot-home-peek {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #9a0036 0%, #9a0036 225px, #f2f2f3 225px, #f2f2f3 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.bot-home-peek::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 10, 14, 0.56);
+}
+.peek-status {
+  width: 100%;
+  height: 44px;
+  padding: 12px 18px 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+.peek-status .bat-sm {
+  background: #fff;
+  color: #444;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.peek-logout {
+  margin: 4px 12px 14px 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.peek-pay {
+  margin: 6px 14px 20px 0;
+  text-align: center;
+  color: #fff;
+  font-size: 11px;
+}
+.peek-pay-box {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: 8px;
+  margin: 0 auto 4px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.peek-cards {
+  width: 100%;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.peek-card {
+  width: 102px;
+  background: #fff;
+  border-radius: 10px 0 0 10px;
+  padding: 10px 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  color: #1f2328;
+  font-size: 11px;
+}
+.peek-card .big { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+.peek-rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 7px 0;
+  font-weight: 700;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.peek-gold {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f5c542;
+  color: #2b2100;
+  font-size: 11px;
+  font-weight: 800;
+}
+.peek-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 60px;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 12px;
+  font-size: 10px;
+  color: #6b7280;
+  box-sizing: border-box;
+}
+
+.bot-drawer {
+  position: relative;
+  z-index: 2;
+  width: 72.5%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 0 24px rgba(0,0,0,0.22);
+}
+.drawer-status {
+  flex: none;
+  height: 44px;
+  padding: 12px 16px 0 24px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+  background: #fff;
+  box-sizing: border-box;
+}
+.drawer-fx-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 12px 18px;
+  border-bottom: 1px solid #ececef;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1f2328;
+}
+.drawer-fx-head .chev-up {
+  margin-left: auto;
+  color: #b41e47;
+  display: grid;
+  place-items: center;
+}
+.drawer-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: thin;
+}
+.drawer-list::-webkit-scrollbar { width: 3px; }
+.drawer-list::-webkit-scrollbar-thumb { background: #e2d3d9; border-radius: 4px; }
+.drawer-item {
+  width: 100%;
+  border: 0 !important;
+  border-bottom: 1px solid #ededf0 !important;
+  border-radius: 0 !important;
+  background: #fff;
+  color: #27272a !important;
+  padding: 13px 16px 13px 38px;
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: background 0.15s;
+}
+.drawer-item:hover { background: #faf5f7; }
+.drawer-item:focus-visible { outline: 2px solid #9a0036; outline-offset: -2px; }
+.drawer-item.target-item {
+  background: #fdf2f6;
+  color: #9a0036 !important;
+  font-weight: 800;
+  position: relative;
+}
+.drawer-item.target-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #9a0036;
+}
+.drawer-item.target-item:hover { background: #fae4ec; }
+.drawer-item .item-chev {
+  color: #9a0036;
+  font-size: 18px;
+  line-height: 1;
+  flex: none;
+}
+.drawer-item.target-item .pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b91c4c;
+  margin-left: 6px;
+  vertical-align: middle;
+  box-shadow: 0 0 0 0 rgba(185, 28, 76, 0.55);
+  animation: fx-pulse 1.8s infinite;
+}
+@keyframes fx-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(185, 28, 76, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(185, 28, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(185, 28, 76, 0); }
+}
+.drawer-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px 18px;
+  border-top: 1px solid #ececef;
+  background: #fff;
+}
+.drawer-ver {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #52525b;
+}
+.drawer-safe {
+  border: 0 !important;
+  background: transparent;
+  color: #9a0036 !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ========== BOT Top Header (B2 / B3 / B4) ========== */
+.bot-app-header {
+  flex: none;
+  background: linear-gradient(135deg, #980036 0%, #b51b47 100%);
+  color: #fff;
+}
+.bot-header-row {
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.bot-header-row h2 {
+  margin: 0 auto;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+.bot-hback {
+  position: absolute;
+  left: 6px;
+  width: 40px;
+  height: 40px;
+  border: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50% !important;
+}
+.bot-hback:hover { background: rgba(255,255,255,0.14) !important; }
+.bot-hback:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.bot-switch-pill {
+  position: absolute;
+  right: 10px;
+  border: 1.2px solid rgba(255,255,255,0.85) !important;
+  background: transparent !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.bot-switch-pill:hover { background: rgba(255,255,255,0.16) !important; }
+
+/* Stepper (1 -- 2 like B3上 / B4) */
+.fx-stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0 8px;
+  background: #f5f5f5;
+}
+.fx-step-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #d4d4d8;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.fx-step-dot.active { background: #a81c46; }
+.fx-step-line {
+  width: 56px;
+  height: 2px;
+  background: #d4d4d8;
+  margin: 0 4px;
+}
+
+/* Scrollable body for B3 & B4 */
+.fx-scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 14px 24px;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+}
+.fx-scroll-body::-webkit-scrollbar { width: 4px; }
+.fx-scroll-body::-webkit-scrollbar-thumb { background: #d4c3ca; border-radius: 8px; }
+
+/* Average Rate Summary Card inside B3 & B4 */
+.fx-avg-card {
+  background: #fff;
+  border: 1px solid #e2d5da;
+  border-left: 4px solid #9a0036;
+  border-radius: 10px;
+  padding: 12px 13px;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+}
+.fx-avg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.fx-avg-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #9a0036;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fx-avg-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #52525b;
+  background: #f4f4f5;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.fx-avg-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 6px;
+}
+.fx-avg-val {
+  font-size: 21px;
+  font-weight: 900;
+  color: #9a0036;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+}
+.fx-avg-formula {
+  font-size: 11px;
+  font-weight: 600;
+  color: #3f3f46;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fx-avg-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #e5e7eb;
+  font-size: 11px;
+  color: #6b7280;
+}
+.fx-avg-link {
+  border: 0 !important;
+  background: transparent !important;
+  color: #9a0036 !important;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* Form fields matching B3上 / B3下 / B4 */
+.fx-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fx-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fx-field-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f2328;
+  margin: 0;
+}
+.fx-rate-link {
+  border: 0 !important;
+  background: transparent !important;
+  color: #9a0036 !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+}
+.fx-pair-box {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 10px;
+}
+.fx-ccy-box {
+  height: 44px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+}
+.fx-ccy-box.is-disabled {
+  background: #ececef;
+  color: #27272a;
+}
+.fx-flag {
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  flex: none;
+  display: inline-flex;
+}
+.fx-flag svg { width: 100%; height: 100%; display: block; }
+.travel-screen .fx-ccy-select {
+  flex: 1;
+  min-width: 0;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: 13.5px !important;
+  font-weight: 700;
+  color: #1f2328;
+  padding: 0 18px 0 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.fx-ccy-fixed {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f2328;
+}
+.fx-box-chev {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #9a0036;
+}
+.travel-screen .fx-amt-input {
+  width: 100%;
+  height: 44px;
+  min-height: 44px !important;
+  border: 1px solid #d4d4d8 !important;
+  border-radius: 8px !important;
+  background: #fff;
+  color: #1f2328;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 14px !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  box-sizing: border-box;
+}
+.fx-sub-hint {
+  font-size: 11.5px;
+  color: #3f3f46;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.fx-or {
+  text-align: center;
+  font-size: 13px;
+  color: #3f3f46;
+  margin: -2px 0;
+}
+
+.fx-warn-banner {
+  background: #fef5df;
+  border: 1px solid #edd08c;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #3f3f46;
+}
+.fx-warn-tri {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background: #e09119;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+}
+
+.travel-screen .fx-acct-select {
+  width: 100%;
+  height: 44px;
+  min-height: 44px !important;
+  border: 1px solid #d4d4d8 !important;
+  border-radius: 8px !important;
+  background: #fff;
+  color: #1f2328;
+  padding: 0 34px 0 11px;
+  font-family: inherit;
+  font-size: 13.5px !important;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.fx-select-wrap { position: relative; }
+.fx-select-chev {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #9a0036;
+}
+
+.fx-id-box {
+  height: 44px;
+  border-radius: 8px;
+  background: #e2e2e5;
+  color: #27272a;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.fx-nature-list {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #ececef;
+  overflow: hidden;
+}
+.fx-nature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-bottom: 1px solid #f0f0f2;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1f2328;
+  cursor: pointer;
+  user-select: none;
+}
+.fx-nature-item:last-child { border-bottom: 0; }
+.travel-screen .fx-nature-item input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  margin: 0;
+  border: 1.6px solid #b8bdc4 !important;
+  border-radius: 50% !important;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+}
+.travel-screen .fx-nature-item input[type="radio"]:checked {
+  border-color: #9a0036 !important;
+}
+.travel-screen .fx-nature-item input[type="radio"]:checked::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9a0036;
+}
+
+/* XLSX records card inside B3 & B4 */
+.fx-records-box {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fx-records-hd {
+  padding: 9px 12px;
+  background: #fafafa;
+  border-bottom: 1px solid #ececef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #27272a;
+}
+.fx-records-hd small {
+  font-size: 10.5px;
+  color: #71717a;
+  font-weight: 500;
+}
+.fx-rec-row {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f2f2f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.fx-rec-row:last-child { border-bottom: 0; }
+.fx-rec-left b { display: block; color: #1f2328; font-size: 12px; }
+.fx-rec-left span { color: #71717a; font-size: 10.5px; }
+.fx-rec-right { text-align: right; }
+.fx-rec-right b { display: block; color: #1f2328; font-size: 12px; }
+.fx-rec-right span { color: #9a0036; font-size: 10.5px; font-weight: 600; }
+
+/* Bottom CTA button */
+.fx-bottom-cta {
+  flex: none;
+  padding: 10px 14px 6px;
+  background: #fff;
+  border-top: 1px solid #e4e4e7;
+}
+.fx-next-btn {
+  width: 100%;
+  height: 46px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #3f3b3a !important;
+  color: #fff !important;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.fx-next-btn:hover { background: #292625 !important; }
+
+/* ========== B2 Modal Overlay (matching B2.jpg) ========== */
+.b2-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 10, 14, 0.56);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.b2-scrim[hidden] { display: none !important; }
+.b2-dialog {
+  width: 100%;
+  max-height: 88%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 16px 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.b2-dialog h3 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1f2328;
+}
+.b2-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 4px 0 16px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: #27272a;
+}
+.b2-list li { margin-bottom: 10px; }
+.b2-list li:last-child { margin-bottom: 4px; }
+.b2-ok-btn {
+  margin-top: 12px;
+  width: 100%;
+  height: 44px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #3f3b3a !important;
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  flex: none;
+}
+.b2-ok-btn:hover { background: #262322 !important; }
+
+/* ========== Info Sheet & Toast ========== */
+.fx-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  z-index: 45;
+}
+.fx-sheet-scrim[hidden], .fx-sheet[hidden] { display: none !important; }
+.fx-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 76%;
+  background: #fff;
+  border-radius: 18px 18px 0 0;
+  z-index: 46;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 30px rgba(15,23,42,0.22);
+  overflow: hidden;
+}
+.fx-sheet-hd {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid #ebecef;
+}
+.fx-sheet-hd h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+.fx-sheet-x {
+  width: 30px;
+  height: 30px;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #f3f4f6 !important;
+  color: #4b5563 !important;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.h-ccy-opt {
+  width: 100%;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #1f2328 !important;
+  padding: 10px 12px;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.h-ccy-opt:last-child { margin-bottom: 0; }
+.h-ccy-opt:hover { border-color: #9a0036 !important; background: #fcf7f9 !important; }
+.h-ccy-opt.selected { border-color: #9a0036 !important; background: #fdf2f6 !important; }
+.h-ccy-opt .opt-txt { flex: 1; font-size: 14px; font-weight: 700; color: #1f2328; }
+.h-ccy-opt .opt-check { color: #9a0036; font-weight: 900; font-size: 15px; }
+.fx-sheet-bd {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 13px 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: #374151;
+}
+.fx-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translate(-50%, 14px);
+  max-width: calc(100% - 36px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px 14px;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 55;
+  text-align: center;
+}
+.fx-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+</style>
+<style id="ctbc-history-style">
+/* Header action links beside 我要買 / 我要賣 */
+.fx-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fx-head-sep {
+  color: #d4d4d8;
+  font-size: 12px;
+  line-height: 1;
+}
+.fx-hist-link {
+  border: 0 !important;
+  background: transparent !important;
+  color: #9a0036 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fx-hist-link:hover { color: #700027 !important; }
+
+/* View 4: 換匯記錄/平均成交匯率 (中信平均匯率1.jpg & 中信平均匯率2.jpg) */
+.ctbc-view {
+  background: #f5f7f8;
+}
+.ctbc-header {
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid #eef0f2;
+}
+.ctbc-hrow {
+  height: 46px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.ctbc-hrow h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #1f2328;
+  letter-spacing: 0.2px;
+}
+.ctbc-back {
+  position: absolute;
+  left: 6px;
+  width: 38px;
+  height: 38px;
+  border: 0 !important;
+  background: transparent !important;
+  color: #1f2328 !important;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50% !important;
+}
+.ctbc-back:hover { background: #f3f4f6 !important; }
+
+.ctbc-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #fff;
+  scrollbar-width: thin;
+}
+.ctbc-scroll::-webkit-scrollbar { width: 4px; }
+.ctbc-scroll::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 8px; }
+
+/* Currency selectors */
+.ctbc-pair-panel {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+}
+.ctbc-ccy-btn {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #d5dbe2 !important;
+  border-radius: 8px !important;
+  background: #fff;
+  color: #1f2328 !important;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.ctbc-ccy-btn:hover { border-color: #9a0036 !important; }
+.ctbc-ccy-lbl {
+  font-size: 13.5px;
+  color: #374151;
+  flex: none;
+}
+.ctbc-ccy-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #111827;
+  flex: 1;
+}
+.ctbc-ccy-chev {
+  color: #9a0036;
+  display: grid;
+  place-items: center;
+}
+
+.ctbc-divider-band {
+  height: 8px;
+  background: #f5f5f7;
+}
+
+/* Period tabs */
+.ctbc-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border-bottom: 1px solid #ebecef;
+}
+.travel-screen .ctbc-tab {
+  border: 0 !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #374151 !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 12px 4px 10px;
+}
+.travel-screen .ctbc-tab.active {
+  background: transparent !important;
+  color: #9a0036 !important;
+  font-weight: 800;
+  border-bottom-color: #f4b400 !important;
+}
+
+/* State 1: Date form (中信平均匯率1.jpg) */
+.ctbc-form-wrap {
+  padding: 16px 14px 18px;
+  background: #fff;
+}
+.ctbc-date-field {
+  position: relative;
+  height: 44px;
+  border: 1px solid #d5dbe2;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+.ctbc-date-field span.disp {
+  font-size: 14px;
+  color: #1f2328;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-date-field span.disp.is-empty { color: #71717a; }
+.travel-screen .ctbc-date-field input[type="date"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+  opacity: 0;
+  cursor: pointer;
+  border: 0 !important;
+}
+.ctbc-date-hint {
+  text-align: right;
+  font-size: 11.5px;
+  color: #52525b;
+  margin: -2px 0 16px;
+}
+.ctbc-search-btn {
+  width: 100%;
+  height: 46px;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #9a0036 !important;
+  color: #fff !important;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.ctbc-search-btn:hover { background: #7f002d !important; }
+.ctbc-preset-row {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+.ctbc-preset-link {
+  border: 0 !important;
+  background: transparent !important;
+  color: #9a0036 !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 0;
+  text-decoration: underline;
+}
+
+/* State 2: Result view (中信平均匯率2.jpg) */
+.ctbc-res-searchbar {
+  padding: 12px 14px 10px;
+  background: #fff;
+}
+.ctbc-range-pill {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #d5dbe2 !important;
+  border-radius: 6px !important;
+  background: #fff;
+  color: #1f2328 !important;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-range-pill:hover { border-color: #9a0036 !important; }
+
+.ctbc-sum-card {
+  margin: 4px 14px 14px;
+  width: calc(100% - 28px);
+  border: 1px solid #d5dbe2 !important;
+  border-radius: 8px !important;
+  background: #fff;
+  padding: 12px 30px 12px 13px;
+  text-align: left;
+  position: relative;
+  display: block;
+}
+.ctbc-sum-card:hover { border-color: #9a0036 !important; }
+.ctbc-sum-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.ctbc-sum-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #9a0036;
+}
+.ctbc-sum-rate {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #9a0036;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-help-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.3px solid #9a0036;
+  color: #9a0036;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+.ctbc-sum-spot {
+  font-size: 12.5px;
+  color: #1f2937;
+  font-weight: 600;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-sum-time {
+  font-size: 11px;
+  color: #8c96a0;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-sum-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9a0036;
+  display: grid;
+  place-items: center;
+}
+
+/* Ledger table (中信平均匯率2.jpg) */
+.ctbc-ledger-head {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid #f0f0f2;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+  background: #fafafa;
+}
+.ctbc-ledger-head .h-amt { text-align: right; }
+.ctbc-row {
+  border-bottom: 1px solid #ebecef;
+  background: #fff;
+}
+.ctbc-row-btn {
+  width: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+  color: #1f2328 !important;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 8px;
+  text-align: left;
+  align-items: start;
+}
+.ctbc-row-btn:hover { background: #fcf7f9; }
+.ctbc-date {
+  font-size: 13px;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+.ctbc-pair {
+  display: grid;
+  grid-template-columns: 50px auto;
+  align-items: center;
+  column-gap: 10px;
+}
+.ctbc-pair .cl {
+  font-size: 13.5px;
+  color: #1f2328;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.ctbc-pair .pa {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: #cbd5e1;
+  display: grid;
+  place-items: center;
+}
+.ctbc-deal {
+  font-size: 11.5px;
+  color: #8c96a0;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-amts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 13.5px;
+  color: #1f2328;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.ctbc-amt-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ctbc-rchev {
+  color: #9a0036;
+  transition: transform 0.2s;
+  display: grid;
+  place-items: center;
+}
+.ctbc-row.open .ctbc-rchev { transform: rotate(180deg); }
+.ctbc-row-detail {
+  padding: 8px 14px 12px 62px;
+  background: #faf6f8;
+  border-top: 1px dashed #ecdfe5;
+  font-size: 12px;
+  color: #4b5563;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.ctbc-row-detail b { color: #1f2328; }
+.ctbc-empty {
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.65;
+}
+
+/* Bottom CTA bar inside 換匯記錄/平均成交匯率 to return to 買外幣 or 賣外幣 */
+.ctbc-bottom-cta {
+  flex: none;
+  padding: 10px 14px 6px;
+  background: #fff;
+  border-top: 1px solid #e4e4e7;
+  display: block;
+}
+.travel-screen .ctbc-ret-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: 1.5px solid #9a0036 !important;
+  background: #fff !important;
+  color: #9a0036 !important;
+}
+.travel-screen .ctbc-ret-btn:hover {
+  background: #fdf2f6 !important;
+}
+.travel-screen .ctbc-ret-btn.primary {
+  background: #9a0036 !important;
+  color: #fff !important;
+}
+.travel-screen .ctbc-ret-btn.primary:hover {
+  background: #7f002d !important;
+}
+
+/* Remarks section (中信平均匯率1.jpg & 2.jpg) */
+.ctbc-remarks {
+  padding: 16px 14px 22px;
+  background: #f5f5f7;
+  color: #3f3f46;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+.ctbc-remarks-title {
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #1f2328;
+}
+.ctbc-remarks ol {
+  margin: 0;
+  padding-left: 16px;
+}
+.ctbc-remarks li { margin-bottom: 5px; }
+</style>
+</head><body><div class="bot-topbar"><div class="bot-topbar-row"><a class="bot-back" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>返回</a><a class="bot-brand" href="index.html">外匯體驗點子商城</a><span class="nav-actions" id="nav-actions"></span></div></div><div class="travel-stage lv2-stage">
+  <div class="phone lv2-device" aria-label="手機互動原型">
+    <div class="travel-screen" id="fx-app">
+
+      <!-- ===== View 1: BOT 側邊外匯選單 ===== -->
+      <section class="fx-view" id="view-menu" aria-label="臺銀行動銀行外匯選單">
+        <div class="bot-menu-shell">
+          <div class="bot-home-peek" aria-hidden="true">
+            <div class="peek-status">
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.2" height="4" rx=".6"/><rect x="3.5" y="4" width="2.2" height="6" rx=".6"/><rect x="7" y="2" width="2.2" height="8" rx=".6"/><rect x="10.5" y="0" width="2.2" height="10" rx=".6"/></svg>
+              <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a11 11 0 0 1 14 0"/><path d="M3.8 7a7 7 0 0 1 8.4 0"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span class="bat-sm">84</span>
+            </div>
+            <div class="peek-logout">登出</div>
+            <div class="peek-pay">
+              <div class="peek-pay-box">pay</div>
+              臺銀支付
+            </div>
+            <div class="peek-cards">
+              <div class="peek-card">
+                <div style="display:flex;justify-content:space-between;color:#6b7280;font-size:10px;margin-bottom:6px"><span>外幣</span><span>更多 &gt;</span></div>
+                <div style="text-align:right;font-size:10px;color:#6b7280">元</div>
+                <div class="big">9,482</div>
+                <div class="big" style="margin-top:2px">0,000</div>
+              </div>
+              <div class="peek-card" style="text-align:center">
+                <div class="peek-gold">黃金存摺</div>
+              </div>
+              <div class="peek-card">
+                <div style="font-size:10px;color:#6b7280;text-align:center">本行賣出</div>
+                <div class="peek-rate-row"><span>33.195</span><span style="color:#a16207">~</span></div>
+                <div class="peek-rate-row"><span>4.965</span><span style="color:#a16207">~</span></div>
+              </div>
+            </div>
+            <div class="peek-bottom">轉帳/繳費稅</div>
+          </div>
+
+          <div class="bot-drawer">
+            <div class="drawer-status">9:45</div>
+            <div class="drawer-fx-head">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="11" r="6.2" fill="#e5a0b4"/>
+                <text x="10.5" y="14" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9a0036">¥</text>
+                <circle cx="17.5" cy="17.5" r="6.5" fill="#9a0036"/>
+                <text x="17.5" y="20.6" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff">$</text>
+                <path d="M19 6.5a5 5 0 0 1 3 4" stroke="#9a0036" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 21.5a5 5 0 0 1-3-4" stroke="#c85c7f" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>外匯</span>
+              <span class="chev-up" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+              </span>
+            </div>
+            <nav class="drawer-list" aria-label="外匯功能清單">
+              <button type="button" class="drawer-item target-item" id="menu-buy-fx">
+                <span>買外幣 (結購)<span class="pulse-dot" aria-hidden="true"></span></span>
+                <span class="item-chev" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="drawer-item target-item" id="menu-sell-fx">
+                <span>賣外幣 (結售)<span class="pulse-dot" aria-hidden="true"></span></span>
+                <span class="item-chev" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="drawer-item" data-menu-other="外匯轉帳 (限本行帳戶)">外匯轉帳 (限本行帳戶)</button>
+              <button type="button" class="drawer-item" data-menu-other="異幣轉換 (同帳號)">異幣轉換 (同帳號)</button>
+              <button type="button" class="drawer-item" data-menu-other="外匯存款餘額查詢">外匯存款餘額查詢</button>
+              <button type="button" class="drawer-item" data-menu-other="外匯存款往來明細查詢">外匯存款往來明細查詢</button>
+              <button type="button" class="drawer-item" data-menu-other="活期存款轉存定期存款">活期存款轉存定期存款</button>
+              <button type="button" class="drawer-item" data-menu-other="新臺幣存款轉外匯定期存款">新臺幣存款轉外匯定期存款</button>
+              <button type="button" class="drawer-item" data-menu-other="定期存款查詢/變更/解約">定期存款查詢/變更/解約</button>
+              <button type="button" class="drawer-item" data-menu-other="外匯匯出匯款">外匯匯出匯款</button>
+              <button type="button" class="drawer-item" data-menu-other="外匯水單/交易憑證查詢">外匯水單/交易憑證查詢</button>
+              <button type="button" class="drawer-item" data-menu-other="線上結匯 Easy 購">線上結匯 Easy 購</button>
+              <button type="button" class="drawer-item" data-menu-other="線上結匯 Easy 購交易紀錄查詢">線上結匯 Easy 購交易紀錄查詢</button>
+            </nav>
+            <div class="drawer-footer">
+              <div class="drawer-ver">APP 1.4.4<br>iOS 27.2.1</div>
+              <button type="button" class="drawer-safe" data-menu-other="安全鯨管家">安全鯨管家 <span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="ios-home-bar" style="background:linear-gradient(90deg,#fff 72.5%,#6e6e70 72.5%);"><span></span></div>
+      </section>
+
+      <!-- ===== View 2: 買外幣（結購）— B2 -> B3上 / B3下 ===== -->
+      <section class="fx-view" id="view-buy" hidden aria-label="買外幣（結購）">
+        <header class="bot-app-header">
+          <div class="ios-status light">
+            <span>11:30</span>
+            <span class="ios-icons">
+              <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="6" width="2.4" height="4" rx=".6"/><rect x="4" y="4" width="2.4" height="6" rx=".6"/><rect x="8" y="2" width="2.4" height="8" rx=".6"/><rect x="12" y="0" width="2.4" height="10" rx=".6"/></svg>
+              <svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a11 11 0 0 1 14 0"/><path d="M3.8 7a7 7 0 0 1 8.4 0"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span class="bat">80</span>
+            </span>
+          </div>
+          <div class="bot-header-row">
+            <button type="button" class="bot-hback" id="b-back" aria-label="返回外匯選單">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h2>買外幣 (結購)</h2>
+            <button type="button" class="bot-switch-pill" id="b-to-sell">賣外幣</button>
+          </div>
+        </header>
+
+        <div class="fx-stepper" aria-label="交易步驟">
+          <span class="fx-step-dot active">1</span>
+          <span class="fx-step-line"></span>
+          <span class="fx-step-dot">2</span>
+        </div>
+
+        <div class="fx-scroll-body" id="b-scroll">
+          <!-- B3上區塊：已移除上方結購平均成交匯率區塊；牌價查詢旁新增「換匯記錄/平均成交匯率」按鈕 -->
+          <div class="fx-field-group">
+            <div class="fx-field-head">
+              <span class="fx-field-label">我要買</span>
+              <span class="fx-head-actions">
+                <button type="button" class="fx-rate-link" id="b-rate-query">牌價查詢</button>
+                <span class="fx-head-sep" aria-hidden="true">|</span>
+                <button type="button" class="fx-hist-link" id="b-open-history">換匯記錄/平均成交匯率</button>
+              </span>
+            </div>
+            <div class="fx-pair-box">
+              <div class="fx-ccy-box">
+                <span class="fx-flag" id="b-ccy-flag"></span>
+                <select id="b-ccy" class="fx-ccy-select" aria-label="選擇買進外幣幣別">
+                  <option value="USD">美金 USD</option>
+                  <option value="JPY" selected>日圓 JPY</option>
+                  <option value="EUR">歐元 EUR</option>
+                  <option value="CNY">人民幣 CNY</option>
+                  <option value="GBP">英鎊 GBP</option>
+                  <option value="ZAR">南非幣 ZAR</option>
+                  <option value="AUD">澳幣 AUD</option>
+                  <option value="NZD">紐元 NZD</option>
+                  <option value="CAD">加拿大幣 CAD</option>
+                  <option value="CHF">瑞士法郎 CHF</option>
+                  <option value="HKD">港幣 HKD</option>
+                  <option value="SEK">瑞典幣 SEK</option>
+                  <option value="SGD">新加坡幣 SGD</option>
+                </select>
+                <span class="fx-box-chev" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                </span>
+              </div>
+              <input type="text" inputmode="numeric" id="b-fcy-amt" class="fx-amt-input" placeholder="請輸入外幣金額" aria-label="買進外幣金額">
+            </div>
+            <div class="fx-sub-hint" id="b-rate-hint">牌告匯率 0.2069 報價時間 23:20:50</div>
+          </div>
+
+          <div class="fx-or">或</div>
+
+          <div class="fx-field-group">
+            <span class="fx-field-label">轉出金額</span>
+            <div class="fx-pair-box">
+              <div class="fx-ccy-box is-disabled">
+                <span class="fx-flag" id="b-twd-flag"></span>
+                <span class="fx-ccy-fixed">新臺幣</span>
+              </div>
+              <input type="text" inputmode="numeric" id="b-twd-amt" class="fx-amt-input" placeholder="請輸入臺幣金額" aria-label="轉出新臺幣金額">
+            </div>
+            <div class="fx-sub-hint">結購金額不得小於等值新臺幣 1,000 元</div>
+          </div>
+
+          <div class="fx-warn-banner">
+            <span class="fx-warn-tri" aria-hidden="true">!</span>
+            <span>試算僅供參考，實際匯率以交易完成時間為準。</span>
+          </div>
+
+          <div class="fx-field-group">
+            <label class="fx-field-label" for="b-from-acct">新臺幣轉出帳戶</label>
+            <div class="fx-select-wrap">
+              <select id="b-from-acct" class="fx-acct-select">
+                <option value="">請選擇帳號</option>
+                <option value="004-001-123456">004-001-123456（新臺幣活期儲蓄存款）</option>
+                <option value="004-001-654321">004-001-654321（新臺幣綜合存款）</option>
+              </select>
+              <span class="fx-select-chev" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="fx-field-group">
+            <label class="fx-field-label" for="b-to-acct">外匯轉入帳戶</label>
+            <div class="fx-select-wrap">
+              <select id="b-to-acct" class="fx-acct-select">
+                <option value="">請選擇帳號</option>
+                <option value="003-••••-5678">003-••••-5678（外匯活期存款）</option>
+                <option value="003-••••-9123">003-••••-9123（外匯綜合存款）</option>
+              </select>
+              <span class="fx-select-chev" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- B3下區塊：結匯申報警語 / 結匯人身分別 / 交易性質 -->
+          <div class="fx-warn-banner">
+            <span class="fx-warn-tri" aria-hidden="true">!</span>
+            <span>利用網際網路辦理新臺幣結匯申報，經本行查獲有申報不實情形者，其日後辦理新臺幣結匯申報事宜，需至營業櫃檯辦理。</span>
+          </div>
+
+          <div class="fx-field-group">
+            <span class="fx-field-label">結匯人身分別</span>
+            <div class="fx-id-box">個人 (持國民身分證者)</div>
+          </div>
+
+          <div class="fx-field-group">
+            <span class="fx-field-label">交易性質</span>
+            <div class="fx-nature-list" role="radiogroup" aria-label="交易性質">
+              <label class="fx-nature-item"><input type="radio" name="bNature" value="1"><span>結購外匯存款，不再匯出</span></label>
+              <label class="fx-nature-item"><input type="radio" name="bNature" value="2"><span>結購外匯存款為國內貨款之支付</span></label>
+              <label class="fx-nature-item"><input type="radio" name="bNature" value="3"><span>結購外匯存款購買國內外幣保單、基金及債券</span></label>
+              <label class="fx-nature-item"><input type="radio" name="bNature" value="4"><span>國內贍家、捐贈、繼承等移轉支出</span></label>
+              <label class="fx-nature-item"><input type="radio" name="bNature" value="5"><span>結購外匯存款為國內外幣借款</span></label>
+              <label class="fx-nature-item"><input type="radio" name="bNature" value="6"><span>結購外匯存款為國內外幣還款</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="fx-bottom-cta">
+          <button type="button" class="fx-next-btn" id="b-next">下一步</button>
+        </div>
+        <div class="ios-home-bar"><span></span></div>
+
+        <!-- B2 注意事項 Modal -->
+        <div class="b2-scrim" id="b2-modal" hidden role="dialog" aria-modal="true" aria-labelledby="b2-title">
+          <div class="b2-dialog">
+            <h3 id="b2-title">注意事項</h3>
+            <ul class="b2-list">
+              <li>請注意：未持有中華民國國民身分證、臺灣地區相關居留證或外僑居留證者，依規定不得進行網路銀行各項外匯交易。</li>
+              <li>依主管機關規定：每人每日新臺幣結購人民幣存入外匯存款限額係與其他在臨櫃及網路交易之外匯存款提領外幣兌換為人民幣存款（異幣換匯）及以新臺幣結購人民幣辦理匯出匯款合併計算，且不得逾人民幣二萬元。</li>
+              <li>本行綜合存款之定期存款質借及透支計息方式係採日曆日，動支後當日即開始計息，如不欲動用質借，請即透過「網路櫃檯」申請或親至原開戶行辦理。</li>
+              <li>本交易限「本行營業日」首次一般匯率掛牌後之營業時間（至本行系統時間 15 點 30 分）及非營業時間「16:30至23:00」內交易。（非營業時間「16:30至23:00」結匯服務之每筆或累積結匯交易金額限制為未達等值新臺幣五十萬元，且結匯金額併計入「次一營業日」之央行申報累積結匯金額。）</li>
+              <li>當交易匯率出現異常或波動過大時，本行有權暫時停止網路交易，如有急需，請洽分行辦理。</li>
+            </ul>
+            <button type="button" class="b2-ok-btn" id="b2-confirm">確定</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View 3: 賣外幣（結售）— B4 ===== -->
+      <section class="fx-view" id="view-sell" hidden aria-label="賣外幣（結售）">
+        <header class="bot-app-header">
+          <div class="ios-status light">
+            <span>11:31</span>
+            <span class="ios-icons">
+              <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="6" width="2.4" height="4" rx=".6"/><rect x="4" y="4" width="2.4" height="6" rx=".6"/><rect x="8" y="2" width="2.4" height="8" rx=".6"/><rect x="12" y="0" width="2.4" height="10" rx=".6"/></svg>
+              <svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a11 11 0 0 1 14 0"/><path d="M3.8 7a7 7 0 0 1 8.4 0"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span class="bat">80</span>
+            </span>
+          </div>
+          <div class="bot-header-row">
+            <button type="button" class="bot-hback" id="s-back" aria-label="返回外匯選單">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h2>賣外幣 (結售)</h2>
+            <button type="button" class="bot-switch-pill" id="s-to-buy">買外幣</button>
+          </div>
+        </header>
+
+        <div class="fx-stepper" aria-label="交易步驟">
+          <span class="fx-step-dot active">1</span>
+          <span class="fx-step-line"></span>
+          <span class="fx-step-dot">2</span>
+        </div>
+
+        <div class="fx-scroll-body" id="s-scroll">
+          <!-- B4 區塊：已移除上方結售平均成交匯率區塊；牌價查詢旁新增「換匯記錄/平均成交匯率」按鈕 -->
+          <div class="fx-field-group">
+            <label class="fx-field-label" for="s-from-acct">外匯轉出帳戶</label>
+            <div class="fx-select-wrap">
+              <select id="s-from-acct" class="fx-acct-select">
+                <option value="">請選擇帳戶</option>
+                <option value="003-••••-5678">003-••••-5678（外匯活期存款）</option>
+                <option value="003-••••-9123">003-••••-9123（外匯綜合存款）</option>
+              </select>
+              <span class="fx-select-chev" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="fx-field-group">
+            <label class="fx-field-label" for="s-to-acct">新臺幣轉入帳戶</label>
+            <div class="fx-select-wrap">
+              <select id="s-to-acct" class="fx-acct-select">
+                <option value="">請選擇帳戶</option>
+                <option value="004-001-123456">004-001-123456（新臺幣活期儲蓄存款）</option>
+                <option value="004-001-654321">004-001-654321（新臺幣綜合存款）</option>
+              </select>
+              <span class="fx-select-chev" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="fx-field-group">
+            <div class="fx-field-head">
+              <span class="fx-field-label">我要賣</span>
+              <span class="fx-head-actions">
+                <button type="button" class="fx-rate-link" id="s-rate-query">牌價查詢</button>
+                <span class="fx-head-sep" aria-hidden="true">|</span>
+                <button type="button" class="fx-hist-link" id="s-open-history">換匯記錄/平均成交匯率</button>
+              </span>
+            </div>
+            <div class="fx-pair-box">
+              <div class="fx-ccy-box">
+                <span class="fx-flag" id="s-ccy-flag"></span>
+                <select id="s-ccy" class="fx-ccy-select" aria-label="選擇賣出外幣幣別">
+                  <option value="" selected>請選擇幣別</option>
+                  <option value="USD">美金 USD</option>
+                  <option value="JPY">日圓 JPY</option>
+                  <option value="EUR">歐元 EUR</option>
+                  <option value="CNY">人民幣 CNY</option>
+                  <option value="GBP">英鎊 GBP</option>
+                  <option value="ZAR">南非幣 ZAR</option>
+                  <option value="AUD">澳幣 AUD</option>
+                  <option value="NZD">紐元 NZD</option>
+                  <option value="CAD">加拿大幣 CAD</option>
+                  <option value="CHF">瑞士法郎 CHF</option>
+                  <option value="HKD">港幣 HKD</option>
+                  <option value="SEK">瑞典幣 SEK</option>
+                  <option value="SGD">新加坡幣 SGD</option>
+                </select>
+                <span class="fx-box-chev" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                </span>
+              </div>
+              <input type="text" inputmode="numeric" id="s-fcy-amt" class="fx-amt-input" placeholder="請輸入外幣金額" aria-label="賣出外幣金額">
+            </div>
+            <div class="fx-sub-hint" id="s-rate-hint">結售牌告匯率（日圓 JPY）0.2036</div>
+          </div>
+
+          <div class="fx-or">或</div>
+
+          <div class="fx-field-group">
+            <span class="fx-field-label">轉入金額</span>
+            <div class="fx-pair-box">
+              <div class="fx-ccy-box is-disabled">
+                <span class="fx-flag" id="s-twd-flag"></span>
+                <span class="fx-ccy-fixed">新臺幣</span>
+              </div>
+              <input type="text" inputmode="numeric" id="s-twd-amt" class="fx-amt-input" placeholder="請輸入臺幣金額" aria-label="轉入新臺幣金額">
+            </div>
+            <div class="fx-sub-hint">結售金額不得小於等值新臺幣 1,000 元</div>
+          </div>
+
+          <div class="fx-warn-banner">
+            <span class="fx-warn-tri" aria-hidden="true">!</span>
+            <span>試算僅供參考，實際匯率以交易完成時間為準。</span>
+          </div>
+        </div>
+
+        <div class="fx-bottom-cta">
+          <button type="button" class="fx-next-btn" id="s-next">下一步</button>
+        </div>
+        <div class="ios-home-bar"><span></span></div>
+      </section>
+
+      <!-- ===== View 4: 換匯記錄/平均成交匯率 — 參考 中信平均匯率1.jpg & 中信平均匯率2.jpg ===== -->
+      <section class="fx-view ctbc-view" id="view-history" hidden aria-label="換匯記錄/平均成交匯率">
+        <header class="ctbc-header">
+          <div class="ios-status dark">
+            <span>10:48</span>
+            <span class="ios-icons">
+              <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="6" width="2.4" height="4" rx=".6"/><rect x="4" y="4" width="2.4" height="6" rx=".6"/><rect x="8" y="2" width="2.4" height="8" rx=".6"/><rect x="12" y="0" width="2.4" height="10" rx=".6"/></svg>
+              <svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a11 11 0 0 1 14 0"/><path d="M3.8 7a7 7 0 0 1 8.4 0"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span class="bat">89</span>
+            </span>
+          </div>
+          <div class="ctbc-hrow">
+            <button type="button" class="ctbc-back" id="h-back" aria-label="返回前一頁">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+            <h2>換匯記錄/平均成交匯率</h2>
+          </div>
+        </header>
+
+        <div class="ctbc-scroll" id="h-scroll">
+          <!-- 轉出／轉入幣別 -->
+          <div class="ctbc-pair-panel">
+            <button type="button" class="ctbc-ccy-btn" id="h-from-btn" aria-label="轉出幣別">
+              <span class="ctbc-ccy-lbl">轉出幣別</span>
+              <span class="fx-flag" id="h-from-flag"></span>
+              <span class="ctbc-ccy-val" id="h-from-name">新臺幣</span>
+              <span class="ctbc-ccy-chev" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+              </span>
+            </button>
+            <button type="button" class="ctbc-ccy-btn" id="h-to-btn" aria-label="轉入幣別">
+              <span class="ctbc-ccy-lbl">轉入幣別</span>
+              <span class="fx-flag" id="h-to-flag"></span>
+              <span class="ctbc-ccy-val" id="h-to-name">日圓</span>
+              <span class="ctbc-ccy-chev" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="ctbc-divider-band"></div>
+
+          <!-- 近1個月 / 近3個月 / 近6個月 / 自訂 -->
+          <div class="ctbc-tabs" role="tablist" aria-label="查詢區間">
+            <button type="button" class="ctbc-tab" role="tab" data-h-period="1m" aria-selected="false">近1個月</button>
+            <button type="button" class="ctbc-tab" role="tab" data-h-period="3m" aria-selected="false">近3個月</button>
+            <button type="button" class="ctbc-tab" role="tab" data-h-period="6m" aria-selected="false">近6個月</button>
+            <button type="button" class="ctbc-tab active" role="tab" data-h-period="custom" aria-selected="true">自訂</button>
+          </div>
+
+          <!-- 初始查詢表單（中信平均匯率1.jpg） -->
+          <div class="ctbc-form-wrap" id="h-state-form">
+            <div class="ctbc-date-field">
+              <span class="disp is-empty" id="h-start-disp">開始日期</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a0036" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input type="date" id="h-start" aria-label="開始日期">
+            </div>
+            <div class="ctbc-date-field">
+              <span class="disp is-empty" id="h-end-disp">結束日期</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a0036" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input type="date" id="h-end" aria-label="結束日期">
+            </div>
+            <div class="ctbc-date-hint">您可查詢近1年換匯資料，查詢區間最長為6個月</div>
+            <button type="button" class="ctbc-search-btn" id="h-search-btn">搜尋</button>
+          </div>
+
+          <!-- 查詢結果（中信平均匯率2.jpg） -->
+          <div id="h-state-result" hidden>
+            <div class="ctbc-res-searchbar">
+              <button type="button" class="ctbc-range-pill" id="h-edit-range" aria-label="重新選擇查詢區間">
+                <span id="h-range-text">2026/11/09~2026/12/16</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a0036" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </button>
+            </div>
+
+            <button type="button" class="ctbc-sum-card" id="h-sum-card" aria-label="檢視平均成交匯率計算須知">
+              <div class="ctbc-sum-top">
+                <span class="ctbc-sum-title" id="h-sum-title">選取區間平均結購成交匯率</span>
+                <span class="ctbc-sum-rate" id="h-avg-rate">0.2083</span>
+                <span class="ctbc-help-icon" aria-hidden="true">?</span>
+              </div>
+              <div class="ctbc-sum-spot" id="h-spot-line">目前 即期買匯 0.2036，即期賣匯 0.2076</div>
+              <div class="ctbc-sum-time">匯率時間為 2026/12/18 22:48:37</div>
+              <span class="ctbc-sum-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="m9 6 6 6-6 6z"/></svg>
+              </span>
+            </button>
+
+            <div class="ctbc-ledger-head">
+              <span>交易日</span>
+              <span>幣別</span>
+              <span class="h-amt">金額</span>
+            </div>
+            <div id="h-ledger"></div>
+          </div>
+
+          <!-- 備註（對齊 中信平均匯率1.jpg 與 中信平均匯率2.jpg） -->
+          <div class="ctbc-remarks">
+            <p class="ctbc-remarks-title">備註：</p>
+            <ol>
+              <li>本頁資料僅供參考，不得做為「存款餘額證明」或往來憑證之用。</li>
+              <li>若為臨櫃現金換匯交易，帳號將顯示為16個0。</li>
+              <li>歷史匯率資料為本行每日約16時之牌告匯率，資料僅供參考。</li>
+              <li>客戶應自行承擔各項有關外匯兌換限制及損失等風險(包括但不限於價格、匯率、政治、國家的風險)。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="ctbc-bottom-cta" id="h-bottom-cta">
+          <button type="button" class="ctbc-ret-btn primary" id="h-return-trade">買外幣</button>
+        </div>
+
+        <div class="ios-home-bar"><span></span></div>
+      </section>
+
+      <!-- In-phone sheet & toast -->
+      <div class="fx-sheet-scrim" id="fx-sheet-scrim" hidden></div>
+      <div class="fx-sheet" id="fx-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="fx-sheet-title">
+        <div class="fx-sheet-hd">
+          <h3 id="fx-sheet-title">平均成交匯率計算須知</h3>
+          <button type="button" class="fx-sheet-x" id="fx-sheet-x" aria-label="關閉">✕</button>
+        </div>
+        <div class="fx-sheet-bd" id="fx-sheet-bd"></div>
+      </div>
+      <div class="fx-toast" id="fx-toast" role="status" aria-live="polite"></div>
+
+    </div>
+  </div>
+
+  <!-- Right-side info panel -->
+  <aside class="travel-info lv2-info" aria-label="功能說明">
+    <section class="travel-card">
+      <div class="travel-tags"><span>外匯買賣</span><b>APP</b><b>網銀</b></div>
+      <h1>平均成交匯率</h1>
+      <div class="travel-rating" aria-label="開發難易度 3 / 5（示意）">
+        <span>開發難易度</span>
+        <span class="travel-stars" aria-hidden="true"><span class="on">★★★</span><span class="off">★★</span></span>
+      </div>
+      <p>「買外幣 (結購)」及「賣外幣 (結售)」項下，於「牌價查詢」旁提供「換匯記錄/平均成交匯率」入口，點入後分別查詢所選區間內以新臺幣結購或結售外幣之交易明細與平均結購成交匯率或平均結售成交匯率（區間內折合新臺幣總額 ÷ 區間內外幣總額）。</p>
+      <details class="more">
+        <summary>功能特色與效益</summary>
+        <div class="more-body">
+          <ul>
+            <li>買外幣 (結購) 與賣外幣 (結售) 主畫面維持清爽，僅於「牌價查詢」旁新增「換匯記錄/平均成交匯率」按鈕</li>
+            <li>點入後採兩階段查詢介面：先選擇區間並按搜尋，再揭露平均成交匯率、即時牌告與對應交易明細</li>
+            <li>平均結購匯率與平均結售匯率分開計算，無交易紀錄時顯示「--」</li>
+          </ul>
+          <div class="travel-benefit"><strong>期待改善：</strong>避免結購與結售混算及非換匯異動（如外幣轉帳、他行匯入、外幣現鈔存提及利息入帳）造成的理解落差，並降低客訴成本。</div>
+        </div>
+      </details>
+    </section>
+
+    <section class="travel-card lv2-flow">
+      <h2>操作步驟</h2>
+      <button class="travel-flow" data-cost-step="menu" aria-current="step">
+        <span>1</span>
+        <div>
+          <strong>選擇買外幣 (結購) 或賣外幣 (結售)</strong>
+          <small>於外匯選單點選結購或結售入口</small>
+        </div>
+      </button>
+      <button class="travel-flow" data-cost-step="buy">
+        <span>2</span>
+        <div>
+          <strong>買外幣 (結購)</strong>
+          <small>確認注意事項後填寫買匯資訊，點「換匯記錄/平均成交匯率」查結購均價</small>
+        </div>
+      </button>
+      <button class="travel-flow" data-cost-step="sell">
+        <span>3</span>
+        <div>
+          <strong>賣外幣 (結售)</strong>
+          <small>進入賣匯頁面，點「換匯記錄/平均成交匯率」查結售均價</small>
+        </div>
+      </button>
+      <button class="travel-flow" data-cost-step="history">
+        <span>4</span>
+        <div>
+          <strong>換匯記錄/平均成交匯率查詢頁</strong>
+          <small>先顯示查詢表單，按「搜尋」顯示平均成交匯率與明細</small>
+        </div>
+      </button>
+      <button class="travel-reset" id="cost-reset">重設原型</button>
+      <p class="travel-note">帳號、參考匯率與申報選項皆為示例；日圓交易明細與平均成交匯率依 xlsx 結購／結售資料計算。開發難易度星等沿用模板示意，未經工程評估。</p>
+    </section>
+  </aside>
+</div><script id="avg-rate-b234-js">
+(function(){
+  const FLAGS = {
+    TWD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#de2910"/><rect width="18" height="12" fill="#000095"/><polygon points="9,2.2 10,5.2 13,4.2 11.2,6.7 13.8,8.5 10.6,8.4 9.9,11.4 9,8.5 8.1,11.4 7.4,8.4 4.2,8.5 6.8,6.7 5,4.2 8,5.2" fill="#fff"/><circle cx="9" cy="6.8" r="2.1" fill="#fff" stroke="#000095" stroke-width="0.6"/></svg>',
+    JPY: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="6.5" fill="#bc002d"/></svg>',
+    USD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#b22234"/><g fill="#fff"><rect y="2" width="36" height="2"/><rect y="6" width="36" height="2"/><rect y="10" width="36" height="2"/><rect y="14" width="36" height="2"/><rect y="18" width="36" height="2"/><rect y="22" width="36" height="2"/></g><rect width="16" height="13" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="2.6" r=".8"/><circle cx="6.5" cy="2.6" r=".8"/><circle cx="10" cy="2.6" r=".8"/><circle cx="13.5" cy="2.6" r=".8"/><circle cx="4.8" cy="5.2" r=".8"/><circle cx="8.3" cy="5.2" r=".8"/><circle cx="11.8" cy="5.2" r=".8"/><circle cx="3" cy="7.8" r=".8"/><circle cx="6.5" cy="7.8" r=".8"/><circle cx="10" cy="7.8" r=".8"/><circle cx="13.5" cy="7.8" r=".8"/><circle cx="4.8" cy="10.4" r=".8"/><circle cx="8.3" cy="10.4" r=".8"/><circle cx="11.8" cy="10.4" r=".8"/></g></svg>',
+    HKD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#de2910"/><g transform="translate(18,12)" fill="#fff"><path d="M0,-6.5 C2,-5 3,-2.5 0,0 C-1.5,-2.5 -1,-5 0,-6.5Z"/><path d="M0,-6.5 C2,-5 3,-2.5 0,0 C-1.5,-2.5 -1,-5 0,-6.5Z" transform="rotate(72)"/><path d="M0,-6.5 C2,-5 3,-2.5 0,0 C-1.5,-2.5 -1,-5 0,-6.5Z" transform="rotate(144)"/><path d="M0,-6.5 C2,-5 3,-2.5 0,0 C-1.5,-2.5 -1,-5 0,-6.5Z" transform="rotate(216)"/><path d="M0,-6.5 C2,-5 3,-2.5 0,0 C-1.5,-2.5 -1,-5 0,-6.5Z" transform="rotate(288)"/></g></svg>',
+    GBP: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#012169"/><path d="M0 0L36 24M36 0L0 24" stroke="#fff" stroke-width="4.5"/><path d="M0 0L36 24M36 0L0 24" stroke="#c8102e" stroke-width="2"/><path d="M18 0v24M0 12h36" stroke="#fff" stroke-width="7"/><path d="M18 0v24M0 12h36" stroke="#c8102e" stroke-width="4"/></svg>',
+    AUD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#00008b"/><path d="M0 0L18 12M18 0L0 12" stroke="#fff" stroke-width="2.5"/><path d="M0 0L18 12M18 0L0 12" stroke="#ff0000" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="3.6"/><path d="M9 0v12M0 6h18" stroke="#ff0000" stroke-width="2"/><g fill="#fff"><circle cx="9" cy="18" r="1.8"/><circle cx="26" cy="6" r="1"/><circle cx="30" cy="10" r="1"/><circle cx="27" cy="14" r="1"/><circle cx="25" cy="18" r="1.2"/></g></svg>',
+    CAD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#ff0000"/><rect x="9" width="18" height="24" fill="#fff"/><path d="M18 5l1.6 3.6 3-.6-1.4 2.6 2.2 1.2-2.8 1 .8 2.4-2.6-.6v3.4h-1.6v-3.4l-2.6.6.8-2.4-2.8-1 2.2-1.2-1.4-2.6 3 .6z" fill="#ff0000"/></svg>',
+    SGD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="12" fill="#ed2939"/><rect y="12" width="36" height="12" fill="#fff"/><circle cx="8" cy="6" r="4" fill="#fff"/><circle cx="9.6" cy="6" r="3.4" fill="#ed2939"/><g fill="#fff"><circle cx="11.2" cy="4.2" r=".7"/><circle cx="12.8" cy="5.6" r=".7"/><circle cx="12.2" cy="7.5" r=".7"/><circle cx="10.2" cy="7.5" r=".7"/><circle cx="9.8" cy="5.6" r=".7"/></g></svg>',
+    CHF: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#d52b1e"/><rect x="15" y="5" width="6" height="14" fill="#fff"/><rect x="11" y="9" width="14" height="6" fill="#fff"/></svg>',
+    ZAR: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="12" fill="#e03c31"/><rect y="12" width="36" height="12" fill="#001489"/><path d="M0 0L14 12L0 24" fill="#000"/><path d="M0 2L12 12L0 22" fill="none" stroke="#ffb81c" stroke-width="2"/><path d="M0 0L16 12L0 24M16 12H36" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 0L16 12L0 24M16 12H36" fill="none" stroke="#007749" stroke-width="4"/></svg>',
+    SEK: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#006aa7"/><rect x="10" width="4.5" height="24" fill="#fecc00"/><rect y="9.75" width="36" height="4.5" fill="#fecc00"/></svg>',
+    NZD: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#00247d"/><path d="M0 0L18 12M18 0L0 12" stroke="#fff" stroke-width="2.5"/><path d="M0 0L18 12M18 0L0 12" stroke="#cc142b" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="3.6"/><path d="M9 0v12M0 6h18" stroke="#cc142b" stroke-width="2"/><g fill="#cc142b" stroke="#fff" stroke-width="0.6"><circle cx="27" cy="6" r="1.4"/><circle cx="31" cy="11" r="1.4"/><circle cx="27" cy="18" r="1.6"/><circle cx="23" cy="11" r="1.3"/></g></svg>',
+    EUR: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#003399"/><g fill="#ffcc00"><circle cx="18" cy="5" r="1"/><circle cx="21.5" cy="6" r="1"/><circle cx="24" cy="8.5" r="1"/><circle cx="25" cy="12" r="1"/><circle cx="24" cy="15.5" r="1"/><circle cx="21.5" cy="18" r="1"/><circle cx="18" cy="19" r="1"/><circle cx="14.5" cy="18" r="1"/><circle cx="12" cy="15.5" r="1"/><circle cx="11" cy="12" r="1"/><circle cx="12" cy="8.5" r="1"/><circle cx="14.5" cy="6" r="1"/></g></svg>',
+    CNY: '<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#ee1c25"/><g fill="#ffff00"><polygon points="6,3 7.2,6.6 10.8,6.6 7.8,8.8 9,12.4 6,10.2 3,12.4 4.2,8.8 1.2,6.6 4.8,6.6"/><circle cx="13" cy="3.5" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="9.5" r="1"/><circle cx="13" cy="12" r="1"/></g></svg>'
+  };
+
+  const XLSX_TXNS = [
+    { id:'XLSX-01', date:'2026-11-09', ccy:'JPY', side:'buy', fcy:4782, rate:0.2091, twd:1000 },
+    { id:'XLSX-02', date:'2026-11-09', ccy:'JPY', side:'buy', fcy:7170, rate:0.2092, twd:1500 },
+    { id:'XLSX-03', date:'2026-11-18', ccy:'JPY', side:'buy', fcy:4805, rate:0.2081, twd:1000 },
+    { id:'XLSX-04', date:'2026-11-18', ccy:'JPY', side:'buy', fcy:5243, rate:0.2080, twd:1091 },
+    { id:'XLSX-05', date:'2026-11-18', ccy:'JPY', side:'sell', fcy:4843, rate:0.2065, twd:1000 },
+    { id:'XLSX-06', date:'2026-12-01', ccy:'JPY', side:'sell', fcy:4870, rate:0.2053, twd:1000 },
+    { id:'XLSX-07', date:'2026-12-01', ccy:'JPY', side:'buy', fcy:5800, rate:0.2069, twd:1200 },
+    { id:'XLSX-08', date:'2026-12-16', ccy:'JPY', side:'sell', fcy:5000, rate:0.2036, twd:1018 }
+  ];
+
+  const RATES = {
+    JPY: { name: '日圓', dec: 0, buyRate: 0.2076, sellRate: 0.2036, time: '23:20:50' },
+    USD: { name: '美金', dec: 2, buyRate: 33.2020, sellRate: 33.0370, time: '23:20:50' },
+    HKD: { name: '港幣', dec: 2, buyRate: 4.2850, sellRate: 4.1950, time: '23:20:50' },
+    GBP: { name: '英鎊', dec: 2, buyRate: 42.1500, sellRate: 41.3200, time: '23:20:50' },
+    AUD: { name: '澳幣', dec: 2, buyRate: 21.1800, sellRate: 20.6800, time: '23:20:50' },
+    CAD: { name: '加拿大幣', dec: 2, buyRate: 23.4500, sellRate: 22.9200, time: '23:20:50' },
+    SGD: { name: '新加坡幣', dec: 2, buyRate: 24.6800, sellRate: 24.2200, time: '23:20:50' },
+    CHF: { name: '瑞士法郎', dec: 2, buyRate: 37.3500, sellRate: 36.6800, time: '23:20:50' },
+    ZAR: { name: '南非幣', dec: 2, buyRate: 1.8400, sellRate: 1.7200, time: '23:20:50' },
+    SEK: { name: '瑞典幣', dec: 2, buyRate: 3.0600, sellRate: 2.9400, time: '23:20:50' },
+    NZD: { name: '紐元', dec: 2, buyRate: 19.1200, sellRate: 18.6500, time: '23:20:50' },
+    EUR: { name: '歐元', dec: 2, buyRate: 35.1200, sellRate: 34.4800, time: '23:20:50' },
+    CNY: { name: '人民幣', dec: 2, buyRate: 4.5800, sellRate: 4.4600, time: '23:20:50' }
+  };
+
+  const PERIODS = {
+    '1m': { start: '2026-11-18', end: '2026-12-18' },
+    '3m': { start: '2026-09-18', end: '2026-12-18' },
+    '6m': { start: '2026-06-18', end: '2026-12-18' }
+  };
+
+  const histState = {
+    returnTo: 'buy',
+    side: 'buy',        // 'buy' (結購) or 'sell' (結售)
+    fx: 'JPY',
+    period: 'custom',   // '1m' | '3m' | '6m' | 'custom'
+    start: '',
+    end: '',
+    showResult: false,
+    expandedId: null
+  };
+
+  const $ = id => document.getElementById(id);
+  const slash = iso => iso ? iso.replace(/-/g, '/') : '';
+  const mmdd = iso => iso.slice(5).replace('-', '/');
+  const fmtNum = (n, dec) => Number(n).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const round4 = n => (Math.floor(n * 10000 + 0.5 + 1e-10) / 10000).toFixed(4);
+
+  function showToast(msg){
+    const t = $('fx-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function setFlowStep(step){
+    document.querySelectorAll('[data-cost-step]').forEach(b => {
+      if (b.dataset.costStep === step) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function closeNoticeSheet(){
+    $('fx-sheet-scrim').hidden = true;
+    $('fx-sheet').hidden = true;
+  }
+
+  function getFilteredRows(){
+    return XLSX_TXNS.filter(r =>
+      r.side === histState.side &&
+      r.ccy === histState.fx &&
+      (!histState.start || r.date >= histState.start) &&
+      (!histState.end || r.date <= histState.end)
+    ).sort((a, b) => a.date === b.date ? b.id.localeCompare(a.id) : b.date.localeCompare(a.date));
+  }
+
+  function openCalcSheet(){
+    const rows = getFilteredRows();
+    const totFcy = rows.reduce((s, r) => s + r.fcy, 0);
+    const totTwd = rows.reduce((s, r) => s + r.twd, 0);
+    const avgText = totFcy > 0 ? round4(totTwd / totFcy) : '--';
+    const sideTitle = histState.side === 'buy' ? '結購（買外幣）' : '結售（賣外幣）';
+
+    $('fx-sheet-title').textContent = sideTitle + '平均成交匯率計算須知';
+    $('fx-sheet-bd').innerHTML =
+      '<ol style="margin:0;padding-left:18px">' +
+        '<li style="margin-bottom:6px"><b>計算範圍與方式</b>：分別統計所選查詢區間內，透過本行各通路以新臺幣結購及結售外幣之存款交易，並各自計算平均成交匯率（區間內折合新臺幣總額 ÷ 區間內外幣總額）。</li>' +
+        '<li style="margin-bottom:6px"><b>不計入項目</b>：外幣轉帳、他行匯入、外幣現鈔存提及利息入帳等非屬新臺幣兌換外幣之異動，均不納入計算。</li>' +
+        '<li style="margin-bottom:6px"><b>參考性質與免責聲明</b>：本計算結果僅反映選定期間之歷史換匯均價，非屬目前外幣餘額之持有成本或未實現損益，僅供參考，不得作為存款餘額證明或往來憑證之用。</li>' +
+        '<li style="margin-bottom:6px"><b>空值說明</b>：如平均成交匯率顯示「--」，代表該期間內無符合上述計算範圍之對應交易紀錄（或超逾可查詢區間）。</li>' +
+        '<li><b>尾差與位數說明</b>：分子採用實際折合新臺幣金額，平均成交匯率四捨五入至小數點後第 4 位。</li>' +
+      '</ol>';
+    $('fx-sheet-scrim').hidden = false;
+    $('fx-sheet').hidden = false;
+    $('fx-sheet-x').focus();
+  }
+
+  function syncBuyRateHint(){
+    const ccy = $('b-ccy').value;
+    $('b-ccy-flag').innerHTML = FLAGS[ccy] || FLAGS.JPY;
+    $('b-twd-flag').innerHTML = FLAGS.TWD;
+    const info = RATES[ccy] || RATES.JPY;
+    $('b-rate-hint').textContent = '牌告匯率 ' + (ccy === 'JPY' ? info.buyRate.toFixed(4) : info.buyRate.toFixed(3)) + ' 報價時間 ' + info.time;
+  }
+
+  function syncSellRateHint(){
+    const ccy = $('s-ccy').value;
+    $('s-ccy-flag').innerHTML = ccy ? FLAGS[ccy] : '';
+    $('s-twd-flag').innerHTML = FLAGS.TWD;
+    if (!ccy) {
+      $('s-rate-hint').textContent = '結售牌告匯率（日圓 JPY）0.2036';
+      return;
+    }
+    const info = RATES[ccy] || RATES.JPY;
+    $('s-rate-hint').textContent = '結售牌告匯率（' + ccy + '）' + (ccy === 'JPY' ? info.sellRate.toFixed(4) : info.sellRate.toFixed(3));
+  }
+
+  function renderHistoryView(){
+    const isBuy = histState.side === 'buy';
+    const fromCode = isBuy ? 'TWD' : histState.fx;
+    const toCode = isBuy ? histState.fx : 'TWD';
+
+    $('h-from-flag').innerHTML = FLAGS[fromCode];
+    $('h-from-name').textContent = fromCode === 'TWD' ? '新臺幣' : RATES[fromCode].name;
+    $('h-to-flag').innerHTML = FLAGS[toCode];
+    $('h-to-name').textContent = toCode === 'TWD' ? '新臺幣' : RATES[toCode].name;
+
+    document.querySelectorAll('[data-h-period]').forEach(btn => {
+      const act = btn.dataset.hPeriod === histState.period;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+
+    $('h-start').value = histState.start;
+    $('h-end').value = histState.end;
+    $('h-start-disp').textContent = histState.start ? slash(histState.start) : '開始日期';
+    $('h-start-disp').classList.toggle('is-empty', !histState.start);
+    $('h-end-disp').textContent = histState.end ? slash(histState.end) : '結束日期';
+    $('h-end-disp').classList.toggle('is-empty', !histState.end);
+
+    $('h-state-form').hidden = histState.showResult;
+    $('h-state-result').hidden = !histState.showResult;
+
+    const retTradeBtn = $('h-return-trade');
+    if (retTradeBtn) {
+      retTradeBtn.textContent = histState.returnTo === 'sell' ? '賣外幣' : '買外幣';
+    }
+
+    if (!histState.showResult) return;
+
+    $('h-sum-title').textContent = isBuy ? '選取區間平均結購成交匯率' : '選取區間平均結售成交匯率';
+    $('h-range-text').textContent = slash(histState.start) + '~' + slash(histState.end);
+    const rows = getFilteredRows();
+    const totFcy = rows.reduce((s, r) => s + r.fcy, 0);
+    const totTwd = rows.reduce((s, r) => s + r.twd, 0);
+    $('h-avg-rate').textContent = totFcy > 0 ? round4(totTwd / totFcy) : '--';
+    const info = RATES[histState.fx];
+    $('h-spot-line').textContent = '目前 即期買匯' + info.sellRate.toFixed(histState.fx === 'JPY' ? 4 : 3) + ' ， 即期賣匯' + info.buyRate.toFixed(histState.fx === 'JPY' ? 4 : 3);
+
+    const ledger = $('h-ledger');
+    if (rows.length === 0) {
+      ledger.innerHTML = '<div class="ctbc-empty">選取區間內無符合條件之' + (isBuy ? '結購' : '結售') + '紀錄，<br>上方平均成交匯率顯示「--」。</div>';
+      return;
+    }
+
+    const dblArrow = '<svg width="11" height="14" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/><path d="M2 9l4 4 4-4"/></svg>';
+    const chevDown = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+    ledger.innerHTML = rows.map(r => {
+      const fLabel = isBuy ? '新臺幣' : RATES[r.ccy].name;
+      const tLabel = isBuy ? RATES[r.ccy].name : '新臺幣';
+      const topAmt = isBuy ? fmtNum(r.twd, 2) : fmtNum(r.fcy, RATES[r.ccy].dec);
+      const botAmt = isBuy ? fmtNum(r.fcy, RATES[r.ccy].dec) : fmtNum(r.twd, 2);
+      const isOpen = histState.expandedId === r.id;
+      return '<div class="ctbc-row' + (isOpen ? ' open' : '') + '">' +
+        '<button type="button" class="ctbc-row-btn" data-hrow-id="' + r.id + '" aria-expanded="' + isOpen + '">' +
+          '<span class="ctbc-date">' + mmdd(r.date) + '</span>' +
+          '<div>' +
+            '<div class="ctbc-pair">' +
+              '<span class="cl">' + fLabel + '</span>' +
+              '<span class="pa" aria-hidden="true">' + dblArrow + '</span>' +
+              '<span class="cl">' + tLabel + '</span>' +
+            '</div>' +
+            '<div class="ctbc-deal">成交匯率 ' + r.rate.toFixed(4) + '</div>' +
+          '</div>' +
+          '<div class="ctbc-amts">' +
+            '<span>' + topAmt + '</span>' +
+            '<span class="ctbc-amt-in"><span>' + botAmt + '</span><span class="ctbc-rchev" aria-hidden="true">' + chevDown + '</span></span>' +
+          '</div>' +
+        '</button>' +
+        (isOpen ? (
+          '<div class="ctbc-row-detail">' +
+            '<span>交易日期</span><b>' + slash(r.date) + '</b>' +
+            '<span>交易類別</span><b>' + (isBuy ? '結購（買外幣）' : '結售（賣外幣）') + '</b>' +
+            '<span>外幣金額</span><b>' + fmtNum(r.fcy, RATES[r.ccy].dec) + ' ' + r.ccy + '</b>' +
+            '<span>折合新臺幣</span><b>NT$ ' + fmtNum(r.twd, 0) + '</b>' +
+            '<span>成交匯率</span><b>' + r.rate.toFixed(4) + '</b>' +
+          '</div>'
+        ) : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function goToMenu(){
+    closeNoticeSheet();
+    $('b2-modal').hidden = true;
+    $('view-menu').hidden = false;
+    $('view-buy').hidden = true;
+    $('view-sell').hidden = true;
+    $('view-history').hidden = true;
+    setFlowStep('menu');
+  }
+
+  function goToBuy(showB2Notice, scrollToB3Bottom){
+    closeNoticeSheet();
+    $('view-menu').hidden = true;
+    $('view-buy').hidden = false;
+    $('view-sell').hidden = true;
+    $('view-history').hidden = true;
+    $('b2-modal').hidden = !showB2Notice;
+    setFlowStep('buy');
+    if (showB2Notice) {
+      $('b-scroll').scrollTop = 0;
+      setTimeout(() => $('b2-confirm').focus(), 20);
+    } else if (scrollToB3Bottom) {
+      $('b-scroll').scrollTop = $('b-scroll').scrollHeight;
+    } else {
+      $('b-scroll').scrollTop = 0;
+    }
+  }
+
+  function goToSell(){
+    closeNoticeSheet();
+    $('b2-modal').hidden = true;
+    $('view-menu').hidden = true;
+    $('view-buy').hidden = true;
+    $('view-sell').hidden = false;
+    $('view-history').hidden = true;
+    $('s-scroll').scrollTop = 0;
+    setFlowStep('sell');
+  }
+
+  // Enter 中信平均匯率1 (initial form state)
+  function openHistory(side, fx){
+    closeNoticeSheet();
+    histState.returnTo = side;
+    histState.side = side;
+    histState.fx = fx || 'JPY';
+    histState.period = 'custom';
+    histState.start = '';
+    histState.end = '';
+    histState.showResult = false;
+    histState.expandedId = null;
+
+    $('view-menu').hidden = true;
+    $('view-buy').hidden = true;
+    $('view-sell').hidden = true;
+    $('view-history').hidden = false;
+    $('h-scroll').scrollTop = 0;
+    setFlowStep('history');
+    renderHistoryView();
+  }
+
+  function resetAll(){
+    $('b-ccy').value = 'JPY';
+    syncBuyRateHint();
+    $('b-fcy-amt').value = '';
+    $('b-twd-amt').value = '';
+    $('b-from-acct').value = '';
+    $('b-to-acct').value = '';
+    document.querySelectorAll('input[name="bNature"]').forEach(el => { el.checked = false; });
+
+    $('s-ccy').value = '';
+    syncSellRateHint();
+    $('s-fcy-amt').value = '';
+    $('s-twd-amt').value = '';
+    $('s-from-acct').value = '';
+    $('s-to-acct').value = '';
+
+    goToMenu();
+  }
+
+  // Menu events
+  $('menu-buy-fx').addEventListener('click', () => goToBuy(true, false));
+  $('menu-sell-fx').addEventListener('click', () => goToSell());
+  document.querySelectorAll('[data-menu-other]').forEach(btn => {
+    btn.addEventListener('click', () => showToast('此為示意選單，請點選「買外幣 (結購)」或「賣外幣 (結售)」'));
+  });
+
+  // B2 modal confirm -> B3上
+  $('b2-confirm').addEventListener('click', () => {
+    $('b2-modal').hidden = true;
+    $('b-scroll').scrollTop = 0;
+    showToast('已確認注意事項，進入買外幣 (結購)（往下捲動可檢視 B3下）');
+  });
+
+  // Buy events
+  $('b-back').addEventListener('click', goToMenu);
+  $('b-to-sell').addEventListener('click', goToSell);
+  $('b-ccy').addEventListener('change', syncBuyRateHint);
+  $('b-rate-query').addEventListener('click', () => showToast('日圓買進牌告 0.2076 報價時間 23:20:50'));
+  $('b-open-history').addEventListener('click', () => openHistory('buy', $('b-ccy').value || 'JPY'));
+  $('b-next').addEventListener('click', () => {
+    if ($('b-scroll').scrollTop < 120) {
+      $('b-scroll').scrollTo({ top: $('b-scroll').scrollHeight, behavior: 'smooth' });
+      showToast('已捲動至 B3下（結匯申報與交易性質）');
+    } else {
+      showToast('已展示買外幣 (結購) B2 → B3上／B3下 完整畫面');
+    }
+  });
+
+  // Sell events
+  $('s-back').addEventListener('click', goToMenu);
+  $('s-to-buy').addEventListener('click', () => goToBuy(false, false));
+  $('s-ccy').addEventListener('change', syncSellRateHint);
+  $('s-rate-query').addEventListener('click', () => showToast('日圓賣出牌告 0.2036 報價時間 23:20:50'));
+  $('s-open-history').addEventListener('click', () => openHistory('sell', $('s-ccy').value || 'JPY'));
+  $('s-next').addEventListener('click', () => showToast('已展示賣外幣 (結售) B4 畫面'));
+
+  // History view events (中信平均匯率1 -> 中信平均匯率2)
+  $('h-back').addEventListener('click', () => {
+    if (histState.returnTo === 'sell') goToSell();
+    else goToBuy(false, false);
+  });
+
+  $('h-return-trade').addEventListener('click', () => {
+    if (histState.returnTo === 'sell') goToSell();
+    else goToBuy(false, false);
+  });
+
+  // Exact currency list matching 買外幣 (結購) step
+  const CCY_ORDER = ['TWD', 'USD', 'JPY', 'EUR', 'CNY', 'GBP', 'ZAR', 'AUD', 'NZD', 'CAD', 'CHF', 'HKD', 'SEK', 'SGD'];
+
+  function openHistoryCcyPicker(which){
+    const isBuy = histState.side === 'buy';
+    const current = which === 'from'
+      ? (isBuy ? 'TWD' : histState.fx)
+      : (isBuy ? histState.fx : 'TWD');
+
+    $('fx-sheet-title').textContent = which === 'from' ? '選擇轉出幣別' : '選擇轉入幣別';
+    $('fx-sheet-bd').innerHTML = CCY_ORDER.map(code => {
+      const label = code === 'TWD' ? '新臺幣 TWD' : (RATES[code].name + ' ' + code);
+      const selected = code === current;
+      return '<button type="button" class="h-ccy-opt' + (selected ? ' selected' : '') + '" data-hpick-which="' + which + '" data-hpick-ccy="' + code + '">' +
+        '<span class="fx-flag">' + FLAGS[code] + '</span>' +
+        '<span class="opt-txt">' + label + '</span>' +
+        (selected ? '<span class="opt-check">✓</span>' : '') +
+      '</button>';
+    }).join('');
+    $('fx-sheet-scrim').hidden = false;
+    $('fx-sheet').hidden = false;
+    $('fx-sheet-x').focus();
+  }
+
+  $('h-from-btn').addEventListener('click', () => openHistoryCcyPicker('from'));
+  $('h-to-btn').addEventListener('click', () => openHistoryCcyPicker('to'));
+
+  $('fx-sheet-bd').addEventListener('click', e => {
+    const opt = e.target.closest('[data-hpick-ccy]');
+    if (!opt) return;
+    const which = opt.dataset.hpickWhich;
+    const code = opt.dataset.hpickCcy;
+    if (which === 'from') {
+      if (code === 'TWD') {
+        histState.side = 'buy';
+      } else {
+        histState.side = 'sell';
+        histState.fx = code;
+      }
+    } else {
+      if (code === 'TWD') {
+        histState.side = 'sell';
+      } else {
+        histState.side = 'buy';
+        histState.fx = code;
+      }
+    }
+    histState.expandedId = null;
+    closeNoticeSheet();
+    renderHistoryView();
+  });
+
+  document.querySelectorAll('[data-h-period]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.hPeriod;
+      histState.period = p;
+      histState.expandedId = null;
+      if (p === 'custom') {
+        histState.showResult = false;
+        renderHistoryView();
+        return;
+      }
+      histState.start = PERIODS[p].start;
+      histState.end = PERIODS[p].end;
+      histState.showResult = true;
+      renderHistoryView();
+    });
+  });
+
+  $('h-start').addEventListener('change', () => {
+    histState.start = $('h-start').value;
+    $('h-start-disp').textContent = histState.start ? slash(histState.start) : '開始日期';
+    $('h-start-disp').classList.toggle('is-empty', !histState.start);
+  });
+  $('h-end').addEventListener('change', () => {
+    histState.end = $('h-end').value;
+    $('h-end-disp').textContent = histState.end ? slash(histState.end) : '結束日期';
+    $('h-end-disp').classList.toggle('is-empty', !histState.end);
+  });
+
+  $('h-search-btn').addEventListener('click', () => {
+    if (!histState.start && !histState.end) {
+      // Auto-fill xlsx range if user clicks 搜尋 directly
+      histState.start = '2026-11-09';
+      histState.end = '2026-12-16';
+    } else if (!histState.start || !histState.end) {
+      showToast('請完整選擇開始與結束日期');
+      return;
+    } else if (histState.start > histState.end) {
+      showToast('開始日期不可晚於結束日期');
+      return;
+    }
+    histState.showResult = true;
+    histState.expandedId = null;
+    renderHistoryView();
+    $('h-scroll').scrollTop = 0;
+  });
+
+  $('h-edit-range').addEventListener('click', () => {
+    histState.showResult = false;
+    renderHistoryView();
+  });
+
+  $('h-sum-card').addEventListener('click', openCalcSheet);
+
+  $('h-ledger').addEventListener('click', e => {
+    const btn = e.target.closest('[data-hrow-id]');
+    if (!btn) return;
+    const id = btn.dataset.hrowId;
+    histState.expandedId = histState.expandedId === id ? null : id;
+    renderHistoryView();
+  });
+
+  $('fx-sheet-scrim').addEventListener('click', closeNoticeSheet);
+  $('fx-sheet-x').addEventListener('click', closeNoticeSheet);
+
+  document.querySelectorAll('[data-cost-step]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step = btn.dataset.costStep;
+      if (step === 'menu') goToMenu();
+      else if (step === 'buy') goToBuy(true, false);
+      else if (step === 'sell') goToSell();
+      else if (step === 'history') openHistory('buy', 'JPY');
+    });
+  });
+  $('cost-reset').addEventListener('click', resetAll);
+
+  // Init
+  syncBuyRateHint();
+  syncSellRateHint();
+  goToMenu();
+})();
+</script>
+<script id="inner-nav" data-idea="fx-item-4" data-title="平均成交匯率">
+(function(){
+  var me=document.currentScript, ID=me.dataset.idea, TITLE=me.dataset.title;
+  var KEY='fx-idea-shop-tokens-v2', TOTAL=1000, STEP=50;
+  var BAG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(n){return Number(n).toLocaleString('en-US');}
+  function load(){
+    try{ var v=JSON.parse(localStorage.getItem(KEY));
+      if(v&&Array.isArray(v.picked)&&v.tokens){ var p=v.picked.filter(function(id){return v.tokens[id]>0;}), t={}; p.forEach(function(id){t[id]=Math.floor(v.tokens[id]);});
+        if(p.reduce(function(s,id){return s+t[id];},0)<=TOTAL) return {picked:p,tokens:t}; } }catch(e){}
+    return {picked:[],tokens:{}};
+  }
+  function save(st){ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} }
+  function used(st){ return st.picked.reduce(function(s,id){return s+(st.tokens[id]||0);},0); }
+  var box, ret=null;
+  function render(){
+    box=document.getElementById('nav-actions'); if(!box) return;
+    var st=load(), on=st.picked.indexOf(ID)>=0, n=st.picked.length;
+    box.innerHTML='<button type="button" class="nv-add'+(on?' on':'')+'" id="nv-add">'+(on?'✓ 已加入評估':'＋ 加入評估')+'</button>'+
+      (n?'<a class="nv-cart" href="index.html#list" aria-label="評估清單，共 '+n+' 項">'+BAG+'<span class="t">評估清單</span><span class="b">'+n+'</span></a>':'');
+    document.getElementById('nv-add').addEventListener('click',openModal);
+  }
+  function close(){ var w=document.getElementById('nv-wrap'); if(w) w.remove(); document.removeEventListener('keydown',onKey,true); if(ret&&document.body.contains(ret)) ret.focus(); }
+  function onKey(e){ if(e.key==='Escape'){ e.stopPropagation(); close(); } }
+  function toast(msg){ var t=document.getElementById('nv-toast'); if(!t){t=document.createElement('div');t.id='nv-toast';t.className='nv-toast';t.setAttribute('role','status');document.body.appendChild(t);} t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2600); }
+  function openModal(){
+    ret=document.activeElement;
+    var st=load(), on=st.picked.indexOf(ID)>=0, cur=st.tokens[ID]||0, max=cur+(TOTAL-used(st));
+    var w=document.createElement('div'); w.className='nv-wrap'; w.id='nv-wrap';
+    if(max<=0){
+      w.innerHTML='<div class="nv-modal" role="dialog" aria-modal="true" aria-labelledby="nv-title"><h2 id="nv-title">代幣已全部分配</h2><p>要投給「'+esc(TITLE)+'」，請先到評估清單調低其他點子的代幣。</p><div class="nv-actions"><a class="nv-ok" href="index.html#list">打開評估清單</a><button class="nv-link" type="button" data-x="close">取消</button></div></div>';
+    } else {
+      var start=on?cur:Math.min(max,100);
+      w.innerHTML='<div class="nv-modal" role="dialog" aria-modal="true" aria-labelledby="nv-title"><h2 id="nv-title">'+(on?'修改投入代幣':'要投入多少代幣？')+'</h2><p>'+esc(TITLE)+'</p>'+
+        '<div class="nv-step"><button type="button" data-x="dec" aria-label="減少 '+STEP+' 代幣">−</button><input type="number" inputmode="numeric" id="nv-val" min="1" max="'+max+'" step="'+STEP+'" value="'+start+'" aria-label="投入代幣數量"><button type="button" data-x="inc" aria-label="增加 '+STEP+' 代幣">＋</button></div>'+
+        '<div class="nv-quick" role="group" aria-label="快速選擇">'+[100,200,300].map(function(v){return '<button type="button" data-set="'+v+'"'+(v>max?' disabled':'')+'>'+v+'</button>';}).join('')+'<button type="button" data-set="'+max+'">全部 '+fmt(max)+'</button></div>'+
+        '<div class="nv-note"><span>可投入上限</span><strong>'+fmt(max)+' 代幣</strong></div><div class="nv-note"><span>投入後剩餘</span><strong id="nv-after"></strong></div><div class="nv-err" id="nv-err"></div>'+
+        '<div class="nv-actions"><button class="nv-ok" type="button" id="nv-ok">'+(on?'確認修改':'加入評估清單')+'</button>'+(on?'<button class="nv-link del" type="button" data-x="remove">從評估清單移除</button>':'')+'<button class="nv-link" type="button" data-x="close">取消</button></div></div>';
+    }
+    document.body.appendChild(w); document.addEventListener('keydown',onKey,true);
+    w.addEventListener('click',function(e){ if(e.target===w){close();return;} var b=e.target.closest('[data-x],[data-set]'); if(!b) return; var inp=document.getElementById('nv-val');
+      if(b.dataset.set){ inp.value=b.dataset.set; check(); return; }
+      var x=b.dataset.x;
+      if(x==='close') close();
+      else if(x==='inc'||x==='dec'){ var v=Math.floor(Number(inp.value)||0)+(x==='inc'?STEP:-STEP); inp.value=Math.max(1,Math.min(max,v)); check(); }
+      else if(x==='remove'){ var s=load(); s.picked=s.picked.filter(function(i){return i!==ID;}); delete s.tokens[ID]; save(s); close(); render(); toast('已從評估清單移除，代幣已退回'); }
+    });
+    var inp=document.getElementById('nv-val');
+    function check(){ var v=Math.floor(Number(inp.value)), ok=v>=1&&v<=max; document.getElementById('nv-err').textContent=ok||inp.value===''?'':(v>max?'最多只能投入 '+fmt(max)+' 代幣':'請輸入 1 以上的整數'); document.getElementById('nv-ok').disabled=!ok; document.getElementById('nv-after').textContent=fmt(Math.max(0,max-(ok?v:0)))+' 代幣'; }
+    if(inp){ inp.addEventListener('input',check); inp.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!document.getElementById('nv-ok').disabled) document.getElementById('nv-ok').click(); }); check();
+      document.getElementById('nv-ok').addEventListener('click',function(){ var s=load(), isNew=s.picked.indexOf(ID)<0, others=used(s)-(s.tokens[ID]||0); var n=Math.max(1,Math.min(TOTAL-others,Math.floor(Number(inp.value)||0))); if(isNew) s.picked.push(ID); s.tokens[ID]=n; save(s); close(); render(); toast((isNew?'已加入評估清單':'已更新')+'，投入 '+fmt(n)+' 代幣・剩餘 '+fmt(TOTAL-used(s))); });
+      inp.focus(); inp.select(); }
+    else { var f=w.querySelector('.nv-ok'); if(f) f.focus(); }
+  }
+  window.addEventListener('storage',function(e){ if(e.key===KEY) render(); });
+  window.addEventListener('pageshow',render);
+  if(document.readyState!=='loading') render(); else document.addEventListener('DOMContentLoaded',render);
+})();
+</script>
+<script id="layout-v3-js">
+(function(){
+  var MIN_SCALE=0.75;
+  function sync(){
+    var tb=document.querySelector('.bot-topbar, body > .topbar');
+    var h=tb?tb.offsetHeight:69; document.documentElement.style.setProperty('--tb-h',h+'px');
+    var wide=window.matchMedia('(min-width: 961px)').matches;
+    var dev=document.querySelector('.lv2-device');
+    if(dev){
+      var nozoom=dev.hasAttribute('data-lv2-nozoom');
+      if(wide||!document.body.classList.contains('mb-on')) dev.style.zoom=''; dev.style.top=''; dev.classList.remove('lv2-sticky');
+      if(wide){
+        var avail=window.innerHeight-h-48, natural=dev.offsetHeight;
+        if(nozoom){ if(natural<=avail+1) dev.classList.add('lv2-sticky'); }
+        else { var s=Math.min(1, avail/natural);
+          if(s>=MIN_SCALE){ if(s<1) dev.style.zoom=s.toFixed(4); dev.classList.add('lv2-sticky'); dev.style.top=((h+24)/s).toFixed(2)+'px'; } }
+      }
+    }
+    var info=document.querySelector('.lv2-info'), flow=document.querySelector('.lv2-flow');
+    if(!info||!flow) return;
+    info.style.paddingBottom='';
+    if(!wide) return;
+    var flowTop=flow.getBoundingClientRect().top+window.scrollY;
+    var need=flowTop-(h+24)+window.innerHeight, pad=0;
+    for(var i=0;i<3;i++){ var d=need-document.documentElement.scrollHeight; if(d<=0) break; pad+=d; info.style.paddingBottom=pad+'px'; }
+  }
+  var raf=0; function later(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(sync); }
+  window.addEventListener('resize', later);
+  window.addEventListener('load', later);
+  document.addEventListener('toggle', later, true);
+  function init(){ sync(); var f=document.querySelector('.lv2-flow'); if(f&&window.ResizeObserver) new ResizeObserver(later).observe(f); }
+  if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+<script id="mobile-bar-js">
+(function(){
+  var mq=window.matchMedia('(max-width: 960px)');
+  var INFO='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>';
+  var L='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  var R='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  var UP='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  var info=document.querySelector('.lv2-info'), flow=document.querySelector('.lv2-flow');
+  var card=info&&info.querySelector('.info-card, .travel-card, .card, .rx-card');
+  var dev=document.querySelector('.lv2-device');
+  function steps(){ return flow?Array.prototype.slice.call(flow.querySelectorAll('.flow-btn, .travel-flow, button.flow')):[]; }
+  function cur(){ var s=steps(); for(var i=0;i<s.length;i++){ if(s[i].getAttribute('aria-current')==='step'||s[i].classList.contains('active')) return i; } return 0; }
+  function stepText(b){ var st=b.querySelector('strong'); return st?st.textContent.trim():b.textContent.trim(); }
+  function stepDesc(b){ var st=b.querySelector('strong'); if(!st) return ''; var t=b.textContent.replace(st.textContent,'').replace(/^\s*\d+\s*/,'').trim(); return t; }
+  var bar=document.createElement('div'); bar.className='mb-bar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','原型操作');
+  var scrim=document.createElement('div'); scrim.className='mb-scrim'; scrim.hidden=true;
+  var sheet=document.createElement('div'); sheet.className='mb-sheet'; sheet.hidden=true; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true');
+  var ret=null;
+  function renderBar(){
+    var s=steps();
+    if(!s.length){ bar.innerHTML='<button type="button" class="mb-info-wide" data-mb="info">'+INFO+'功能說明</button>'; return; }
+    var i=cur();
+    bar.innerHTML='<button type="button" class="mb-ic" data-mb="info" aria-label="功能說明">'+INFO+'</button>'+
+      '<button type="button" class="mb-ic" data-mb="prev" aria-label="上一步"'+(i<=0?' disabled':'')+'>'+L+'</button>'+
+      '<button type="button" class="mb-step" data-mb="steps" aria-label="操作流程，目前第 '+(i+1)+' 步，共 '+s.length+' 步"><span class="no">'+(i+1)+'</span><span class="t">'+stepText(s[i])+'<small>'+(i+1)+' / '+s.length+'</small></span>'+UP+'</button>'+
+      '<button type="button" class="mb-ic" data-mb="next" aria-label="下一步"'+(i>=s.length-1?' disabled':'')+'>'+R+'</button>';
+  }
+  function close(){ sheet.hidden=true; scrim.hidden=true; document.removeEventListener('keydown',onKey,true); if(ret&&document.body.contains(ret)) ret.focus(); }
+  function onKey(e){ if(e.key==='Escape'){ e.stopPropagation(); close(); } }
+  function open(kind){
+    ret=document.activeElement;
+    if(kind==='info'){
+      sheet.setAttribute('aria-label','功能說明');
+      sheet.innerHTML='<div class="mb-hd"><b>功能說明</b><button type="button" class="mb-x" data-mb="close" aria-label="關閉">✕</button></div>';
+      if(card){ var c=card.cloneNode(true); c.removeAttribute('id'); Array.prototype.forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');}); Array.prototype.forEach.call(c.querySelectorAll('details'),function(d){d.open=true;}); sheet.appendChild(c); }
+    } else {
+      var s=steps(), i=cur();
+      sheet.setAttribute('aria-label','操作流程');
+      var reset=flow&&flow.querySelector('#reset, #travel-reset, .reset, .travel-reset');
+      var note=flow&&flow.querySelector('.note, .travel-note');
+      sheet.innerHTML='<div class="mb-hd"><b>操作流程</b><button type="button" class="mb-x" data-mb="close" aria-label="關閉">✕</button></div><div class="mb-steps">'+
+        s.map(function(b,k){ var d=stepDesc(b); return '<button type="button" class="mb-s" data-mb-step="'+k+'"'+(k===i?' aria-current="step"':'')+'><span class="n">'+(k+1)+'</span><span><b>'+stepText(b)+'</b>'+(d?'<small>'+d+'</small>':'')+'</span></button>'; }).join('')+'</div>'+
+        (reset?'<button type="button" class="mb-reset" data-mb="reset">'+reset.textContent.trim()+'</button>':'')+
+        (note?'<p class="mb-note">'+note.textContent.trim()+'</p>':'');
+    }
+    sheet.hidden=false; scrim.hidden=false; document.addEventListener('keydown',onKey,true);
+    var f=sheet.querySelector('[aria-current="step"]')||sheet.querySelector('.mb-x'); if(f) f.focus();
+  }
+  function hint(msg){ var t=document.getElementById('mb-hint'); if(!t){ t=document.createElement('div'); t.id='mb-hint'; t.className='mb-hint'; t.setAttribute('role','status'); document.body.appendChild(t);} t.textContent=msg; t.classList.add('show'); clearTimeout(hint._t); hint._t=setTimeout(function(){t.classList.remove('show');},2600); }
+  function go(k){ var s=steps(), before=cur(); if(s[k]) s[k].click(); setTimeout(renderBar,60);
+    setTimeout(function(){ renderBar(); if(cur()===before&&k!==before) hint('這一步需要在原型畫面中操作後才會前進'); },500); }
+  bar.addEventListener('click',function(e){ var b=e.target.closest('[data-mb]'); if(!b||b.disabled) return; var a=b.dataset.mb;
+    if(a==='info'||a==='steps') open(a); else if(a==='prev') go(cur()-1); else if(a==='next') go(cur()+1); });
+  sheet.addEventListener('click',function(e){ var b=e.target.closest('[data-mb],[data-mb-step]'); if(!b) return;
+    if(b.dataset.mbStep!==undefined){ go(Number(b.dataset.mbStep)); close(); return; }
+    var a=b.dataset.mb; if(a==='close') close(); else if(a==='reset'){ var r=flow.querySelector('#reset, #travel-reset, .reset, .travel-reset'); if(r) r.click(); close(); setTimeout(renderBar,60); } });
+  scrim.addEventListener('click',close);
+  if(flow&&window.MutationObserver) new MutationObserver(function(){ renderBar(); }).observe(flow,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','class']});
+  function fit(){
+    if(!dev) return;
+    if(!mq.matches){ dev.classList.remove('mb-fit'); dev.style.width=''; return; }
+    var isPhone=dev.classList.contains('phone');
+    if(isPhone) dev.classList.add('mb-fit');
+    dev.style.zoom=''; dev.style.width='';
+    // 鎖定寬度，避免縮放後寬度 100% 重新撐開而改變比例
+    if(!isPhone) dev.style.width=dev.offsetWidth+'px';
+    var tb=document.querySelector('.bot-topbar, body > .topbar'), h=tb?tb.offsetHeight:61;
+    var top=dev.getBoundingClientRect().top+window.scrollY;
+    var availH=window.innerHeight-Math.max(top,h+12)-68-12, availW=document.documentElement.clientWidth-24;
+    var s=Math.min(1, availH/dev.offsetHeight, availW/dev.offsetWidth);
+    if(s<1) dev.style.zoom=s.toFixed(4);
+  }
+  function apply(){
+    document.body.classList.toggle('mb-on', mq.matches);
+    if(!mq.matches) close();
+    renderBar(); fit();
+  }
+  function init(){
+    document.body.appendChild(bar); document.body.appendChild(scrim); document.body.appendChild(sheet);
+    apply();
+    if(mq.addEventListener) mq.addEventListener('change',apply); else mq.addListener(apply);
+    window.addEventListener('resize',function(){ if(mq.matches) fit(); });
+    window.addEventListener('load',function(){ if(mq.matches){ fit(); setTimeout(fit,600); } });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body></html>
