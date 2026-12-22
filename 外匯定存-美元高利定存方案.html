@@ -384,7 +384,7 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{min-height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:99px;background:var(--paper);font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
 .seg button[aria-pressed=&quot;true&quot;]{background:var(--ci);border-color:var(--ci);color:#fff}
-.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3);padding:0 2px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);padding:0 2px}
 .meta b{color:var(--ci)}
 .proj{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:6px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
 .proj input{width:20px;height:20px;accent-color:var(--ci);margin:0}
@@ -521,6 +521,23 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .hrow b{font-size:13.5px}.hrow small{font-size:11.5px;color:var(--ink-3)}
 .held .more{justify-self:start;padding:6px 0 0}
 .tag{display:inline-block;margin-right:6px;font-size:10.5px;font-weight:800;color:var(--ok);background:var(--ok-tint);border-radius:99px;padding:1px 7px;vertical-align:2px}
+.dlink{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid rgba(160,0,57,.28);border-radius:999px;background:#fdf6f8;color:var(--ci);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dlink:hover{background:#fbe9ef;border-color:var(--ci)}
+.dlink:focus-visible{outline:2px solid var(--ci);outline-offset:2px}
+.tcalc{display:flex;flex-direction:column;gap:8px}
+.tlab{font-size:14px;font-weight:800;color:var(--ink)}
+.tfield{display:flex;align-items:center;gap:8px;min-height:54px;padding:0 6px 0 14px;border:1.5px solid var(--line-2);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.tfield:hover{border-color:var(--ci)}
+.tfield:focus-within{border-color:var(--ci);box-shadow:0 0 0 3px rgba(160,0,57,.14)}
+.tfield.bad{border-color:var(--err)}
+.tfield .tu{color:var(--ci);font-weight:800;font-size:15px}
+.tfield input{flex:1;min-width:0;height:50px;border:0;background:transparent;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);padding:0}
+.tfield input:focus{outline:none}
+.tfield input::placeholder{color:#b4bcc8;font-weight:600;font-size:18px}
+.tclr{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#eef0f3;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer}
+.tclr:hover{background:#e2e6eb;color:var(--ink)}
+.tclr:focus-visible{outline:2px solid var(--ci);outline-offset:1px}
+.thint{margin:0;text-align:left;font-size:12px;color:var(--ink-3)}
 .fxline{flex:none;display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--ink-2)}
 .fxp{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--ci);background:var(--ci-tint);border-radius:99px;padding:2px 8px}
 .acctc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 12px}
@@ -550,6 +567,11 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .crow.rate-first .cv i{font-style:normal;font-size:14px;margin-left:1px}
 .crow.rate-first .cv small{font-size:11px;font-weight:700;letter-spacing:0;margin-bottom:1px}
 .crow.rate-first .cs{font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+.crow.rate-first .cv{padding-left:12px;border-left:1px solid var(--line)}
+.crow.rate-first .cn .badge{font-size:10.5px;padding:1px 7px;line-height:1.5}
+.cx{grid-column:2/4;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px dashed rgba(163,0,63,.3);margin-top:6px;padding-top:7px;font-size:11.5px;color:var(--ink-3)}
+.cx b{color:var(--ink);font-weight:800}
+.fnote{margin:2px 2px 0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
 .cta.two{display:grid;gap:1px;line-height:1.25}.cta.two small{font-size:11.5px;font-weight:600;opacity:.92}
 .aline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:10px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .aline b{color:var(--ink)}
@@ -719,10 +741,10 @@ body{background:var(--wash)}
   var PAY={end:[&#x27;到期付息&#x27;,&#x27;到期時一次領取利息&#x27;],month:[&#x27;按月付息&#x27;,&#x27;每月將利息轉入外匯綜合存款&#x27;]};
   var CHG=[
     {s:0,l:&#x27;l&#x27;,t:&#x27;從 App 首頁的選單（☰）進入&#x27;,d:&#x27;沿用現行首頁，點左上角漢堡選單展開功能清單；點選單外的暗色區域可關閉。&#x27;},
-    {s:1,l:&#x27;m&#x27;,t:&#x27;進入前先顯示注意事項&#x27;,d:&#x27;從選單點選後，先以全版「注意事項」說明管理外匯條例與網路結匯限制（沿用現行 App 內容），按「確定」直接進入比較收益。&#x27;},
+    {s:1,l:&#x27;m&#x27;,t:&#x27;進入前先顯示注意事項&#x27;,d:&#x27;從選單點選後，先以全版「注意事項」說明管理外匯條例與網路結匯限制（沿用現行 App 內容），按「確定」直接進入選方案。&#x27;},
     {s:0,l:&#x27;m&#x27;,t:&#x27;獨立入口「美元高利定存方案」&#x27;,d:&#x27;沿用現行 App 側邊選單樣式，放在「新臺幣存款轉外匯定期存款」之下，以 NEW 標示；原有功能不變。&#x27;},
     {s:2,l:&#x27;h&#x27;,t:&#x27;省略選擇期別，直接比較所有期別&#x27;,d:&#x27;注意事項按「確定」後直接列出 1 個月到 1 年共 5 種期別（不提供 1 個月以下），不必先勾選；改以一行說明「以新臺幣結購美元存入，到期領回美元」，提早揭露幣別轉換。&#x27;},
-    {s:2,l:&#x27;m&#x27;,t:&#x27;置頂顯示已承作方案&#x27;,d:&#x27;以一行摘要「已承作 N 筆・本金合計」收合，點開才列出天期、到期日與預估利息；預設收合。期別列同時標示「已承作」。&#x27;},
+    {s:2,l:&#x27;m&#x27;,t:&#x27;查看定存明細&#x27;,d:&#x27;期別清單標題右側提供「查看定存明細」，前往定期存款查詢；選方案頁不再顯示已承作摘要與標籤，畫面專注在試算與選擇。&#x27;},
     {s:1,l:&#x27;m&#x27;,t:&#x27;交易時段先告知&#x27;,d:&#x27;非交易時段一進入就說明可下單時段，仍可先比較，不必填到最後才被擋下。&#x27;},
     {s:2,l:&#x27;h&#x27;,t:&#x27;扣款帳戶與可用餘額移到第 2 步&#x27;,d:&#x27;可用上限依所選帳戶計算，換帳戶會即時重新檢查。&#x27;},
     {s:2,l:&#x27;h&#x27;,t:&#x27;每日結匯未達新臺幣 50 萬元上限&#x27;,d:&#x27;上限取「帳戶餘額」與「50 萬減今日已結匯」較小者，超過時即時說明原因與臨櫃管道。&#x27;},
@@ -737,7 +759,7 @@ body{background:var(--wash)}
     {s:4,l:&#x27;l&#x27;,t:&#x27;完成頁列出成交匯率與扣款金額&#x27;,d:&#x27;交易序號、起息日、到期日、續存與付息方式，可查看明細或設定到期提醒。&#x27;}
   ];
   var S,timer;
-  function init(){S={step:0,hours:S?S.hours:&#x27;open&#x27;,limit:&#x27;all&#x27;,sel:P.map(function(p){return p.id}),amt:10000,acct:0,pick:null,mat:null,agree:false,errs:{},otp:false,remind:false,toast:&#x27;&#x27;,left:60,q:0,decl:false,holdings:[],home:true,heldOpen:false,pay:null,notice:false,cd:60,cdOut:false,nsecC:true};}
+  function init(){S={step:0,hours:S?S.hours:&#x27;open&#x27;,limit:&#x27;all&#x27;,sel:P.map(function(p){return p.id}),amt:10000,acct:0,pick:null,mat:null,agree:false,errs:{},otp:false,remind:false,toast:&#x27;&#x27;,left:60,q:0,decl:false,holdings:[],home:false,heldOpen:false,pay:null,notice:false,cd:60,cdOut:false,nsecC:true};}
   var app=document.getElementById(&#x27;app&#x27;);
   function H(){return HOURS[S.hours]}
   function esc(s){return String(s).replace(/[&amp;&lt;&gt;&quot;]/g,function(c){return {&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;}[c]})}
@@ -776,6 +798,13 @@ body{background:var(--wash)}
   function bal(){return ACCTS[S.acct].bal}
   function room(){return LIM-USED}
   function MAX(){return Math.floor(Math.min(bal(),room())/rate())}
+  function MAX1(){return Math.floor(room()/rate())}
+  function amtErr1(){
+    if(!S.amt)return &#x27;請輸入試算金額&#x27;;
+    if(S.amt&lt;MIN)return &#x27;最低承作金額為 USD 3,000&#x27;;
+    if(S.amt&gt;MAX1())return &#x27;超過今日可結匯上限 USD &#x27;+money(MAX1(),0)+&#x27;，行動銀行每日結匯累計需未達新臺幣 50 萬元&#x27;;
+    return &#x27;&#x27;;
+  }
   function amtErr(){
     if(!S.amt)return &#x27;請輸入定存金額&#x27;;
     if(S.amt&lt;MIN)return &#x27;最低承作金額為 USD 3,000&#x27;;
@@ -792,7 +821,7 @@ body{background:var(--wash)}
     return &#x27;&#x27;;
   }
   function bar(title,back){
-    var st=[&#x27;比較收益&#x27;,&#x27;填寫資料&#x27;,&#x27;確認送出&#x27;],k=S.step-1;
+    var st=[&#x27;選方案&#x27;,&#x27;填寫資料&#x27;,&#x27;確認送出&#x27;],k=S.step-1;
     var steps=(S.step&gt;=2&amp;&amp;S.step&lt;=4&amp;&amp;!S.gate)?&#x27;&lt;ol class=&quot;steps&quot;&gt;&#x27;+st.map(function(t,i){var c=i+1===k?&#x27;on&#x27;:i+1&lt;k?&#x27;done&#x27;:&#x27;&#x27;;return &#x27;&lt;li class=&quot;&#x27;+c+&#x27;&quot;&#x27;+(i+1===k?&#x27; aria-current=&quot;step&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;b&gt;&#x27;+(i+1&lt;k?&#x27;✓&#x27;:i+1)+&#x27;&lt;/b&gt;&#x27;+t+&#x27;&lt;/li&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/ol&gt;&#x27;:&#x27;&lt;div style=&quot;height:12px&quot;&gt;&lt;/div&gt;&#x27;;
     return &#x27;&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;bar-row&quot;&gt;&#x27;+(back!=null?&#x27;&lt;button type=&quot;button&quot; class=&quot;icon-btn&quot; data-go=&quot;&#x27;+back+&#x27;&quot; aria-label=&quot;&#x27;+(back===&#x27;0&#x27;?&#x27;回選單&#x27;:&#x27;上一步&#x27;)+&#x27;&quot;&gt;‹&lt;/button&gt;&#x27;:&#x27;&lt;span&gt;&lt;/span&gt;&#x27;)+&#x27;&lt;h2&gt;&#x27;+title+&#x27;&lt;/h2&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&#x27;+steps+&#x27;&lt;/div&gt;&#x27;;
   }
@@ -837,37 +866,36 @@ body{background:var(--wash)}
   }
   function v2(){
     var ps=P.slice(),TWD_BUY=32.89;
-    var e=amtErr(),closed=S.hours===&#x27;closed&#x27;;
+    var e=amtErr1(),closed=S.hours===&#x27;closed&#x27;;
     var top=ps.reduce(function(a,b){return b.rate&gt;a.rate?b:a},ps[0]);
     var cp=ps.find(function(p){return p.id===S.cmpPick});
     var twd=Math.round(S.amt*rate());
     var cta=closed?&#x27;&lt;button type=&quot;button&quot; class=&quot;cta&quot; disabled&gt;非交易時段，暫停下單&lt;/button&gt;&#x27;:
-      e?&#x27;&lt;button type=&quot;button&quot; class=&quot;cta&quot; disabled&gt;請先修正定存金額&lt;/button&gt;&#x27;:
+      e?&#x27;&lt;button type=&quot;button&quot; class=&quot;cta&quot; disabled&gt;請先修正試算金額&lt;/button&gt;&#x27;:
       !cp?&#x27;&lt;button type=&quot;button&quot; class=&quot;cta&quot; disabled&gt;請選擇一個方案&lt;/button&gt;&#x27;:
-      &#x27;&lt;button type=&quot;button&quot; class=&quot;cta two&quot; data-pick=&quot;&#x27;+cp.id+&#x27;&quot;&gt;選 &#x27;+cp.name+&#x27;，下一步&lt;small&gt;年利率 &#x27;+cp.rate.toFixed(3)+&#x27;%・到期利息約 USD &#x27;+money(interest(cp))+&#x27;&lt;/small&gt;&lt;/button&gt;&#x27;;
+      &#x27;&lt;button type=&quot;button&quot; class=&quot;cta&quot; data-pick=&quot;&#x27;+cp.id+&#x27;&quot;&gt;選 &#x27;+cp.name.replace(/期$/,&#x27;&#x27;)+&#x27;，下一步&lt;/button&gt;&#x27;;
     return bar(&#x27;美元高利定存方案&#x27;,&#x27;0&#x27;)+
     &#x27;&lt;div class=&quot;body&quot; id=&quot;b2&quot;&gt;&#x27;+
-      &#x27;&lt;div class=&quot;mini-wrap&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;amtmini&quot; id=&quot;amtMini&quot;&gt;&lt;span&gt;定存金額&lt;/span&gt;&lt;b&gt;&#x27;+(e?&#x27;—&#x27;:&#x27;USD &#x27;+money(S.amt,0))+&#x27;&lt;/b&gt;&lt;small&gt;&#x27;+(e?&#x27;&#x27;:&#x27;約扣 TWD &#x27;+money(twd,0))+&#x27;&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
-      banner()+held()+
-      &#x27;&lt;p class=&quot;fxline&quot;&gt;&lt;span class=&quot;fxp&quot; aria-hidden=&quot;true&quot;&gt;TWD → USD&lt;/span&gt;以新臺幣結購美元存入，到期領回美元&lt;/p&gt;&#x27;+
-      &#x27;&lt;div class=&quot;box fld acctc&quot;&gt;&lt;label class=&quot;cap&quot; for=&quot;acct&quot; style=&quot;margin:0&quot;&gt;扣款帳戶&lt;/label&gt;&lt;select id=&quot;acct&quot;&gt;&#x27;+ACCTS.map(function(a,i){return &#x27;&lt;option value=&quot;&#x27;+i+&#x27;&quot;&#x27;+(S.acct===i?&#x27; selected&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+a.no+&#x27;&lt;/option&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&#x27;+
-        &#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;新臺幣可用餘額 TWD &#x27;+money(bal(),0)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;box&quot; id=&quot;amtBox&quot;&gt;&lt;label class=&quot;cap&quot; for=&quot;amt&quot;&gt;定存金額&lt;/label&gt;&lt;div class=&quot;amt&quot;&gt;&lt;span&gt;USD&lt;/span&gt;&lt;input id=&quot;amt&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; value=&quot;&#x27;+(S.amt?money(S.amt,0):&#x27;&#x27;)+&#x27;&quot; aria-invalid=&quot;&#x27;+(!!e)+&#x27;&quot; aria-describedby=&quot;amtHint&quot;&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;quick&quot;&gt;&#x27;+[3000,5000,10000].map(function(v){return &#x27;&lt;button type=&quot;button&quot; data-amt=&quot;&#x27;+v+&#x27;&quot;&#x27;+(v&gt;MAX()?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+money(v,0)+&#x27;&lt;/button&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;button type=&quot;button&quot; data-amt=&quot;&#x27;+MAX()+&#x27;&quot;&#x27;+(MAX()&lt;MIN?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;可用上限&lt;/button&gt;&lt;/div&gt;&#x27;+
-      (e?&#x27;&lt;p class=&quot;err&quot; role=&quot;alert&quot; id=&quot;amtHint&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:
-        &#x27;&lt;div class=&quot;aline&quot; id=&quot;amtHint&quot;&gt;&lt;span&gt;&#x27;+(S.amt?&#x27;約扣 &lt;b&gt;TWD &#x27;+money(twd,0)+&#x27;&lt;/b&gt;&#x27;:&#x27;最低 USD 3,000&#x27;)+&#x27;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;limb&quot; data-limtip aria-expanded=&quot;&#x27;+!!S.limTip+&#x27;&quot; aria-controls=&quot;limTip&quot;&gt;上限 USD &#x27;+money(MAX(),0)+&#x27;&lt;i class=&quot;ii&quot; aria-hidden=&quot;true&quot;&gt;i&lt;/i&gt;&lt;span class=&quot;sr&quot;&gt;，查看上限怎麼計算&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&#x27;)+
-      (S.limTip?&#x27;&lt;div class=&quot;limtip&quot; id=&quot;limTip&quot;&gt;可用上限取下列兩者較小者：&lt;br&gt;・扣款帳戶可用餘額 TWD &#x27;+money(bal(),0)+&#x27;&lt;br&gt;・今日剩餘結匯額度 TWD &#x27;+money(room(),0)+&#x27;（每日累計需未達新臺幣 50 萬元）&lt;br&gt;再以優惠匯率 &#x27;+rate().toFixed(3)+&#x27; 換算為美元。&lt;/div&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;meta&quot;&gt;&lt;span id=&quot;cmpT&quot;&gt;全部 &#x27;+ps.length+&#x27; 種期別，選一個承作&lt;/span&gt;&lt;span&gt;依期別排列&lt;/span&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;mini-wrap&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;amtmini&quot; id=&quot;amtMini&quot;&gt;&lt;span&gt;試算金額&lt;/span&gt;&lt;b&gt;&#x27;+(e?&#x27;—&#x27;:&#x27;USD &#x27;+money(S.amt,0))+&#x27;&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+      banner()+
+      &#x27;&lt;div class=&quot;box tcalc&quot; id=&quot;amtBox&quot;&gt;&#x27;+
+        &#x27;&lt;label class=&quot;tlab&quot; for=&quot;amt&quot;&gt;輸入金額試算到期利息&lt;/label&gt;&#x27;+
+        &#x27;&lt;div class=&quot;tfield&#x27;+(e?&#x27; bad&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;span class=&quot;tu&quot; aria-hidden=&quot;true&quot;&gt;USD&lt;/span&gt;&lt;input id=&quot;amt&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; value=&quot;&#x27;+(S.amt?money(S.amt,0):&#x27;&#x27;)+&#x27;&quot; aria-invalid=&quot;&#x27;+(!!e)+&#x27;&quot; aria-describedby=&quot;amtHint&quot; placeholder=&quot;例如 10,000&quot;&gt;&#x27;+
+        (S.amt?&#x27;&lt;button type=&quot;button&quot; class=&quot;tclr&quot; data-clramt aria-label=&quot;清除試算金額&quot;&gt;×&lt;/button&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+        (e?&#x27;&lt;p class=&quot;err&quot; role=&quot;alert&quot; id=&quot;amtHint&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;thint&quot; id=&quot;amtHint&quot;&gt;最低 USD 3,000&lt;/p&gt;&#x27;)+
+      &#x27;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;meta&quot;&gt;&lt;span id=&quot;cmpT&quot;&gt;選一個期別&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dlink&quot; data-detail&gt;&#x27;+DOCI+&#x27;查看定存明細&lt;/button&gt;&lt;/div&gt;&#x27;+
       &#x27;&lt;div class=&quot;clist&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;cmpT&quot;&gt;&#x27;+ps.map(function(p){var it=interest(p),on=cp===p,hc=S.holdings.filter(function(h){return h.id===p.id}).length;
         return &#x27;&lt;label class=&quot;crow rate-first&#x27;+(on?&#x27; on&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cmp&quot; value=&quot;&#x27;+p.id+&#x27;&quot;&#x27;+(on?&#x27; checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+
-          &#x27;&lt;span class=&quot;cn&quot;&gt;&#x27;+p.name+(p===top?&#x27;&lt;span class=&quot;badge&quot;&gt;年利率最高&lt;/span&gt;&#x27;:&#x27;&#x27;)+(hc?&#x27;&lt;span class=&quot;tag&quot;&gt;已承作&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;+
+          &#x27;&lt;span class=&quot;cn&quot;&gt;&#x27;+p.name.replace(/期$/,&#x27;&#x27;)+(p===top?&#x27;&lt;span class=&quot;badge&quot;&gt;最高&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;+
           &#x27;&lt;span class=&quot;cv&quot;&gt;&lt;small&gt;年利率&lt;/small&gt;&#x27;+p.rate.toFixed(3)+&#x27;&lt;i&gt;%&lt;/i&gt;&lt;/span&gt;&#x27;+
-          &#x27;&lt;span class=&quot;cs&quot;&gt;到期利息約 &#x27;+(e?&#x27;—&#x27;:&#x27;USD &#x27;+money(it)+&#x27;&lt;br&gt;≈ 新臺幣 &#x27;+money(Math.round(Math.round(it*100)/100*TWD_BUY),0)+&#x27; 元&#x27;)+&#x27;&lt;/span&gt;&lt;/label&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
-      (cp&amp;&amp;!e?&#x27;&lt;dl class=&quot;cdet&quot; aria-live=&quot;polite&quot;&gt;&lt;div&gt;&lt;dt&gt;到期日&lt;/dt&gt;&lt;dd&gt;&#x27;+fmtD(due(cp))+&#x27;&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;到期本息&lt;/dt&gt;&lt;dd&gt;USD &#x27;+money(S.amt+interest(cp))+&#x27;&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;到期利息&lt;/dt&gt;&lt;dd&gt;USD &#x27;+money(interest(cp))+&#x27;&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;利息約合新臺幣&lt;/dt&gt;&lt;dd&gt;TWD &#x27;+money(Math.round(Math.round(interest(cp)*100)/100*TWD_BUY),0)+&#x27;&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&#x27;:&#x27;&#x27;)+
-      &#x27;&lt;p class=&quot;note&quot;&gt;新臺幣扣款以目前&#x27;+(S.hours===&#x27;after&#x27;?&#x27;非營業時間&#x27;:&#x27;&#x27;)+&#x27;優惠匯率估算；利息的新臺幣金額以本行即期買入匯率 &#x27;+TWD_BUY+&#x27; 換算。到期若換回新臺幣，實際金額依當時匯率而定，可能有匯差損失。&lt;/p&gt;&#x27;+
+          &#x27;&lt;span class=&quot;cs&quot;&gt;到期利息 &#x27;+(e?&#x27;—&#x27;:&#x27;USD &#x27;+money(it)+&#x27;&lt;br&gt;≈ 新臺幣 &#x27;+money(Math.round(Math.round(it*100)/100*TWD_BUY),0)+&#x27; 元&#x27;)+&#x27;&lt;/span&gt;&#x27;+
+          (on&amp;&amp;!e?&#x27;&lt;span class=&quot;cx&quot; aria-live=&quot;polite&quot;&gt;&lt;span&gt;到期日 &lt;b&gt;&#x27;+fmtD(due(p))+&#x27;&lt;/b&gt;&lt;/span&gt;&lt;span&gt;到期本息 &lt;b&gt;USD &#x27;+money(S.amt+it)+&#x27;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/label&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+      &#x27;&lt;p class=&quot;fnote&quot;&gt;ⓘ 以新臺幣結購美元存入、到期領回美元；新臺幣金額為&#x27;+(S.hours===&#x27;after&#x27;?&#x27;非營業時間&#x27;:&#x27;&#x27;)+&#x27;試算，到期換回可能有匯差。&lt;/p&gt;&#x27;+
     &#x27;&lt;/div&gt;&#x27;+
     &#x27;&lt;div class=&quot;foot&quot;&gt;&#x27;+cta+&#x27;&lt;/div&gt;&#x27;;
   }
+  var DOCI=&#x27;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z&quot;/&gt;&lt;path d=&quot;M14 3v5h5M9 13h6M9 17h6&quot;/&gt;&lt;/svg&gt;&#x27;;
   var CHEVD=&#x27;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 7.5l5 5 5-5&quot;/&gt;&lt;/svg&gt;&#x27;;
   function v3(){
     var p=P.find(function(x){return x.id===S.pick}),e=amtErr();
@@ -881,7 +909,7 @@ body{background:var(--wash)}
         (S.ferr&amp;&amp;e?&#x27;&lt;p class=&quot;aerr&quot; id=&quot;fAmtE&quot; role=&quot;alert&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:&#x27;&#x27;)+
         &#x27;&lt;div class=&quot;abtns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;agb&quot; data-proto=&quot;最低存額資料&quot;&gt;轉存定期存款最低存額資料&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;agb&quot; data-proto=&quot;定存試算&quot;&gt;定存試算&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
       &#x27;&lt;div class=&quot;af&quot;&gt;&lt;span class=&quot;aflab&quot; id=&quot;fTermL&quot;&gt;定存期別&lt;/span&gt;&lt;div class=&quot;aro&quot; id=&quot;fTermV&quot; role=&quot;textbox&quot; aria-readonly=&quot;true&quot; aria-labelledby=&quot;fTermL&quot; aria-describedby=&quot;fTermH&quot;&gt;&#x27;+tl(p)+&#x27;&lt;/div&gt;&#x27;+
-        &#x27;&lt;p class=&quot;arohint&quot; id=&quot;fTermH&quot;&gt;依「比較收益」所選方案帶入；如需變更，請返回上一步重新選擇。&lt;/p&gt;&#x27;+
+        &#x27;&lt;p class=&quot;arohint&quot; id=&quot;fTermH&quot;&gt;依「選方案」所選期別帶入；如需變更，請返回上一步重新選擇。&lt;/p&gt;&#x27;+
         &#x27;&lt;div class=&quot;abtns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;agb&quot; data-proto=&quot;外匯存款牌告利率&quot;&gt;外匯存款牌告利率&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
       &#x27;&lt;section class=&quot;nsec&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;nsh&quot; data-nsec aria-expanded=&quot;&#x27;+!S.nsecC+&#x27;&quot; aria-controls=&quot;nsl&quot;&gt;&lt;span class=&quot;nico&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+(S.nsecC?&#x27;+&#x27;:&#x27;−&#x27;)+&#x27;&lt;/span&gt;注意事項&lt;/button&gt;&#x27;+(S.nsecC?&#x27;&#x27;:&#x27;&lt;ul class=&quot;nsl&quot; id=&quot;nsl&quot;&gt;&#x27;+NOTES.map(function(x){return &#x27;&lt;li&gt;&#x27;+x+&#x27;&lt;/li&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/ul&gt;&#x27;)+&#x27;&lt;/section&gt;&#x27;+
     &#x27;&lt;/div&gt;&#x27;+
@@ -961,6 +989,7 @@ body{background:var(--wash)}
     if(t.dataset.go){go(Number(t.dataset.go));return}
     if(t.dataset.limit){S.limit=t.dataset.limit;var ids=visible().map(function(p){return p.id}),before=S.sel.length;S.sel=S.sel.filter(function(id){return ids.indexOf(id)&gt;-1});var rm=before-S.sel.length;if(rm)toast(&#x27;已移除不在範圍內的 &#x27;+rm+&#x27; 項方案&#x27;);render(&#x27;[data-limit=&quot;&#x27;+S.limit+&#x27;&quot;]&#x27;);return}
     if(t.dataset.amt){S.amt=Number(t.dataset.amt);render();return}
+    if(t.hasAttribute(&#x27;data-clramt&#x27;)){S.amt=0;render(&#x27;#amt&#x27;);return}
     if(t.dataset.pick){S.pick=t.dataset.pick;S.mat=null;S.pay=null;S.errs={};S.ferr=false;S.nsecC=true;S.termPick=false;go(3);return}
     if(t.hasAttribute(&#x27;data-cdok&#x27;)){S.cdOut=false;go(3);return}
     if(t.hasAttribute(&#x27;data-nsec&#x27;)){S.nsecC=!S.nsecC;render(&#x27;[data-nsec]&#x27;);return}
@@ -1021,10 +1050,10 @@ body{background:var(--wash)}
 &lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;"></iframe></div></div></div><aside class="info lv2-info" aria-label="功能說明"><section class="info-card"><div class="tags"><span class="tag-cat">外匯定存</span><span class="platform">APP</span><span class="platform">網銀</span></div><h1>美元高利定存方案</h1><div class="rating" aria-label="開發難易度 4 / 5"><span>開發難易度</span><span class="stars" aria-hidden="true"><span class="on">★★★★</span><span class="off">★</span></span></div><p>在「新臺幣存款轉外匯定期存款」之下新增的美元專屬入口：依資金可運用期間比較各天期的到期利息，選定後一次完成結匯與定存。</p><details class="more"><summary>功能特色與效益</summary><div class="more-body"><div><ul class="features"><li>以「到期利息」比較各天期，標示利息最多的方案</li><li>扣款帳戶、每日結匯未達新臺幣 50 萬元上限即時檢查</li><li>選定方案後沿用現行填寫與確認畫面，金額、期別自動帶入</li><li>確認後即完成承作，回到方案頁可看到已承作的定存</li></ul></div><div class="benefit"><strong>效益｜</strong>把「試算」和「下單」合為一條流程，讓客戶先看懂能拿多少利息再承作，降低比價與重複填寫的成本。</div></div></details></section><section class="info-card flow lv2-flow"><h2>操作流程</h2><ol class="flow-list" id="flow-list"></ol><div class="fd-hours"><span class="fd-hl" id="fd-hl">模擬交易時段</span><div class="fd-seg" role="group" aria-labelledby="fd-hl"><button type="button" data-hours="open" aria-pressed="true">營業時間</button><button type="button" data-hours="after" aria-pressed="false">16:30–23:00</button><button type="button" data-hours="closed" aria-pressed="false">非交易時段</button></div></div><button class="reset" id="reset" type="button">重設</button><p class="note">利率、匯率、帳戶餘額與申報資料皆為示意數字，實際承作條件依銀行公告及交易時資訊為準。行動銀行每日結匯累計需未達新臺幣 50 萬元。</p></section></aside></main><script>
 (function(){
-  var STEPS=[['App 首頁','點左上角選單（☰）展開功能清單'],['外匯選單','從「新臺幣存款轉外匯定期存款」下方進入'],['注意事項','進入前閱讀注意事項，按「確定」'],['比較收益','直接列出所有期別，以年利率比較後選一個'],['填寫資料','確認扣款帳戶、金額與定存期別'],['確認送出','選擇續存、付息方式後送出'],['交易完成','查看結果，回比較收益頁可看到已承作']];
+  var STEPS=[['外匯選單','從「新臺幣存款轉外匯定期存款」下方進入'],['注意事項','進入前閱讀注意事項，按「確定」'],['選方案','輸入試算金額，比較各期別到期利息後選一個'],['填寫資料','確認扣款帳戶、金額與定存期別'],['確認送出','選擇續存、付息方式後送出'],['交易完成','查看結果，之後可從選方案頁「查看定存明細」查詢']];
   var fr=document.getElementById('fd-frame'),cur=0,hours='open';
   function api(){try{return fr.contentWindow.FD}catch(e){return null}}
-  function flow(){document.getElementById('flow-list').innerHTML=STEPS.map(function(x,i){return '<li><button type="button" class="flow-btn" data-step="'+i+'"'+(i===cur?' aria-current="step"':'')+'><span class="no">'+(i+1)+'</span><span><strong>'+x[0]+'</strong>'+x[1]+'</span></button></li>'}).join('')}
+  function flow(){document.getElementById('flow-list').innerHTML=STEPS.map(function(x,i){return '<li><button type="button" class="flow-btn" data-step="'+(i+1)+'"'+(i+1===cur?' aria-current="step"':'')+'><span class="no">'+(i+1)+'</span><span><strong>'+x[0]+'</strong>'+x[1]+'</span></button></li>'}).join('')}
   function hoursUI(){document.querySelectorAll('[data-hours]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hours===hours))})}
   window.FD_onRender=function(st){var k=st.step===0&&st.home?0:st.step+1,c=k!==cur;cur=k;hours=st.hours;if(c)flow();hoursUI()};
   document.getElementById('flow-list').addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(b&&api())api().jump(Number(b.dataset.step))});
@@ -1218,15 +1247,15 @@ body{background:var(--wash)}
 (function(){
   function st(){try{return document.getElementById('fd-frame').contentWindow.FD.state()}catch(e){return null}}
   window.UXK_CONFIG={proto:'美元高利定存方案',app:'#app',
-    screen:function(){var s=st();if(!s)return '';return (s.step===0&&s.home?'App 首頁':s.step===1&&s.gate?'注意事項':['外匯選單','注意事項','比較收益','填寫資料','確認送出','交易完成'][s.step])},
+    screen:function(){var s=st();if(!s)return '';return (s.step===0&&s.home?'App 首頁':s.step===1&&s.gate?'注意事項':['外匯選單','注意事項','選方案','填寫資料','確認送出','交易完成'][s.step])},
     reset:function(){document.getElementById('reset').click()},
     isBack:function(el){return !!el.closest('[aria-label="上一步"],[aria-label="回選單"],.edit,.ghost[data-go]')},
     isReset:function(el){return !!el.closest('#reset')},
     tasks:[
-      {id:'T1',say:'你有一筆新臺幣想轉成美元定存，半年內不會用到。請從選單找到適合的功能，找出這段期間內利息最多的方案。',goal:'從首頁選單（☰）進入「美元高利定存方案」，在比較收益頁看到 6 個月期',check:function(){var s=st();return s&&s.step>=2&&s.sel.indexOf('m6')>-1}},
-      {id:'T2',say:'如果存 USD 10,000，這個方案到期可以拿到多少利息？',goal:'比較收益頁本金為 10,000，說出 USD 201.40',reset:false,check:function(){var s=st();return s&&s.step===2&&s.amt===10000&&s.sel.indexOf('m6')>-1}},
+      {id:'T1',say:'你有一筆新臺幣想轉成美元定存，半年內不會用到。請從選單找到適合的功能，找出這段期間內利息最多的方案。',goal:'從外匯選單進入「美元高利定存方案」，在選方案頁看到 6 個月期',check:function(){var s=st();return s&&s.step>=2&&s.sel.indexOf('m6')>-1}},
+      {id:'T2',say:'如果存 USD 10,000，這個方案到期可以拿到多少利息？',goal:'選方案頁試算金額為 10,000，說出 USD 201.40',reset:false,check:function(){var s=st();return s&&s.step===2&&s.amt===10000&&s.sel.indexOf('m6')>-1}},
       {id:'T3',say:'用這個方案完成定存，到期後不要自動續存。',goal:'看到「交易完成」，續存方式為「不續存」',reset:false,check:function(){var s=st();return s&&s.step===5&&s.mat==='none'}},
-      {id:'T4',say:'請確認剛剛承作的定存，現在可以在哪裡看到。',goal:'回到比較收益頁，看到「已承作」',reset:false,check:function(){var s=st();return s&&s.step===2&&s.holdings.length>0}}
+      {id:'T4',say:'請確認剛剛承作的定存，現在可以在哪裡看到。',goal:'回到選方案頁，點「查看定存明細」',reset:false,check:function(){var s=st();return s&&s.step===2&&s.holdings.length>0}}
     ]};
 })();
 </script>
