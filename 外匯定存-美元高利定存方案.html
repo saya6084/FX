@@ -524,17 +524,18 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .dlink{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid rgba(160,0,57,.28);border-radius:999px;background:#fdf6f8;color:var(--ci);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .dlink:hover{background:#fbe9ef;border-color:var(--ci)}
 .dlink:focus-visible{outline:2px solid var(--ci);outline-offset:2px}
-.tcalc{display:flex;flex-direction:column;gap:8px}
-.tlab{font-size:14px;font-weight:800;color:var(--ink)}
-.tfield{display:flex;align-items:center;gap:8px;min-height:54px;padding:0 6px 0 14px;border:1.5px solid var(--line-2);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.tcalc{display:flex;flex-direction:column;gap:6px}
+.trow{display:flex;align-items:center;gap:10px}
+.tlab{flex:none;white-space:nowrap;font-size:14px;font-weight:800;color:var(--ink)}
+.tfield{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px 0 12px;border:1.5px solid var(--line-2);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .tfield:hover{border-color:var(--ci)}
 .tfield:focus-within{border-color:var(--ci);box-shadow:0 0 0 3px rgba(160,0,57,.14)}
 .tfield.bad{border-color:var(--err)}
-.tfield .tu{color:var(--ci);font-weight:800;font-size:15px}
-.tfield input{flex:1;min-width:0;height:50px;border:0;background:transparent;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);padding:0}
+.tfield .tu{color:var(--ci);font-weight:800;font-size:13.5px}
+.tfield input{flex:1;min-width:0;height:40px;border:0;background:transparent;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);padding:0}
 .tfield input:focus{outline:none}
-.tfield input::placeholder{color:#b4bcc8;font-weight:600;font-size:18px}
-.tclr{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#eef0f3;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer}
+.tfield input::placeholder{color:#b4bcc8;font-weight:600;font-size:15px}
+.tclr{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#eef0f3;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer}
 .tclr:hover{background:#e2e6eb;color:var(--ink)}
 .tclr:focus-visible{outline:2px solid var(--ci);outline-offset:1px}
 .thint{margin:0;text-align:left;font-size:12px;color:var(--ink-3)}
@@ -879,10 +880,10 @@ body{background:var(--wash)}
       &#x27;&lt;div class=&quot;mini-wrap&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;amtmini&quot; id=&quot;amtMini&quot;&gt;&lt;span&gt;試算金額&lt;/span&gt;&lt;b&gt;&#x27;+(e?&#x27;—&#x27;:&#x27;USD &#x27;+money(S.amt,0))+&#x27;&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
       banner()+
       &#x27;&lt;div class=&quot;box tcalc&quot; id=&quot;amtBox&quot;&gt;&#x27;+
-        &#x27;&lt;label class=&quot;tlab&quot; for=&quot;amt&quot;&gt;輸入金額試算到期利息&lt;/label&gt;&#x27;+
+        &#x27;&lt;div class=&quot;trow&quot;&gt;&lt;label class=&quot;tlab&quot; for=&quot;amt&quot;&gt;試算金額&lt;/label&gt;&#x27;+
         &#x27;&lt;div class=&quot;tfield&#x27;+(e?&#x27; bad&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;span class=&quot;tu&quot; aria-hidden=&quot;true&quot;&gt;USD&lt;/span&gt;&lt;input id=&quot;amt&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; value=&quot;&#x27;+(S.amt?money(S.amt,0):&#x27;&#x27;)+&#x27;&quot; aria-invalid=&quot;&#x27;+(!!e)+&#x27;&quot; aria-describedby=&quot;amtHint&quot; placeholder=&quot;例如 10,000&quot;&gt;&#x27;+
-        (S.amt?&#x27;&lt;button type=&quot;button&quot; class=&quot;tclr&quot; data-clramt aria-label=&quot;清除試算金額&quot;&gt;×&lt;/button&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
-        (e?&#x27;&lt;p class=&quot;err&quot; role=&quot;alert&quot; id=&quot;amtHint&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;thint&quot; id=&quot;amtHint&quot;&gt;最低 USD 3,000&lt;/p&gt;&#x27;)+
+        (S.amt?&#x27;&lt;button type=&quot;button&quot; class=&quot;tclr&quot; data-clramt aria-label=&quot;清除試算金額&quot;&gt;×&lt;/button&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+
+        (e?&#x27;&lt;p class=&quot;err&quot; role=&quot;alert&quot; id=&quot;amtHint&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;thint&quot; id=&quot;amtHint&quot;&gt;輸入金額即試算到期利息・最低 USD 3,000&lt;/p&gt;&#x27;)+
       &#x27;&lt;/div&gt;&#x27;+
       &#x27;&lt;div class=&quot;meta&quot;&gt;&lt;span id=&quot;cmpT&quot;&gt;選一個期別&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dlink&quot; data-detail&gt;&#x27;+DOCI+&#x27;查看定存明細&lt;/button&gt;&lt;/div&gt;&#x27;+
       &#x27;&lt;div class=&quot;clist&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;cmpT&quot;&gt;&#x27;+ps.map(function(p){var it=interest(p),on=cp===p,hc=S.holdings.filter(function(h){return h.id===p.id}).length;
