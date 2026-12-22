@@ -332,13 +332,50 @@ body{font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Heiti TC"
 .fd-seg button{min-height:36px;padding:0 12px;border:1px solid var(--line-strong,#cbd5e1);border-radius:99px;background:#fff;color:var(--text,#334155);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .fd-seg button[aria-pressed="true"]{background:var(--accent,#9a0036);border-color:var(--accent,#9a0036);color:#fff}
 </style>
+<style>
+.crumb{display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:16px}
+.crumb .brand{flex:none}
+.crumb-sep{color:#9aa3af;flex:none}
+.crumb .brand{color:#64748b;font-weight:700}
+.crumb .brand:hover{color:#a3003f}
+.crumb-cur{font-size:17px!important;font-weight:900;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.flow-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.flow-head h2{margin:0}
+.reset-link{border:0;background:none;color:#a3003f;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:8px 4px;min-height:36px}
+.reset-link:hover{text-decoration:underline;text-underline-offset:3px}
+.reset-link:focus-visible{outline:2px solid #a3003f;outline-offset:2px;border-radius:4px}
+@media (max-width:560px){.crumb .brand,.crumb-sep{display:none}}
+/* 原型置中、操作流程固定在畫面最右側的窄步驟條 */
+@media (min-width:1100px){
+  main.stage.lv2-stage{position:relative;justify-content:center !important}
+  aside.lv2-info.info{position:absolute;right:40px;top:40px;width:220px;flex:none;max-width:none;gap:0}
+  .info .lv2-flow.info-card{background:transparent;border:0;padding:0;box-shadow:none;gap:0}
+  .flow-head{margin-bottom:8px}
+  .flow-head h2{font-size:15px !important;color:#64748b}
+  .info .flow-list{gap:0 !important;position:relative}
+  .info .flow-list::before{content:"";position:absolute;left:13px;top:22px;bottom:22px;width:2px;background:#e5e7eb}
+  .info .flow-btn{border:0 !important;background:transparent !important;box-shadow:none !important;min-height:44px;padding:8px 0;align-items:flex-start;gap:10px;border-radius:8px}
+  .info .flow-btn .no{position:relative;z-index:1;background:#fff;border:2px solid #cbd5e1;color:#94a3b8}
+  .info .flow-btn strong{font-size:14.5px;color:#64748b;line-height:28px}
+  .info .flow-btn:hover strong{color:#a3003f}
+  .info .flow-btn:focus-visible{outline:2px solid #a3003f;outline-offset:2px}
+  .info .flow-btn .fdesc{display:none}
+  .info .flow-btn.done .no{border-color:#a3003f;color:#a3003f;background:#fdf6f8}
+  .info .flow-btn.done strong{color:#1e293b}
+  .info .flow-btn[aria-current="step"] .no{background:#a3003f;border-color:#a3003f;color:#fff}
+  .info .flow-btn[aria-current="step"] strong{color:#a3003f;font-weight:900}
+  .info .flow-btn[aria-current="step"] .fdesc{display:block;font-size:12.5px;line-height:1.55;color:#475569;margin-top:2px}
+  .reset-link{align-self:flex-start;margin:8px 0 0 34px;padding:6px 0}
+}
+@media (max-width:1099px){.info .flow-btn .fdesc{display:block}}
+</style>
 </head><body>
 <div class="topbar">
   <div class="topbar-row">
     <a class="back" href="index.html">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>返回
     </a>
-    <a class="brand" href="index.html">外匯體驗點子商城</a><span class="nav-actions" id="nav-actions"></span>
+    <nav class="crumb" aria-label="頁面位置"><a class="brand" href="index.html">外匯體驗點子商城</a><span class="crumb-sep" aria-hidden="true">／</span><span class="crumb-cur" aria-current="page">美元高利定存方案</span></nav><span class="nav-actions" id="nav-actions"></span>
   </div>
 </div>
 <main class="stage lv2-stage"><div class="handset lv2-device" aria-label="手機操作畫面"><div class="inner"><div class="app" id="app"><iframe id="fd-frame" title="美元高利定存方案手機畫面" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
@@ -443,6 +480,7 @@ h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:900;text-wrap:balance}
 .sum dd small{display:block;font-weight:500;font-size:11.5px;color:var(--ink-3)}
 .edit{border:0;background:none;color:var(--ci);font-size:12.5px;font-weight:700;cursor:pointer;padding:0}
 .sum .noedit{width:28px}
+.done-sum&gt;div{grid-template-columns:auto minmax(0,1fr)}
 @media (max-width:359px){.sum&gt;div{grid-template-columns:1fr auto;gap:2px 10px}.sum dt{grid-column:1/-1}.sum dd{text-align:left;white-space:normal}.sum .edit,.sum .noedit{grid-column:2;grid-row:2}}
 .fld{display:grid;gap:6px}
 .fld select{width:100%;min-width:0;height:44px;border:1px solid var(--line-2);border-radius:10px;padding:0 10px;background:var(--paper)}
@@ -748,7 +786,7 @@ body{background:var(--wash)}
     {s:1,l:&#x27;m&#x27;,t:&#x27;進入前先顯示注意事項&#x27;,d:&#x27;從選單點選後，先以全版「注意事項」說明管理外匯條例與網路結匯限制（沿用現行 App 內容），按「確定」直接進入選方案。&#x27;},
     {s:0,l:&#x27;m&#x27;,t:&#x27;獨立入口「美元高利定存方案」&#x27;,d:&#x27;沿用現行 App 側邊選單樣式，放在「新臺幣存款轉外匯定期存款」之下，以 NEW 標示；原有功能不變。&#x27;},
     {s:2,l:&#x27;h&#x27;,t:&#x27;省略選擇期別，直接比較所有期別&#x27;,d:&#x27;注意事項按「確定」後直接列出 1 個月到 1 年共 5 種期別（不提供 1 個月以下），不必先勾選；改以一行說明「以新臺幣結購美元存入，到期領回美元」，提早揭露幣別轉換。&#x27;},
-    {s:2,l:&#x27;m&#x27;,t:&#x27;查看定存明細&#x27;,d:&#x27;期別清單標題右側提供「查看定存明細」，前往定期存款查詢；選方案頁不再顯示已承作摘要與標籤，畫面專注在試算與選擇。&#x27;},
+    {s:2,l:&#x27;m&#x27;,t:&#x27;定期存款查詢&#x27;,d:&#x27;期別清單標題右側提供「定期存款查詢」按鈕，前往「定期存款查詢/變更/解約」；選方案頁不再顯示已承作摘要與標籤，畫面專注在試算與選擇。&#x27;},
     {s:1,l:&#x27;m&#x27;,t:&#x27;交易時段先告知&#x27;,d:&#x27;非交易時段一進入就說明可下單時段，仍可先比較，不必填到最後才被擋下。&#x27;},
     {s:2,l:&#x27;h&#x27;,t:&#x27;扣款帳戶與可用餘額移到第 2 步&#x27;,d:&#x27;可用上限依所選帳戶計算，換帳戶會即時重新檢查。&#x27;},
     {s:2,l:&#x27;h&#x27;,t:&#x27;每日結匯未達新臺幣 50 萬元上限&#x27;,d:&#x27;上限取「帳戶餘額」與「50 萬減今日已結匯」較小者，超過時即時說明原因與臨櫃管道。&#x27;},
@@ -760,7 +798,7 @@ body{background:var(--wash)}
     {s:3,l:&#x27;h&#x27;,t:&#x27;填寫資料／確認送出沿用現行畫面&#x27;,d:&#x27;選定方案後，帶入現行「新臺幣存款轉外匯定期存款」的填寫頁（帳戶、金額、期別已預填，可修改）與確認頁表格；按「下一步」送出後才到交易完成。&#x27;},
     {s:3,l:&#x27;h&#x27;,t:&#x27;外匯收支或交易申報書與注意事項&#x27;,d:&#x27;摘要顯示申報內容；下方「注意事項」可展開收合，內容沿用現行「新臺幣存款轉外匯定期存款」。確認後即完成承作，與現行轉定存一樣不另做驗證。&#x27;},
     {s:3,l:&#x27;m&#x27;,t:&#x27;帳務日、起息日依交易時段顯示&#x27;,d:&#x27;非營業時間交易以次一營業日為帳務日，交易當日起息。&#x27;},
-    {s:4,l:&#x27;l&#x27;,t:&#x27;完成頁列出成交匯率與扣款金額&#x27;,d:&#x27;交易序號、起息日、到期日、續存與付息方式，可查看明細或設定到期提醒。&#x27;}
+    {s:4,l:&#x27;l&#x27;,t:&#x27;完成頁列出成交匯率與扣款金額&#x27;,d:&#x27;列出起息日、到期日、續存與付息方式；完成後以主按鈕回到美元高利定存方案。&#x27;}
   ];
   var S,timer;
   function init(){S={step:0,hours:S?S.hours:&#x27;open&#x27;,limit:&#x27;all&#x27;,sel:P.map(function(p){return p.id}),amt:10000,acct:0,pick:null,mat:null,agree:false,errs:{},otp:false,remind:false,toast:&#x27;&#x27;,left:60,q:0,decl:false,holdings:[],home:false,heldOpen:false,pay:null,notice:false,cd:60,cdOut:false,nsecC:true};}
@@ -866,7 +904,7 @@ body{background:var(--wash)}
     var op=S.heldOpen;
     return &#x27;&lt;section class=&quot;held&#x27;+(op?&#x27; open&#x27;:&#x27;&#x27;)+&#x27;&quot; aria-label=&quot;已承作方案&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;held-h&quot; data-held aria-expanded=&quot;&#x27;+op+&#x27;&quot; aria-controls=&quot;heldList&quot;&gt;&lt;span&gt;&lt;b&gt;已承作 &#x27;+S.holdings.length+&#x27; 筆&lt;/b&gt;&lt;span&gt;・本金 USD &#x27;+money(tot,0)+&#x27;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;chev&quot;&gt;&#x27;+(op?&#x27;收合&#x27;:&#x27;展開&#x27;)+CHEV+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;+
       (!op?&#x27;&#x27;:&#x27;&lt;div id=&quot;heldList&quot;&gt;&#x27;+S.holdings.slice().reverse().map(function(h){var p=P.find(function(x){return x.id===h.id});return &#x27;&lt;div class=&quot;hrow&quot;&gt;&lt;div&gt;&lt;b&gt;美元定存・&#x27;+p.name+&#x27;&lt;/b&gt;&lt;small&gt;USD &#x27;+money(h.amt)+&#x27;・&#x27;+p.rate.toFixed(3)+&#x27;%・&#x27;+MAT[h.mat][0]+&#x27;&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;r&quot;&gt;&lt;small&gt;&#x27;+fmtD(h.end)+&#x27; 到期&lt;/small&gt;&lt;b&gt;利息 USD &#x27;+money(h.int)+&#x27;&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)+
-      &#x27;&lt;button type=&quot;button&quot; class=&quot;more&quot; data-detail&gt;查看定存明細 ›&lt;/button&gt;&lt;/div&gt;&#x27;)+&#x27;&lt;/section&gt;&#x27;;
+      &#x27;&lt;button type=&quot;button&quot; class=&quot;more&quot; data-detail&gt;定期存款查詢 ›&lt;/button&gt;&lt;/div&gt;&#x27;)+&#x27;&lt;/section&gt;&#x27;;
   }
   function v2(){
     var ps=P.slice(),TWD_BUY=32.89;
@@ -888,7 +926,7 @@ body{background:var(--wash)}
         (S.amt?&#x27;&lt;button type=&quot;button&quot; class=&quot;tclr&quot; data-clramt aria-label=&quot;清除試算金額&quot;&gt;×&lt;/button&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+
         (e?&#x27;&lt;p class=&quot;err&quot; role=&quot;alert&quot; id=&quot;amtHint&quot;&gt;&#x27;+e+&#x27;&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;thint&quot; id=&quot;amtHint&quot;&gt;試算僅供參考，實際利息以本行計算為準・&lt;span style=&quot;white-space:nowrap&quot;&gt;最低 USD 3,000&lt;/span&gt;&lt;/p&gt;&#x27;)+
       &#x27;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;meta&quot;&gt;&lt;span id=&quot;cmpT&quot;&gt;選一個期別&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dlink&quot; data-detail&gt;&#x27;+DOCI+&#x27;查看定存明細&lt;/button&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;meta&quot;&gt;&lt;span id=&quot;cmpT&quot;&gt;選一個期別&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dlink&quot; data-detail&gt;&#x27;+DOCI+&#x27;定期存款查詢&lt;/button&gt;&lt;/div&gt;&#x27;+
       &#x27;&lt;div class=&quot;clist&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;cmpT&quot;&gt;&#x27;+ps.map(function(p){var it=interest(p),on=cp===p,hc=S.holdings.filter(function(h){return h.id===p.id}).length;
         return &#x27;&lt;label class=&quot;crow rate-first&#x27;+(on?&#x27; on&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cmp&quot; value=&quot;&#x27;+p.id+&#x27;&quot;&#x27;+(on?&#x27; checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+
           &#x27;&lt;span class=&quot;cn&quot;&gt;&#x27;+p.name.replace(/期$/,&#x27;&#x27;)+(p===top?&#x27;&lt;span class=&quot;badge&quot;&gt;最高&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;+
@@ -951,14 +989,13 @@ body{background:var(--wash)}
     var acctD=S.hours===&#x27;after&#x27;?NEXTBD:TODAY;
     return bar(&#x27;交易完成&#x27;)+
     &#x27;&lt;div class=&quot;body&quot;&gt;&#x27;+
-      &#x27;&lt;div class=&quot;done-hero&quot;&gt;&lt;div class=&quot;ck&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/div&gt;&lt;h3&gt;定存承作成功&lt;/h3&gt;&lt;p&gt;交易序號 &#x27;+S.holdings[S.holdings.length-1].no+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;int-hero&quot;&gt;&lt;span&gt;&#x27;+fmtD(due(p))+&#x27; 到期，預估可領利息&lt;/span&gt;&lt;strong&gt;USD &#x27;+money(it)+&#x27;&lt;/strong&gt;&lt;small&gt;≈ TWD &#x27;+money(it*r,0)+&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;box&quot;&gt;&lt;dl class=&quot;sum&quot;&gt;&#x27;+
-        q(&#x27;新臺幣扣款金額&#x27;,&#x27;TWD &#x27;+money(Math.round(S.amt*r),0))+q(&#x27;成交匯率&#x27;,fx(r))+q(&#x27;定存外幣金額&#x27;,&#x27;USD &#x27;+money(S.amt))+q(&#x27;定存期別&#x27;,p.name+&#x27;・&#x27;+p.rate.toFixed(3)+&#x27;%&#x27;)+q(&#x27;帳務日／起息日&#x27;,fmtD(acctD)+&#x27;／&#x27;+fmtD(TODAY))+q(&#x27;到期日&#x27;,fmtD(due(p)))+q(&#x27;預估到期本息&#x27;,&#x27;USD &#x27;+money(S.amt+it))+q(&#x27;續存方式&#x27;,MAT[S.mat][0])+q(&#x27;付息方式&#x27;,PAY[S.pay][0])+
+      &#x27;&lt;div class=&quot;done-hero&quot;&gt;&lt;div class=&quot;ck&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/div&gt;&lt;h3&gt;交易成功&lt;/h3&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;box&quot;&gt;&lt;dl class=&quot;sum done-sum&quot;&gt;&#x27;+
+        q(&#x27;新臺幣扣款金額&#x27;,&#x27;TWD &#x27;+money(Math.round(S.amt*r),0))+q(&#x27;成交匯率&#x27;,fx(r))+q(&#x27;定存外幣金額&#x27;,&#x27;USD &#x27;+money(S.amt))+q(&#x27;定存期別&#x27;,p.name+&#x27;・&#x27;+p.rate.toFixed(3)+&#x27;%&#x27;)+q(&#x27;帳務日／起息日&#x27;,fmtD(acctD)+&#x27;／&#x27;+fmtD(TODAY))+q(&#x27;到期日&#x27;,fmtD(due(p)))+q(&#x27;續存方式&#x27;,MAT[S.mat][0])+q(&#x27;付息方式&#x27;,PAY[S.pay][0])+
       &#x27;&lt;/dl&gt;&lt;/div&gt;&#x27;+
     &#x27;&lt;/div&gt;&#x27;+
-    &#x27;&lt;div class=&quot;foot&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cta&quot; data-detail&gt;查看定存明細&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn2&quot; data-remind aria-pressed=&quot;&#x27;+S.remind+&#x27;&quot;&gt;&#x27;+(S.remind?&#x27;✓ 已設定到期前 7 天提醒&#x27;:&#x27;設定到期提醒&#x27;)+&#x27;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;ghost&quot; data-again&gt;回到美元高利定存方案&lt;/button&gt;&lt;/div&gt;&#x27;;
-    function q(k,v){return &#x27;&lt;div&gt;&lt;dt&gt;&#x27;+k+&#x27;&lt;/dt&gt;&lt;dd&gt;&#x27;+v+&#x27;&lt;/dd&gt;&lt;span class=&quot;noedit&quot;&gt;&lt;/span&gt;&lt;/div&gt;&#x27;}
+    &#x27;&lt;div class=&quot;foot&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cta&quot; data-again&gt;回到美元高利定存方案&lt;/button&gt;&lt;/div&gt;&#x27;;
+    function q(k,v){return &#x27;&lt;div&gt;&lt;dt&gt;&#x27;+k+&#x27;&lt;/dt&gt;&lt;dd&gt;&#x27;+v+&#x27;&lt;/dd&gt;&lt;/div&gt;&#x27;}
   }
   function render(focusSel){
     var b=app.querySelector(&#x27;.body&#x27;),st=b?b.scrollTop:0,same=app.dataset.step==String(S.step);
@@ -1052,12 +1089,12 @@ body{background:var(--wash)}
   init();render();
 })();
 &lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></div></div></div><aside class="info lv2-info" aria-label="功能說明"><section class="info-card"><div class="tags"><span class="tag-cat">外匯定存</span><span class="platform">APP</span><span class="platform">網銀</span></div><h1>美元高利定存方案</h1><div class="rating" aria-label="開發難易度 4 / 5"><span>開發難易度</span><span class="stars" aria-hidden="true"><span class="on">★★★★</span><span class="off">★</span></span></div><p>在「新臺幣存款轉外匯定期存款」之下新增的美元專屬入口：依資金可運用期間比較各天期的到期利息，選定後一次完成結匯與定存。</p><details class="more"><summary>功能特色與效益</summary><div class="more-body"><div><ul class="features"><li>以「到期利息」比較各天期，標示利息最多的方案</li><li>扣款帳戶、每日結匯未達新臺幣 50 萬元上限即時檢查</li><li>選定方案後沿用現行填寫與確認畫面，金額、期別自動帶入</li><li>確認後即完成承作，回到方案頁可看到已承作的定存</li></ul></div><div class="benefit"><strong>效益｜</strong>把「試算」和「下單」合為一條流程，讓客戶先看懂能拿多少利息再承作，降低比價與重複填寫的成本。</div></div></details></section><section class="info-card flow lv2-flow"><h2>操作流程</h2><ol class="flow-list" id="flow-list"></ol><div class="fd-hours"><span class="fd-hl" id="fd-hl">模擬交易時段</span><div class="fd-seg" role="group" aria-labelledby="fd-hl"><button type="button" data-hours="open" aria-pressed="true">營業時間</button><button type="button" data-hours="after" aria-pressed="false">16:30–23:00</button><button type="button" data-hours="closed" aria-pressed="false">非交易時段</button></div></div><button class="reset" id="reset" type="button">重設</button><p class="note">利率、匯率、帳戶餘額與申報資料皆為示意數字，實際承作條件依銀行公告及交易時資訊為準。行動銀行每日結匯累計需未達新臺幣 50 萬元。</p></section></aside></main><script>
+&lt;/body&gt;&lt;/html&gt;"></iframe></div></div></div><aside class="info lv2-info" aria-label="操作流程"><section class="info-card flow lv2-flow"><div class="flow-head"><h2>操作流程</h2></div><ol class="flow-list" id="flow-list"></ol><button class="reset-link" id="reset" type="button">↺ 重設</button></section></aside></main><script>
 (function(){
-  var STEPS=[['外匯選單','從「新臺幣存款轉外匯定期存款」下方進入'],['注意事項','進入前閱讀注意事項，按「確定」'],['選方案','輸入試算金額，比較各期別到期利息後選一個'],['填寫資料','確認扣款帳戶、金額與定存期別'],['確認送出','選擇續存、付息方式後送出'],['交易完成','查看結果，之後可從選方案頁「查看定存明細」查詢']];
+  var STEPS=[['外匯選單','從「新臺幣存款轉外匯定期存款」下方進入'],['注意事項','進入前閱讀注意事項，按「確定」'],['選方案','輸入試算金額，比較各期別到期利息後選一個'],['填寫資料','確認扣款帳戶、金額與定存期別'],['確認送出','選擇續存、付息方式後送出'],['交易完成','查看結果，之後可從選方案頁「定期存款查詢」查詢']];
   var fr=document.getElementById('fd-frame'),cur=0,hours='open';
   function api(){try{return fr.contentWindow.FD}catch(e){return null}}
-  function flow(){document.getElementById('flow-list').innerHTML=STEPS.map(function(x,i){return '<li><button type="button" class="flow-btn" data-step="'+(i+1)+'"'+(i+1===cur?' aria-current="step"':'')+'><span class="no">'+(i+1)+'</span><span><strong>'+x[0]+'</strong>'+x[1]+'</span></button></li>'}).join('')}
+  function flow(){document.getElementById('flow-list').innerHTML=STEPS.map(function(x,i){return '<li><button type="button" class="flow-btn'+(i+1<cur?' done':'')+'" data-step="'+(i+1)+'"'+(i+1===cur?' aria-current="step"':'')+'><span class="no">'+(i+1)+'</span><span><strong>'+x[0]+'</strong><span class="fdesc">'+x[1]+'</span></span></button></li>'}).join('')}
   function hoursUI(){document.querySelectorAll('[data-hours]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hours===hours))})}
   window.FD_onRender=function(st){var k=st.step===0&&st.home?0:st.step+1,c=k!==cur;cur=k;hours=st.hours;if(c)flow();hoursUI()};
   document.getElementById('flow-list').addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(b&&api())api().jump(Number(b.dataset.step))});
@@ -1246,186 +1283,5 @@ body{background:var(--wash)}
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
-<!-- 易用性測試面板 -->
-<script id="ux-cfg">
-(function(){
-  function st(){try{return document.getElementById('fd-frame').contentWindow.FD.state()}catch(e){return null}}
-  window.UXK_CONFIG={proto:'美元高利定存方案',app:'#app',
-    screen:function(){var s=st();if(!s)return '';return (s.step===0&&s.home?'App 首頁':s.step===1&&s.gate?'注意事項':['外匯選單','注意事項','選方案','填寫資料','確認送出','交易完成'][s.step])},
-    reset:function(){document.getElementById('reset').click()},
-    isBack:function(el){return !!el.closest('[aria-label="上一步"],[aria-label="回選單"],.edit,.ghost[data-go]')},
-    isReset:function(el){return !!el.closest('#reset')},
-    tasks:[
-      {id:'T1',say:'你有一筆新臺幣想轉成美元定存，半年內不會用到。請從選單找到適合的功能，找出這段期間內利息最多的方案。',goal:'從外匯選單進入「美元高利定存方案」，在選方案頁看到 6 個月期',check:function(){var s=st();return s&&s.step>=2&&s.sel.indexOf('m6')>-1}},
-      {id:'T2',say:'如果存 USD 10,000，這個方案到期可以拿到多少利息？',goal:'選方案頁試算金額為 10,000，說出 USD 201.40',reset:false,check:function(){var s=st();return s&&s.step===2&&s.amt===10000&&s.sel.indexOf('m6')>-1}},
-      {id:'T3',say:'用這個方案完成定存，到期後不要自動續存。',goal:'看到「交易完成」，續存方式為「不續存」',reset:false,check:function(){var s=st();return s&&s.step===5&&s.mat==='none'}},
-      {id:'T4',say:'請確認剛剛承作的定存，現在可以在哪裡看到。',goal:'回到選方案頁，點「查看定存明細」',reset:false,check:function(){var s=st();return s&&s.step===2&&s.holdings.length>0}}
-    ]};
-})();
-</script>
-<style id="ux-kit-style">
-.uxk-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#1f2430;color:#fff;font:700 14px/1 "Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif;box-shadow:0 8px 24px rgba(20,26,38,.28);cursor:pointer}
-.uxk-fab .dot{width:9px;height:9px;border-radius:50%;background:#9aa3b2}
-.uxk-fab.rec .dot{background:#ff4d6d;animation:uxkb 1s infinite}
-@keyframes uxkb{50%{opacity:.25}}
-.uxk{position:fixed;top:12px;right:12px;bottom:12px;width:min(380px,calc(100vw - 24px));z-index:9001;background:#fff;color:#1f2430;border-radius:16px;box-shadow:0 20px 50px rgba(20,26,38,.28);display:flex;flex-direction:column;font:14px/1.55 "Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif;overflow:hidden}
-.uxk[hidden]{display:none}
-.uxk *{box-sizing:border-box}
-.uxk-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #e6e8ec}
-.uxk-h h2{margin:0;font-size:16px;flex:1}
-.uxk-x{width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:20px;color:#6b7280;cursor:pointer}
-.uxk-x:hover{background:#f2f3f5}
-.uxk-b{flex:1;overflow-y:auto;padding:14px 16px;display:grid;gap:14px;align-content:start}
-.uxk-f{padding:12px 16px;border-top:1px solid #e6e8ec;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.uxk label.l{font-size:12px;font-weight:700;color:#6b7280;display:block;margin-bottom:4px}
-.uxk input[type=text],.uxk textarea{width:100%;border:1px solid #d3d7de;border-radius:8px;padding:8px 10px;font:inherit;color:inherit;background:#fff}
-.uxk textarea{min-height:64px;resize:vertical}
-.uxk input:focus,.uxk textarea:focus{outline:none;border-color:#a00039;box-shadow:0 0 0 3px rgba(160,0,57,.14)}
-.uxk-tasks{display:grid;gap:6px}
-.uxk-t{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;text-align:left;border:1.5px solid #e1e4e9;border-radius:10px;background:#fff;padding:9px 10px;cursor:pointer;font:inherit;color:inherit}
-.uxk-t b{font-size:12px;background:#f2f3f5;border-radius:6px;padding:1px 6px}
-.uxk-t span{font-size:13px}
-.uxk-t i{font-style:normal;font-size:11px;font-weight:700;color:#2f7a4c;white-space:nowrap}
-.uxk-t[aria-pressed=true]{border-color:#a00039;background:#fdf1f5}
-.uxk-card{border:1px solid #e6e8ec;border-radius:12px;padding:12px;background:#fafbfc;display:grid;gap:8px}
-.uxk-card .say{font-size:15px;font-weight:700}
-.uxk-card .goal{font-size:12px;color:#6b7280}
-.uxk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-variant-numeric:tabular-nums}
-.uxk-stats div{background:#fff;border:1px solid #e6e8ec;border-radius:8px;padding:6px 8px}
-.uxk-stats dt{font-size:11px;color:#6b7280}.uxk-stats dd{margin:0;font-size:17px;font-weight:800}
-.uxk-path{font-size:12px;color:#4a5160;word-break:break-all}
-.uxk-auto{font-size:12.5px;font-weight:700;color:#9aa3b2}
-.uxk-auto.ok{color:#2f7a4c}
-.uxk-btn{min-height:38px;padding:0 14px;border:1px solid #d3d7de;border-radius:9px;background:#fff;font:700 13.5px/1 inherit;font-family:inherit;color:#1f2430;cursor:pointer}
-.uxk-btn:hover{border-color:#1f2430}
-.uxk-btn.pri{background:#a00039;border-color:#a00039;color:#fff}
-.uxk-btn.pri:hover{background:#82002e}
-.uxk-btn:disabled{opacity:.45;cursor:not-allowed}
-.uxk-row{display:flex;gap:6px;flex-wrap:wrap}
-.uxk-seq{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.uxk-seq button{min-height:36px;border:1px solid #d3d7de;border-radius:8px;background:#fff;font:800 14px/1 inherit;font-family:inherit;cursor:pointer}
-.uxk-seq button[aria-pressed=true]{background:#1f2430;color:#fff;border-color:#1f2430}
-.uxk-seqlab{display:flex;justify-content:space-between;font-size:11px;color:#6b7280}
-.uxk-res button[aria-pressed=true]{background:#1f2430;color:#fff;border-color:#1f2430}
-.uxk-note{font-size:12px;color:#6b7280;margin:0}
-.uxk-count{font-size:12.5px;color:#4a5160;margin-right:auto}
-.uxk-danger{color:#b42318!important;border-color:#f1c4c0!important}
-.uxk :focus-visible{outline:3px solid rgba(160,0,57,.35);outline-offset:2px}
-@media print{.uxk,.uxk-fab{display:none}}
-</style>
-<script id="ux-kit-js">
-(function(){
-  var C=window.UXK_CONFIG; if(!C) return;
-  var KEY='uxk-records', TKEY='uxk-tasks:'+C.proto, PKEY='uxk-pid';
-  function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var custom=ld(TKEY,{});
-  function tasks(){return C.tasks.map(function(t){var c=custom[t.id]||{};return {id:t.id,say:c.say||t.say,goal:c.goal||t.goal,check:t.check,reset:t.reset}})}
-  var st={open:false,cur:0,run:null,edit:false,clearAsk:false};
-  // run: {t0,clicks,backs,resets,path:[],auto:false,ended:false,result:'',seq:0,note:'',secs:0}
-  var fab=document.createElement('button');fab.type='button';fab.className='uxk-fab';fab.setAttribute('aria-expanded','false');fab.innerHTML='<span class="dot"></span>易用性測試';
-  var pn=document.createElement('section');pn.className='uxk';pn.hidden=true;pn.setAttribute('aria-label','易用性測試面板');
-  document.body.appendChild(fab);document.body.appendChild(pn);
-  fab.addEventListener('click',function(){st.open=!st.open;pn.hidden=!st.open;fab.setAttribute('aria-expanded',String(st.open));draw()});
-  function scr(){try{return C.screen()}catch(e){return ''}}
-  function secs(){return st.run?Math.round(((st.run.ended?st.run.tEnd:Date.now())-st.run.t0)/100)/10:0}
-  function start(){
-    var tk=tasks()[st.cur];if(C.reset&&tk.reset!==false){try{C.reset()}catch(e){}}
-    C.flags={};
-    st.run={t0:Date.now(),clicks:0,backs:0,resets:0,path:[scr()],auto:false,ended:false,result:'',seq:0,note:''};
-    fab.classList.add('rec');draw();
-  }
-  function end(){if(!st.run||st.run.ended)return;st.run.ended=true;st.run.tEnd=Date.now();fab.classList.remove('rec');draw()}
-  function save(){
-    var r=st.run,t=tasks()[st.cur],pid=(pn.querySelector('#uxk-pid')||{}).value||ld(PKEY,'');
-    var recs=ld(KEY,[]);
-    recs.push({time:new Date().toLocaleString('zh-TW',{hour12:false}),proto:C.proto,pid:pid,task:t.id,say:t.say,result:r.result,auto:r.auto?'是':'否',secs:Math.round((r.tEnd-r.t0)/1000),clicks:r.clicks,backs:r.backs,resets:r.resets,path:r.path.join(' > '),seq:r.seq||'',note:r.note});
-    sv(KEY,recs);st.run=null;if(st.cur<tasks().length-1)st.cur++;draw();
-  }
-  function csv(){
-    var recs=ld(KEY,[]),H=['時間','原型','受測者','任務','任務內容','結果','自動判定達成','秒數','點擊數','返回次數','重設次數','畫面路徑','難易度(1-7)','備註'];
-    var K=['time','proto','pid','task','say','result','auto','secs','clicks','backs','resets','path','seq','note'];
-    var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    var out='﻿'+H.join(',')+'\n'+recs.map(function(r){return K.map(function(k){return q(r[k])}).join(',')}).join('\n');
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'}));
-    a.download='易用性測試紀錄_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
-  }
-  function draw(){
-    if(pn.hidden)return;
-    var T=tasks(),t=T[st.cur],r=st.run,recs=ld(KEY,[]),mine=recs.filter(function(x){return x.proto===C.proto});
-    var done={};mine.forEach(function(x){if(x.pid===ld(PKEY,''))done[x.task]=1});
-    var h='<div class="uxk-h"><h2>易用性測試｜'+esc(C.proto)+'</h2><button type="button" class="uxk-x" data-a="close" aria-label="收起面板">×</button></div><div class="uxk-b">';
-    if(st.edit){
-      h+='<p class="uxk-note">修改後只存在這台電腦的瀏覽器。完成條件的自動判定不會因文字修改而改變。</p>'+T.map(function(x){return '<div><label class="l" for="uxk-say-'+x.id+'">'+x.id+' 任務內容</label><textarea id="uxk-say-'+x.id+'" data-say="'+x.id+'">'+esc(x.say)+'</textarea><label class="l" for="uxk-goal-'+x.id+'" style="margin-top:6px">完成條件</label><input type="text" id="uxk-goal-'+x.id+'" data-goal="'+x.id+'" value="'+esc(x.goal)+'"></div>'}).join('');
-      h+='</div><div class="uxk-f"><button type="button" class="uxk-btn" data-a="restore">還原預設</button><span class="uxk-count"></span><button type="button" class="uxk-btn" data-a="editcancel">取消</button><button type="button" class="uxk-btn pri" data-a="editsave">儲存任務</button></div>';
-      pn.innerHTML=h;return;
-    }
-    h+='<div><label class="l" for="uxk-pid">受測者代號</label><input type="text" id="uxk-pid" value="'+esc(ld(PKEY,''))+'" placeholder="例如 P01"'+(r?' disabled':'')+'></div>';
-    h+='<div><label class="l">任務</label><div class="uxk-tasks">'+T.map(function(x,i){return '<button type="button" class="uxk-t" data-task="'+i+'" aria-pressed="'+(i===st.cur)+'"'+(r?' disabled':'')+'><b>'+x.id+'</b><span>'+esc(x.say)+'</span>'+(done[x.id]?'<i>✓ 已測</i>':'<i></i>')+'</button>'}).join('')+'</div></div>';
-    h+='<div class="uxk-card"><div class="say">'+esc(t.say)+'</div><div class="goal">完成條件：'+esc(t.goal)+'</div>';
-    if(!r){h+='<div class="uxk-row"><button type="button" class="uxk-btn pri" data-a="start">開始任務並計時</button></div><p class="uxk-note">'+(t.reset===false?'此任務接續上一題的畫面，不會重設原型。':'開始時會自動重設原型。')+'請先念出任務內容給受測者聽。</p>'}
-    else{
-      h+='<dl class="uxk-stats"><div><dt>秒數</dt><dd id="uxk-secs">'+secs().toFixed(1)+'</dd></div><div><dt>點擊</dt><dd id="uxk-clicks">'+r.clicks+'</dd></div><div><dt>返回／重設</dt><dd id="uxk-backs">'+r.backs+'／'+r.resets+'</dd></div></dl>';
-      h+='<div class="uxk-path" id="uxk-path">畫面：'+esc(r.path.join(' › '))+'</div><div class="uxk-auto'+(r.auto?' ok':'')+'" id="uxk-auto">'+(r.auto?'✓ 已自動判定達成完成條件':'尚未達成完成條件（需口述的任務由主持人判斷）')+'</div>';
-      if(!r.ended){h+='<div class="uxk-row uxk-res"><button type="button" class="uxk-btn pri" data-end="完成">完成</button><button type="button" class="uxk-btn" data-end="協助後完成">需要協助</button><button type="button" class="uxk-btn" data-end="放棄">放棄</button></div>'}
-      else{
-        h+='<div class="uxk-row uxk-res">'+['完成','協助後完成','放棄'].map(function(x){return '<button type="button" class="uxk-btn" data-res="'+x+'" aria-pressed="'+(r.result===x)+'">'+x+'</button>'}).join('')+'</div>';
-        h+='<div><label class="l">這個任務容易嗎？（1 非常困難 – 7 非常容易）</label><div class="uxk-seq" role="group" aria-label="難易度">'+[1,2,3,4,5,6,7].map(function(n){return '<button type="button" data-seq="'+n+'" aria-pressed="'+(r.seq===n)+'">'+n+'</button>'}).join('')+'</div><div class="uxk-seqlab"><span>非常困難</span><span>非常容易</span></div></div>';
-        h+='<div><label class="l" for="uxk-note">觀察備註</label><textarea id="uxk-note" placeholder="卡關的地方、受測者說的話…">'+esc(r.note)+'</textarea></div>';
-        h+='<div class="uxk-row"><button type="button" class="uxk-btn pri" data-a="save"'+(r.seq?'':' disabled')+'>儲存紀錄'+(st.cur<T.length-1?'，下一題':'')+'</button><button type="button" class="uxk-btn" data-a="discard">不儲存</button></div>';
-      }
-    }
-    h+='</div></div><div class="uxk-f"><span class="uxk-count">已存 '+recs.length+' 筆（本頁 '+mine.length+'）</span><button type="button" class="uxk-btn" data-a="edit"'+(r?' disabled':'')+'>編輯任務</button><button type="button" class="uxk-btn" data-a="csv"'+(recs.length?'':' disabled')+'>匯出 CSV</button>'+
-      (st.clearAsk?'<button type="button" class="uxk-btn uxk-danger" data-a="clearyes">確定清除全部</button><button type="button" class="uxk-btn" data-a="clearno">取消</button>':'<button type="button" class="uxk-btn uxk-danger" data-a="clear"'+(recs.length?'':' disabled')+'>清除</button>')+'</div>';
-    pn.innerHTML=h;
-  }
-  pn.addEventListener('input',function(e){
-    if(e.target.id==='uxk-pid')sv(PKEY,e.target.value.trim());
-    if(e.target.id==='uxk-note'&&st.run)st.run.note=e.target.value;
-  });
-  pn.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b||b.disabled)return;var a=b.dataset.a;
-    if(a==='close'){st.open=false;pn.hidden=true;fab.setAttribute('aria-expanded','false');fab.focus();return}
-    if(b.dataset.task){st.cur=Number(b.dataset.task);draw();return}
-    if(a==='start'){start();return}
-    if(b.dataset.end){st.run.result=b.dataset.end;end();return}
-    if(b.dataset.res){st.run.result=b.dataset.res;draw();return}
-    if(b.dataset.seq){st.run.seq=Number(b.dataset.seq);draw();return}
-    if(a==='save'){save();return}
-    if(a==='discard'){st.run=null;fab.classList.remove('rec');draw();return}
-    if(a==='csv'){csv();return}
-    if(a==='clear'){st.clearAsk=true;draw();return}
-    if(a==='clearno'){st.clearAsk=false;draw();return}
-    if(a==='clearyes'){sv(KEY,[]);st.clearAsk=false;draw();return}
-    if(a==='edit'){st.edit=true;draw();return}
-    if(a==='editcancel'){st.edit=false;draw();return}
-    if(a==='restore'){custom={};sv(TKEY,{});st.edit=false;draw();return}
-    if(a==='editsave'){var c={};pn.querySelectorAll('[data-say]').forEach(function(x){var id=x.dataset.say,g=pn.querySelector('[data-goal="'+id+'"]').value.trim(),d=C.tasks.find(function(t){return t.id===id});var o={};if(x.value.trim()&&x.value.trim()!==d.say)o.say=x.value.trim();if(g&&g!==d.goal)o.goal=g;if(o.say||o.goal)c[id]=o});custom=c;sv(TKEY,c);st.edit=false;draw();return}
-  });
-  // 記錄原型操作（含同源 iframe 內的點擊）
-  function onClick(e){
-    var r=st.run;if(!r||r.ended)return;var el=e.target;if(!el||!el.closest)el=el&&el.parentElement;if(!el)return;
-    if(C.isReset&&C.isReset(el)){r.resets++;return}
-    if(el.ownerDocument===document){
-      if(pn.contains(el)||fab.contains(el))return;
-      var root=document.querySelector(C.app);if(!root||!root.contains(el))return;
-    }
-    r.clicks++;
-    if(C.isBack&&C.isBack(el))r.backs++;
-  }
-  function hook(doc){if(!doc||doc.__uxk)return;doc.__uxk=1;doc.addEventListener('click',onClick,true)}
-  hook(document);
-  function hookFrames(){document.querySelectorAll('iframe').forEach(function(f){try{hook(f.contentDocument)}catch(e){}})}
-  hookFrames();
-  setInterval(function(){
-    hookFrames();
-    var r=st.run;if(!r||r.ended)return;
-    var s=scr();if(s&&r.path[r.path.length-1]!==s)r.path.push(s);
-    var t=tasks()[st.cur];if(!r.auto&&t.check){try{if(t.check())r.auto=true}catch(e){}}
-    var q=function(id){return pn.querySelector(id)};
-    if(q('#uxk-secs')){q('#uxk-secs').textContent=secs().toFixed(1);q('#uxk-clicks').textContent=r.clicks;q('#uxk-backs').textContent=r.backs+'／'+r.resets;q('#uxk-path').textContent='畫面：'+r.path.join(' › ');var au=q('#uxk-auto');au.className='uxk-auto'+(r.auto?' ok':'');au.textContent=r.auto?'✓ 已自動判定達成完成條件':'尚未達成完成條件（需口述的任務由主持人判斷）'}
-  },300);
-})();
-</script>
+
 </body></html>
