@@ -1002,7 +1002,7 @@ html.pw-locked body{visibility:hidden}
         </div>
         <p class="wx-disc">${svg('info', 18, 2.2)}<span><strong>天氣只反映過去的相對位置，不代表未來走勢。</strong></span></p>
       </div>
-      <div class="cta-bar ${alertOf(k).on ? '' : 'two'}">${alertOf(k).on ? '' : `<button class="btn btn-outline" type="button" data-tset="${k}" data-ctx="detail">${svg('bell', 18)}到價提醒</button>`}<button class="btn btn-primary" type="button" data-action="open-buy">立即${verb()}${b.name}${isSell() ? '' : '(Easy 購)'}</button></div>`;
+      <div class="cta-bar ${alertOf(k).on ? '' : 'two'}">${alertOf(k).on ? '' : `<button class="btn btn-outline" type="button" data-tset="${k}" data-ctx="detail">${svg('bell', 18)}到價提醒</button>`}<button class="btn btn-primary" type="button" data-action="open-buy">立即${verb()}${b.name}${!isSell() && isCash() ? '(Easy 購)' : ''}</button></div>`;
   }
   /* 已設提醒：目標狀態顯示在匯率卡內 */
   function tgtRow(k) {
@@ -1091,6 +1091,7 @@ html.pw-locked body{visibility:hidden}
       <span class="grab"></span>
       <div style="display:flex;align-items:center;gap:12px"><span class="big-ic lv-sunny" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center">${svg('bell', 26)}</span>
         <div><span class="fine">${S.tedit ? '修改到價通知的價格' : '先設定價格，才能開啟提醒'}</span><h3 id="ts-h">${b.name}${isSell() ? '賣出' : '買入'}到價提醒</h3></div></div>
+      <div class="rt-head" style="margin:0"><div class="rt-seg" role="radiogroup" aria-label="到價提醒的匯率種類"><button type="button" role="radio" data-tsrt="cash" aria-checked="${isCash()}">現金</button><button type="button" role="radio" data-tsrt="spot" aria-checked="${!isCash()}">即期</button></div><span class="rt-time">今日 09:30 牌價</span></div>
       <div class="ts-now"><span>今天${rateName()}</span><b>${fr(k, sideRate(k))}</b></div>
       <label class="fine" for="ts-in" style="font-size:13px;color:var(--muted);margin-bottom:-6px">到價通知匯率：${rateName()}${isSell() ? '高於或等於' : '低於或等於'}<span class="req">（必填）</span></label>
       <div class="probe-row"><input id="ts-in" type="text" inputmode="decimal" autocomplete="off" data-tv="1" value="${S.tv}" aria-required="true"${bad ? ' aria-invalid="true" aria-describedby="ts-err" class="invalid"' : ''} placeholder="例如 ${fr(k, isSell() ? g.high : g.low)}">
@@ -1117,7 +1118,10 @@ html.pw-locked body{visibility:hidden}
     if (S.screen !== 'detail' && !S.sheet) S.per = 7;   // 走勢期間只在詳情頁臨時切換   // 即期只在詳情頁臨時查看，其他畫面固定看現鈔
     screenEl.classList.toggle('m-sell', isSell());
     setTimeout(xcdSync, 0);
+    const keepSheet = S.sheet && S.lastSheet === S.sheet;
     screenEl.innerHTML = VIEWS[S.screen]() + sheetHTML() + pushHTML() + '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
+    if (keepSheet) { const sh = screenEl.querySelector('.sheet'); if (sh) sh.style.animation = 'none'; }   // 同一個面板重繪時不重播滑入動畫
+    S.lastSheet = S.sheet;
     const nc = screenEl.querySelector('.content'); if (nc) nc.scrollTop = top;
     const ws = screenEl.querySelector('.wk-strip'); if (ws) ws.scrollLeft = ws.scrollWidth;   // 每日天氣預設停在今天
     if (focusSel) { const f = screenEl.querySelector(focusSel); if (f) { f.focus({ preventScroll: true }); if (f.setSelectionRange && f.value != null) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (e) {} } } }
@@ -1331,6 +1335,9 @@ html.pw-locked body{visibility:hidden}
     if (d.xq) { const inp = document.getElementById('xAmt'); if (inp) { inp.value = d.xq; inp.dispatchEvent(new Event('input', { bubbles: true })); } return; }
     if (b.hasAttribute('data-xnsec')) { S.x.nsecC = !S.x.nsecC; render(true, '[data-xnsec]'); return; }
     if (d.tset) { openTarget(d.tset, d.ctx || 'detail'); return; }
+    if (d.tsrt) { const to = d.tsrt, k = S.tk, m = MODE();
+      if (S.rt !== to) { if (Number(S.tv) > 0) S.tv = String(+(Number(S.tv) + offOf(k, m, S.rt) - offOf(k, m, to)).toFixed(BASE[k].dec)); S.rt = to; S.probe = {}; }   // 已輸入的價格一併換算
+      render(true, `[data-tsrt][aria-checked="true"]`); return; }
     if (d.tq) { S.tv = d.tq; S.terr = false; patchTarget(); document.getElementById('ts-in')?.focus(); return; }
     if (d.aresume) { const a = S.draft[d.aresume]; a.paused = false; a.hitDay = null; render(true, `[data-target="${d.aresume}"]`); toast('已重新開啟，記得按「儲存提醒設定」'); return; }
     if (d.aopen) { S.open = S.open === d.aopen ? null : d.aopen; render(true, `[data-aopen="${d.aopen}"]`); return; }
