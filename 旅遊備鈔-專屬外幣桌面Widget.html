@@ -48,7 +48,7 @@ html.pw-locked body{visibility:hidden}
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>專屬外幣桌面 Widget｜互動原型</title>
+<title>專屬外幣桌面 Widget (v6)｜互動原型</title>
 <style>
   :root {
     --accent: #9a0036;
@@ -332,6 +332,22 @@ html.pw-locked body{visibility:hidden}
 .al-st.hit{background:var(--ok-bg);color:var(--ok);border:1px solid #bbf7d0}
 .al-del{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:transparent;color:var(--faint);font-size:16px;cursor:pointer}
 .al-del:hover{background:var(--panel);color:var(--ink)}
+</style><style id="v6-style">
+.w-quotes{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.w-qhead{display:grid;grid-template-columns:48px 1fr 1fr;gap:8px;padding:0 10px;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.02em}
+.w-qhead span:not(:first-child){text-align:right}
+.w-qrow{display:grid;grid-template-columns:48px 1fr 1fr;align-items:baseline;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#f8fafc;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
+.w-qrow:hover{border-color:var(--accent-line,#d99ab0)}
+.w-qrow.active{background:var(--accent-soft);border-color:#e5b3c4}
+.w-qlabel{font-size:12px;font-weight:800;color:var(--muted);align-self:center;display:inline-flex;align-items:center;gap:4px}
+.w-qrow.active .w-qlabel{color:var(--accent)}
+.w-qval{font-size:21px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.w-qrow:not(.active) .w-qval{font-size:18px;font-weight:800;color:#334155}
+.w-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+.lock-w .lw-pair{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-.02em}
+.lock-w .lw-subpair{font-size:11px;color:#e2e8f0;font-variant-numeric:tabular-nums;line-height:1.35;margin-top:2px}
+.lock-w{width:170px}
+@media (max-width:440px){.w-qval{font-size:19px}.w-qrow:not(.active) .w-qval{font-size:16px}.lock-w{width:154px}}
 </style></head>
 <body>
 <style id="widget-v4-style">
@@ -374,11 +390,11 @@ html.pw-locked body{visibility:hidden}
       <div class="tags"><span class="tag-cat">旅遊備鈔</span><span class="platform">APP</span></div>
       <h1>專屬外幣桌面 Widget</h1>
       <div class="rating" aria-label="開發難易度 3 / 5"><span>開發難易度</span><span class="stars" aria-hidden="true"><span class="on">★★★</span><span class="off">★★</span></span></div>
-      <p>極簡手機桌面小工具，顯示臺灣銀行即期牌告匯率與掛牌時間，一鍵前往台銀行動+買賣外幣，Face ID 驗證後直接進入 App 交易畫面。</p>
+      <p>極簡手機桌面小工具，同時呈現臺灣銀行即期與現鈔牌告買入／賣出價與掛牌時間（移除歷史走勢圖以聚焦當下報價），一鍵前往台銀行動+買賣外幣，Face ID 驗證後直接進入 App 交易畫面。</p>
       <details class="more"><summary>功能特色與效益</summary><div class="more-body"><div>
         <ul class="features">
-          <li>桌面常駐臺灣銀行即期牌告買價／賣價、掛牌時間與近 3 個月走勢</li>
-          <li>在 Widget 上左右滑切換牌告買價／賣價，上下滑切換幣別；一個按鈕前往台銀行動+買賣外幣</li>
+          <li>移除歷史走勢圖，桌面同時常駐臺灣銀行「即期」與「現鈔」的本行買入／賣出價與掛牌時間</li>
+          <li>在 Widget 上點選或左右滑切換強調「即期／現鈔」，上下滑切換幣別；一個按鈕前往台銀行動+買賣外幣</li>
           <li>可設定多筆到價提醒（不同幣別、買價或賣價），在設定頁查看各筆「等待中／已到價」狀態</li>
           <li>鎖定畫面只看不買，避免誤觸</li>
         </ul>
@@ -399,8 +415,8 @@ html.pw-locked body{visibility:hidden}
   const RATE = 0.2091, SELL_RATE = 0.2051, AVG = 0.2105, ALERT = 0.2080;
   const OPTIONS = [5000, 10000, 30000, 50000];
   const STEPS = [
-    { id: 'home', title: '桌面 Widget', desc: '查看臺灣銀行即期牌告與掛牌時間；點一個按鈕前往台銀行動+' },
-    { id: 'edit', title: '編輯 Widget', desc: '查看多筆到價提醒的設定記錄與狀態，並新增或刪除' },
+    { id: 'home', title: '桌面 Widget', desc: '同時查看臺灣銀行即期與現鈔的買入／賣出價與掛牌時間；點一個按鈕前往台銀行動+' },
+    { id: 'edit', title: '編輯 Widget', desc: '切換顯示幣別，並查看、新增或刪除多筆到價提醒' },
     { id: 'done', title: 'Face ID 進入 App 畫面', desc: '點「前往台銀行動+買賣外幣」後完成驗證，進入外幣交易畫面' },
     { id: 'trade', title: '執行交易', desc: '確認交易注意事項、設定換匯內容、查看即期外匯走勢，再送出交易' },
     { id: 'complete', title: '交易完成回主頁', desc: '查看帳戶餘額或回主頁' }
@@ -418,18 +434,18 @@ html.pw-locked body{visibility:hidden}
   const fmt = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
 
   const currencies = {
-    JPY:{name:'日圓',buy:.2091,sell:.2051,amounts:[5000,10000,30000,50000]},
-    USD:{name:'美元',buy:32.2,sell:32.08,amounts:[100,300,500,1000]},
-    EUR:{name:'歐元',buy:35.1,sell:34.8,amounts:[100,200,500,1000]},
-    GBP:{name:'英鎊',buy:42.1,sell:41.7,amounts:[50,100,300,500]},
-    AUD:{name:'澳幣',buy:21.4,sell:21.15,amounts:[100,300,500,1000]}
+    JPY:{name:'日圓',buy:.2091,sell:.2051,cashBuy:.2127,cashSell:.1999,amounts:[5000,10000,30000,50000]},
+    USD:{name:'美元',buy:32.2,sell:32.08,cashBuy:32.4,cashSell:31.73,amounts:[100,300,500,1000]},
+    EUR:{name:'歐元',buy:35.1,sell:34.8,cashBuy:35.42,cashSell:34.25,amounts:[100,200,500,1000]},
+    GBP:{name:'英鎊',buy:42.1,sell:41.7,cashBuy:42.55,cashSell:40.95,amounts:[50,100,300,500]},
+    AUD:{name:'澳幣',buy:21.4,sell:21.15,cashBuy:21.7,cashSell:20.85,amounts:[100,300,500,1000]}
   };
-  const prefKey='bot-fx-widget-prefs-3';
+  const prefKey='bot-fx-widget-prefs-4';
   const uid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  const fresh=()=>({currency:'JPY',side:'buy',screen:'home',sheet:null,amount:0,lastTrade:null,updatedAt:Date.now(),lastHit:null,form:{currency:'JPY',side:'buy',rate:''},alerts:[{id:'a1',currency:'JPY',side:'buy',alertRate:.208},{id:'a2',currency:'USD',side:'sell',alertRate:32.3},{id:'a3',currency:'EUR',side:'buy',alertRate:35}]});
+  const fresh=()=>({currency:'JPY',side:'buy',quoteType:'spot',screen:'home',sheet:null,amount:0,lastTrade:null,updatedAt:Date.now(),lastHit:null,form:{currency:'JPY',side:'buy',rate:''},alerts:[{id:'a1',currency:'JPY',side:'buy',alertRate:.208},{id:'a2',currency:'USD',side:'sell',alertRate:32.3},{id:'a3',currency:'EUR',side:'buy',alertRate:35}]});
   let S=fresh(), timer=null;
-  function persist(){try{localStorage.setItem(prefKey,JSON.stringify({currency:S.currency,side:S.side,alerts:S.alerts.map(({id,currency,side,alertRate})=>({id,currency,side,alertRate}))}));return true}catch{return false}}
-  try{const p=JSON.parse(localStorage.getItem(prefKey));if(p&&Object.hasOwn(currencies,p.currency)&&['buy','sell'].includes(p.side)&&Array.isArray(p.alerts)&&p.alerts.length<=10&&p.alerts.every(a=>typeof a.id==='string'&&Object.hasOwn(currencies,a.currency)&&['buy','sell'].includes(a.side)&&Number.isFinite(a.alertRate)&&a.alertRate>0)){S.currency=p.currency;S.side=p.side;S.alerts=p.alerts.map(a=>({id:a.id,currency:a.currency,side:a.side,alertRate:a.alertRate}))}}catch{}
+  function persist(){try{localStorage.setItem(prefKey,JSON.stringify({currency:S.currency,side:S.side,quoteType:S.quoteType,alerts:S.alerts.map(({id,currency,side,alertRate})=>({id,currency,side,alertRate}))}));return true}catch{return false}}
+  try{const p=JSON.parse(localStorage.getItem(prefKey));if(p&&Object.hasOwn(currencies,p.currency)&&['buy','sell'].includes(p.side)&&Array.isArray(p.alerts)&&p.alerts.length<=10&&p.alerts.every(a=>typeof a.id==='string'&&Object.hasOwn(currencies,a.currency)&&['buy','sell'].includes(a.side)&&Number.isFinite(a.alertRate)&&a.alertRate>0)){S.currency=p.currency;S.side=p.side;if(['spot','cash'].includes(p.quoteType))S.quoteType=p.quoteType;S.alerts=p.alerts.map(a=>({id:a.id,currency:a.currency,side:a.side,alertRate:a.alertRate}))}}catch{}
   const quoteRate=()=>currencies[S.currency][S.side];
   const quoteName=s=>'臺灣銀行即期牌告'+(s==='buy'?'賣價':'買價');
   const shortName=s=>s==='buy'?'牌告賣價':'牌告買價';
@@ -438,7 +454,11 @@ html.pw-locked body{visibility:hidden}
   const alertHit=a=>!!a.hit||reached(a);
   const rateText=n=>Number(n).toFixed(n<1?4:2);
   const listedAt=()=>{const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(S.updatedAt)).forEach(x=>{p[x.type]=x.value});return '掛牌時間'+p.year+'/'+p.month+'/'+p.day+' '+p.hour+':'+p.minute;};
-  function series(){const r=quoteRate();return Array.from({length:30},(_,i)=>r*(1+(.0007*(29-i)+Math.sin(i*.85)*.004)*(S.side==='buy'?1:-1)));}
+  function compactPair(bid,offer){
+    const bs=rateText(bid),os=rateText(offer);
+    return {bidText:bs,offerHTML:os,offerText:os,isCompact:false};
+  }
+  const typeLabel=t=>t==='cash'?'現鈔':'即期';
   function addAlert(){
     const f=S.form,v=Math.round(Number(f.rate)*10000)/10000,er=document.getElementById('fx-error');
     const bad=m=>{er.textContent=m;document.getElementById('al-rate')?.focus();};
@@ -448,21 +468,29 @@ html.pw-locked body{visibility:hidden}
     S.alerts.push({id:uid(),currency:f.currency,side:f.side,alertRate:v});f.rate='';persist();render();toast('已新增到價提醒');
   }
   function widgetHTML(){
-    let values=series();values[29]=quoteRate();const lo=Math.min(...values),hi=Math.max(...values);
-    const points=values.map((v,i)=>(3+i*304/29).toFixed(1)+','+(38-(v-lo)/(hi-lo||1)*32).toFixed(1)).join(' ');
+    const c=currencies[S.currency];
+    const spot=compactPair(c.sell,c.buy);
+    const cash=compactPair(c.cashSell,c.cashBuy);
     const n=S.alerts.length,hitN=S.alerts.filter(alertHit).length;
-    return `<section class="widget" aria-label="外幣小工具；向左或右滑動切換牌告買價與賣價，向上或下滑動切換幣別"><div class="w-top"><div class="w-pair"><b>${currencies[S.currency].name} · ${S.currency}</b><span class="w-low">模擬即期匯率</span></div><button class="w-more" data-go="edit" aria-label="編輯小工具">${svg('more')}</button></div>
-    <div class="w-mid"><div><div class="w-sub">${quoteName(S.side)}</div><div class="w-rate-row"><div class="w-rate">${rateText(quoteRate())}</div><span class="w-update">${listedAt()}</span></div></div></div>
-    <svg viewBox="0 0 310 44" height="40" width="100%" role="img" aria-label="近三個月示意走勢"><polyline points="${points}" fill="none" stroke="#9a0036" stroke-width="2.5"/></svg><div class="fx-range">近 3 個月示意區間　${rateText(lo)} – ${rateText(hi)}</div>
+    return `<section class="widget" aria-label="外幣小工具；同時顯示即期與現鈔牌告買入及賣出價，左右滑動切換強調即期或現鈔，上下滑動切換幣別"><div class="w-top"><div class="w-pair"><b>${c.name} · ${S.currency}</b><span class="w-low">模擬即期・現鈔</span></div><button class="w-more" data-go="edit" aria-label="編輯小工具">${svg('more')}</button></div>
+    <div class="w-quotes" role="group" aria-label="牌告匯率一覽">
+      <div class="w-qhead"><span>牌告</span><span>本行買入</span><span>本行賣出</span></div>
+      <button class="w-qrow ${S.quoteType==='spot'?'active':''}" type="button" data-action="set-qtype" data-qtype="spot" aria-pressed="${S.quoteType==='spot'}"><span class="w-qlabel">即期</span><span class="w-qval" aria-label="即期本行買入 ${rateText(c.sell)}">${spot.bidText}</span><span class="w-qval" aria-label="即期本行賣出 ${rateText(c.buy)}">${spot.offerHTML}</span></button>
+      <button class="w-qrow ${S.quoteType==='cash'?'active':''}" type="button" data-action="set-qtype" data-qtype="cash" aria-pressed="${S.quoteType==='cash'}"><span class="w-qlabel">現鈔</span><span class="w-qval" aria-label="現鈔本行買入 ${rateText(c.cashSell)}">${cash.bidText}</span><span class="w-qval" aria-label="現鈔本行賣出 ${rateText(c.cashBuy)}">${cash.offerHTML}</span></button>
+    </div>
+    <div class="w-meta"><span class="w-update">${listedAt()}</span></div>
     <div class="fx-notice">${n?'到價提醒　等待中 '+(n-hitN)+' 筆・已到價 '+hitN+' 筆':'尚未設定到價提醒'}</div>
     <div class="w-btns"><button class="w-buy" type="button" data-action="open-app">前往台銀行動+買賣外幣</button></div>
-    <div class="widget-gesture" aria-hidden="true"><span>↔ 左右滑切換買價／賣價</span><span>↕ 上下滑切換幣別</span></div>
+    <div class="widget-gesture" aria-hidden="true"><span>↔ 左右滑切換即期／現鈔</span><span>↕ 上下滑切換幣別</span></div>
     ${S.lastTrade?`<div class="w-done">上筆模擬：${S.lastTrade.side==='buy'?'買入':'賣出'}　${S.lastTrade.currency} ${S.lastTrade.amount.toLocaleString('zh-TW')}</div>`:''}</section>`;}
   function viewHome(){return `<div class="home">${widgetHTML()}<p class="home-hint">點「前往台銀行動+買賣外幣」，Face ID 驗證後直接進入 App 交易畫面。</p><button class="fx-lock" data-go="lock">${svg('lock',16)} 預覽鎖定畫面</button><div class="apps" aria-hidden="true">${['相機','行事曆','地圖','天氣','備忘錄','相簿','設定','本行 App'].map(a=>'<div class="app"><span></span><span>'+a+'</span></div>').join('')}</div></div>`;}
   function viewLock(){
     const n=S.alerts.length,hitN=S.alerts.filter(alertHit).length,waitN=n-hitN,la=S.alerts.find(a=>a.id===S.lastHit),c=currencies[S.currency];
     const notif=la?`<div class="lock-notif" role="status"><div class="ln-top"><span>外幣到價提醒</span><span>現在</span></div><b>${currencies[la.currency].name} ${la.currency} 已到價</b><p>${quoteName(la.side)}已${la.side==='buy'?'降':'升'}至 ${rateText(la.alertRate)}，達到你設定的「${rule(la)} ${rateText(la.alertRate)}」。</p><button class="ln-btn" type="button" data-action="alert-open" data-id="${la.id}">前往台銀行動+買賣外幣</button></div>`:'';
-    return `<div class="lock"><span class="lock-date">鎖定畫面預覽</span><span class="lock-time">9:41</span><div class="lock-widgets"><div class="lock-w"><span>${c.name} ${S.currency}</span><b>${rateText(quoteRate())}</b><span>${quoteName(S.side)}</span><span class="lw-time">${listedAt().replace('掛牌時間','掛牌時間<br>')}</span></div><button class="lock-w lock-alert" type="button" data-action="simulate-alert" ${waitN?'':'disabled'} aria-label="${waitN?'點一下模擬下一筆到價提醒':'到價提醒狀態'}"><span>到價提醒</span><b>${!n?'未設定':hitN?'已到價':'等待中'}</b><span>${n?'已到價 '+hitN+'・等待中 '+waitN:'可至編輯 Widget 新增'}</span>${waitN?'<span class="lock-tap">點一下模擬到價</span>':''}</button></div>${notif}<p class="lock-note">${waitN?'點擊「等待中」可模擬下一筆到價提醒；':''}解鎖後即可前往台銀行動+。</p><button class="btn btn-primary" data-go="home">模擬解鎖，回到桌面</button></div>`;}
+    const pri=S.quoteType==='cash'?compactPair(c.cashSell,c.cashBuy):compactPair(c.sell,c.buy);
+    const sec=S.quoteType==='cash'?compactPair(c.sell,c.buy):compactPair(c.cashSell,c.cashBuy);
+    const priLbl=S.quoteType==='cash'?'現鈔':'即期',secLbl=S.quoteType==='cash'?'即期':'現鈔';
+    return `<div class="lock"><span class="lock-date">鎖定畫面預覽</span><span class="lock-time">9:41</span><div class="lock-widgets"><div class="lock-w"><span>${c.name} ${S.currency}｜${priLbl}買／賣</span><div class="lw-pair">${pri.bidText} / ${pri.offerText}</div><div class="lw-subpair">${secLbl} ${sec.bidText} / ${sec.offerText}</div><span class="lw-time">${listedAt().replace('掛牌時間','掛牌時間<br>')}</span></div><button class="lock-w lock-alert" type="button" data-action="simulate-alert" ${waitN?'':'disabled'} aria-label="${waitN?'點一下模擬下一筆到價提醒':'到價提醒狀態'}"><span>到價提醒</span><b>${!n?'未設定':hitN?'已到價':'等待中'}</b><span>${n?'已到價 '+hitN+'・等待中 '+waitN:'可至編輯 Widget 新增'}</span>${waitN?'<span class="lock-tap">點一下模擬到價</span>':''}</button></div>${notif}<p class="lock-note">${waitN?'點擊「等待中」可模擬下一筆到價提醒；':''}解鎖後即可前往台銀行動+。</p><button class="btn btn-primary" data-go="home">模擬解鎖，回到桌面</button></div>`;}
   function viewEdit(){
     const f=S.form,n=S.alerts.length,opt=(k,sel)=>Object.entries(currencies).map(([c,v])=>`<option value="${c}" ${c===sel?'selected':''}>${v.name}　${c}</option>`).join('');
     const item=a=>{const hit=alertHit(a),nm=currencies[a.currency].name+shortName(a.side);return `<li class="al-item"><div class="al-main"><b>${currencies[a.currency].name} ${a.currency}｜${shortName(a.side)}</b><span>${rule(a)} ${rateText(a.alertRate)}（目前 ${rateText(currencies[a.currency][a.side])}）</span></div><span class="al-st ${hit?'hit':'wait'}">${hit?'已到價':'等待中'}</span><button class="al-del" type="button" data-action="del-alert" data-id="${a.id}" aria-label="刪除${nm}到價提醒">✕</button></li>`};
@@ -518,6 +546,7 @@ html.pw-locked body{visibility:hidden}
     }
     switch (d.action) {
       case 'open-app': verifyThenDone(); break;
+      case 'set-qtype': if (['spot', 'cash'].includes(d.qtype) && S.quoteType !== d.qtype) { S.quoteType = d.qtype; persist(); render(); toast('已切換強調' + typeLabel(S.quoteType) + '牌告'); } break;
       case 'alert-open': { const a = S.alerts.find(x => x.id === d.id); if (a) { S.currency = a.currency; S.side = a.side; } verifyThenDone(); break; }
       case 'simulate-alert': { const a = S.alerts.find(x => !alertHit(x)); if (a) { a.hit = true; S.lastHit = a.id; render(); toast('已模擬鎖定畫面到價提醒'); } break; }
       case 'add-alert': addAlert(); break;
@@ -526,7 +555,7 @@ html.pw-locked body{visibility:hidden}
   });
   let widgetGesture=null;
   function applyWidgetGesture(dx,dy){
-    if(Math.abs(dx)>Math.abs(dy)){const next=dx<0?'sell':'buy';if(S.side===next){toast('目前為'+quoteName(next));return;}S.side=next;persist();render();toast('已切換為'+quoteName(next));return;}
+    if(Math.abs(dx)>Math.abs(dy)){const next=dx<0?'cash':'spot';if(S.quoteType===next){toast('目前已強調'+typeLabel(next)+'牌告');return;}S.quoteType=next;persist();render();toast('已切換強調'+typeLabel(next)+'牌告');return;}
     const keys=Object.keys(currencies),next=keys[(keys.indexOf(S.currency)+(dy<0?1:-1)+keys.length)%keys.length];
     S.currency=next;persist();render();toast('已切換至 '+currencies[next].name+' '+next);
   }
