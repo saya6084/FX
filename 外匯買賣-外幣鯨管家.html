@@ -709,7 +709,7 @@ html.pw-locked body{visibility:hidden}
   const planAmt = (currency = S.exchangeCurrency) => S.plans.filter(item => (item.currency || 'USD') === currency).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   const gapAmt = (currency = S.exchangeCurrency) => availableBalance(currency) === null ? null : Math.max(0, Math.round((planAmt(currency) - availableBalance(currency)) * 100) / 100);
 
-  const DEMO_RATES = { USD: 32.05, CNY: 4.45, JPY: 0.22, EUR: 35.20, GBP: 41.80, AUD: 21.30 }; // 示意匯率：每 1 單位外幣兌新臺幣
+  const DEMO_RATES = { USD: 32.05, CNY: 4.45, JPY: 0.22, EUR: 35.20, GBP: 41.80, AUD: 21.30, ZAR: 1.898 }; // 示意匯率：每 1 單位外幣兌新臺幣
   const exchangeRate = () => DEMO_RATES[S.exchangeCurrency] ?? null;
   const ntd = amount => exchangeRate() === null ? null : Math.round(amount * exchangeRate());
   function overviewCurrency(currency) {
@@ -991,7 +991,7 @@ html.pw-locked body{visibility:hidden}
     return '';
   }
 
-  const PLAN_CURRENCIES = { USD: '美金', CNY: '人民幣', JPY: '日幣', EUR: '歐元', GBP: '英鎊', AUD: '澳幣' };
+  const PLAN_CURRENCIES = { USD: '美金', CNY: '人民幣', JPY: '日幣', EUR: '歐元', GBP: '英鎊', AUD: '澳幣', ZAR: '南非幣' };
   function renderPlanEditorCard(isNew) {
     const d = S.draft, err = draftError();
     return `<div class="plan-item-card is-editing">
